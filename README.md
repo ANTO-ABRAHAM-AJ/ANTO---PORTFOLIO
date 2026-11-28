@@ -4,7 +4,7 @@ Plain HTML/CSS/JS, no build step. Deploy on Vercel:
 
 1. Create a new GitHub repo (e.g. `portfolio`) and upload everything in this folder.
 2. On vercel.com: Add New → Project → import the repo → Framework preset "Other" → Deploy.
-3. After the first deploy, tell Claude your domain so every link-preview image (og.jpg on the home page, og-efpip/orgee/pulse/ba/resume.jpg on the other pages) uses the full URL.
+3. Live at https://anto-abraham.vercel.app (share images, sitemap, robots and contact card already use this address).
 
 Pages: `/` home · `/efpip` · `/orgee` · `/pulse` · `/ba` (BA toolkit) · `/resume`
 

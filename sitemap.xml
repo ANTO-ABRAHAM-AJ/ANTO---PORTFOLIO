@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://SITE_URL/</loc><lastmod>2026-11-27</lastmod><priority>1.0</priority></url>
-  <url><loc>https://SITE_URL/efpip</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
-  <url><loc>https://SITE_URL/orgee</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
-  <url><loc>https://SITE_URL/pulse</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
-  <url><loc>https://SITE_URL/ba</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
-  <url><loc>https://SITE_URL/resume</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://anto-abraham.vercel.app/</loc><lastmod>2026-11-28</lastmod><priority>1.0</priority></url>
+  <url><loc>https://anto-abraham.vercel.app/efpip</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://anto-abraham.vercel.app/orgee</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://anto-abraham.vercel.app/pulse</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://anto-abraham.vercel.app/ba</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://anto-abraham.vercel.app/resume</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
 </urlset>
