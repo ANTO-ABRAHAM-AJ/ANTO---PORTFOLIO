@@ -1233,7 +1233,7 @@ h2:hover .anch,.anch:focus-visible{opacity:1}
   if(fine && !reduce){
     document.documentElement.classList.add('finecursor');
     const c1=$('cur'), c2=$('cur2'); let cx=px, cy=py;
-    (function loop(){ cx+=(px-cx)*.18; cy+=(py-cy)*.18; c1.style.transform=`translate(${px}px,${py}px)`; c2.style.transform=`translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
+    let lx=-1,ly=-1; (function loop(){ cx+=(px-cx)*.18; cy+=(py-cy)*.18; if(Math.abs(px-lx)+Math.abs(py-ly)+Math.abs(px-cx)+Math.abs(py-cy)>.3){ c1.style.transform=`translate(${px}px,${py}px)`; c2.style.transform=`translate(${cx}px,${cy}px)`; lx=px; ly=py; } requestAnimationFrame(loop); })();
     document.querySelectorAll('a,button,.pr').forEach(el=>{ el.addEventListener('pointerenter',()=>c2.classList.add('big')); el.addEventListener('pointerleave',()=>c2.classList.remove('big')); });
     document.querySelectorAll('.mag').forEach(el=>{
       el.addEventListener('pointermove',e=>{ const r=el.getBoundingClientRect(); el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`; });
