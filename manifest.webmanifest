@@ -1,0 +1,28 @@
+{
+  "name": "Anto Abraham A J \u00b7 Business Analyst Portfolio",
+  "short_name": "Anto A J",
+  "description": "Business Analyst portfolio: FinTech fraud, e-commerce growth and mobility marketplace case studies.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080C1A",
+  "theme_color": "#080C1A",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
