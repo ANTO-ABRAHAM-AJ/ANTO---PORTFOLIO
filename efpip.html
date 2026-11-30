@@ -483,6 +483,32 @@ h2:hover .anch,.anch:focus-visible{opacity:1}
 @keyframes gsin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media print{.guess{display:none!important}}
 </style>
+<style id="x9css">
+.mx{margin-top:34px;border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--panel,rgba(17,24,46,.8))}
+.mx h3{margin:0;font:400 clamp(22px,2.6vw,30px)/1.2 var(--display,Georgia,serif);color:var(--ink)}
+.mx .sub{color:var(--muted);margin:6px 0 16px;font-size:15px}
+.mx-pick{display:flex;flex-wrap:wrap;gap:8px}
+.mx-pick button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);color:var(--ink);font:600 14px/1.2 var(--body,system-ui);min-width:150px}
+.mx-pick button span{font:500 11px/1 var(--mono,monospace);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mx-pick button[aria-pressed=true]{border-color:var(--gold);background:rgba(230,198,110,.1)}
+.mx-pick button[aria-pressed=true] span{color:var(--gold)}
+.mx-pick button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mx-g{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.mx-c{background:#060A16;border:1px solid rgba(143,168,240,.16);border-radius:16px;padding:16px}
+.mx-c h4{margin:0 0 10px;font:600 11px/1 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase;color:#8FA8F0}
+.mx-n{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.mx-n div b{display:block;font:400 40px/1 var(--display,Georgia,serif);transition:color .3s}
+.mx-n div span{font-size:13px;color:var(--muted)}
+.mx-bar{position:relative;display:flex;height:16px;border-radius:8px;overflow:hidden;background:#11182E;margin-top:14px;gap:2px}
+.mx-bar i{display:block;height:100%;transition:flex-grow .6s cubic-bezier(.2,.8,.2,1)}
+.mx-ov{position:absolute;right:6px;top:50%;transform:translateY(-50%);font:600 11px/1 var(--mono,monospace);color:#0B1124}
+.mx-scale{display:flex;justify-content:space-between;font:11px/1 var(--mono,monospace);color:#5f6b88;margin-top:6px}
+.mx-say{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(230,198,110,.06);border-radius:0 12px 12px 0;color:var(--ink);font-size:15px;line-height:1.55}
+.mx-foot{margin:12px 2px 0;font-size:12.5px;color:var(--muted)}
+.mx-foot a{color:var(--sky)}
+@media (max-width:760px){.mx-g{grid-template-columns:1fr}.mx-pick button{min-width:0;flex:1 1 45%}.mx{padding:16px}}
+@media print{.mx-pick{display:none}}
+</style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -635,6 +661,19 @@ h2:hover .anch,.anch:focus-visible{opacity:1}
           </tbody>
         </table>
       </div>
+          <div class="mx rv" id="mx">
+        <h3>Which model would you ship?</h3>
+        <p class="sub">Percentages hide the cost. Here is what each model does on the real test set: 1,272,524 payments, 1,643 of them fraud.</p>
+        <div class="mx-pick" role="group" aria-label="Choose a model"><button type="button" data-m="rf2" aria-pressed="true">Random Forest, after leakage check<span>Shipped</span></button><button type="button" data-m="xgb" aria-pressed="false">XGBoost<span>Not yet leakage-tested</span></button><button type="button" data-m="rf1" aria-pressed="false">Random Forest, original<span>Leaky</span></button><button type="button" data-m="lr" aria-pressed="false">Logistic Regression<span>Baseline</span></button></div>
+        <div class="mx-g" aria-live="polite">
+          <div class="mx-c"><h4>Of 1,643 frauds</h4><div class="mx-n"><div><b id="mxTp" style="color:#E6C66E"></b><span>caught</span></div><div><b id="mxFn" style="color:#F2A97B"></b><span>missed</span></div></div>
+            <div class="mx-bar" aria-hidden="true"><i id="mxB1" style="background:#E6C66E"></i><i id="mxB2" style="background:#F2A97B"></i></div><div class="mx-scale"><span>0</span><span>1,643 frauds</span></div></div>
+          <div class="mx-c"><h4>Alerts your analysts review</h4><div class="mx-n"><div><b id="mxAl" style="color:#EAEEF8"></b><span>alerts in total</span></div><div><b id="mxFp" style="color:#7EA2FF"></b><span>false alarms</span></div></div>
+            <div class="mx-bar" aria-hidden="true"><i id="mxB3" style="background:#E6C66E"></i><i id="mxB4" style="background:#7EA2FF"></i><span class="mx-ov" id="mxOv" hidden>→ ≈43,800, off the scale</span></div><div class="mx-scale"><span>0</span><span>2,000 alerts</span></div></div>
+        </div>
+        <p class="mx-say" id="mxSay"></p>
+        <p class="mx-foot">Counts are derived from each model's reported precision and recall on the 1,643 test frauds, and they reproduce those metrics exactly (Logistic Regression's false alarms ±60 from rounding). Source: <a href="https://github.com/ANTO-ABRAHAM-AJ/Enterprise_FinTech_Payment_Intelligence_Platform/blob/main/04_Machine_Learning/notebooks/06_Model_Evaluation_Results.md" target="_blank" rel="noopener">model evaluation results</a> and the leakage-sensitivity notebook in the EFPIP repo.</p>
+      </div><!--/mx-->
     </div>
   </section>
 
@@ -947,7 +986,6 @@ document.addEventListener('click',e=>{if(p.classList.contains('on')&&!p.contains
 addEventListener('keydown',e=>{if(e.key==='Escape'&&p.classList.contains('on')){open(false);btn.focus()}});
 addEventListener('resize',()=>{if(innerWidth>980)open(false)});
 })();</script>
-<script src="sqlproof.js" defer id="x7sql"></script>
 <script id="gsjs">(()=>{const g=document.querySelector('.guess');if(!g)return;
 const kind=g.dataset.kind,act=+g.dataset.actual,max=+g.dataset.max;let val=+g.dataset.init;
 const out=g.querySelector('.gv'),rng=g.querySelector('input[type=range]');
@@ -961,5 +999,17 @@ g.querySelector('.gbtn').addEventListener('click',()=>{g.classList.add('done');i
  g.querySelector('.gscore').textContent=near?'Close call. You read data well.':'Off by '+(kind==='pct'?Math.round(off)+' points':off)+'. That surprise is what the project is about.';
  g.querySelector('.gres').focus();});
 })();</script>
+<script src="sqlproof.js" defer id="x7sql"></script>
+<script id="x9js">(()=>{const D=[{"k": "rf2", "name": "Random Forest, after leakage check", "tag": "Shipped", "p": 0.7847, "r": 0.8497, "tp": 1396, "fn": 247, "fp": 383, "say": "Shipped. It misses 247 frauds and raises 383 false alarms: about one false alarm for every four frauds caught. Every number here survived a leakage check, so it is the one I can defend."}, {"k": "xgb", "name": "XGBoost", "tag": "Not yet leakage-tested", "p": 0.9291, "r": 0.9976, "tp": 1639, "fn": 4, "fp": 125, "say": "Best on paper: 4 missed, 125 false alarms. But it was never put through the leakage check, so the same four balance fields may be inflating it. The next step is to run the same check before trusting it."}, {"k": "rf1", "name": "Random Forest, original", "tag": "Leaky", "p": 0.9572, "r": 0.9945, "tp": 1634, "fn": 9, "fp": 73, "say": "Looks almost perfect: 9 missed, 73 false alarms. But it leaned on four balance fields that, in PaySim, give fraud away after the fact. These numbers would not survive production."}, {"k": "lr", "name": "Logistic Regression", "tag": "Baseline", "p": 0.0367, "r": 0.9793, "tp": 1609, "fn": 34, "fp": 42233, "say": "Catches 98% of fraud, but buries the team: about 27 alerts for every real fraud. Nobody can review 42,000 false alarms."}],root=document.getElementById('mx');if(!root)return;const $=i=>document.getElementById(i),f=n=>n.toLocaleString('en-US');
+function show(k){const d=D.find(x=>x.k===k),al=d.tp+d.fp,cap=2000;
+ root.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===k));
+ $('mxTp').textContent=f(d.tp);$('mxFn').textContent=f(d.fn);$('mxAl').textContent=(d.k==='lr'?'≈':'')+f(Math.round(al/(d.k==='lr'?100:1))*(d.k==='lr'?100:1));$('mxFp').textContent=(d.k==='lr'?'≈':'')+f(d.k==='lr'?Math.round(d.fp/100)*100:d.fp);
+ $('mxB1').style.flexGrow=d.tp;$('mxB2').style.flexGrow=d.fn;
+ if(al>cap){$('mxB3').style.flexGrow=d.tp;$('mxB4').style.flexGrow=cap-d.tp;$('mxOv').hidden=false;$('mxB3').style.flexGrow=d.tp*cap/al;$('mxB4').style.flexGrow=cap-d.tp*cap/al;}
+ else{$('mxB3').style.flexGrow=d.tp;$('mxB4').style.flexGrow=d.fp;$('mxOv').hidden=true;root.querySelector('#mxB4').parentNode.style.setProperty('--x',0);
+  const rest=cap-al;let sp=root.querySelector('#mxB5');if(!sp){sp=document.createElement('i');sp.id='mxB5';sp.style.background='transparent';$('mxB4').after(sp)}sp.style.flexGrow=rest}
+ if(al>cap){const sp=root.querySelector('#mxB5');if(sp)sp.style.flexGrow=0}
+ $('mxSay').textContent=d.say+' (1 real fraud in every '+(al/d.tp).toFixed(1)+' alerts.)';}
+root.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.m)));show(D[0].k);})();</script>
 </body>
 </html>

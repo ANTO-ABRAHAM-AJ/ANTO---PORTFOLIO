@@ -1022,7 +1022,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&p.classList.contains('on')){
 addEventListener('resize',()=>{if(innerWidth>980)open(false)});
 })();</script>
 <script src="zonemap.js" defer id="x8zm"></script>
-<script src="sqlproof.js" defer id="x7sql"></script>
 <script id="gsjs">(()=>{const g=document.querySelector('.guess');if(!g)return;
 const kind=g.dataset.kind,act=+g.dataset.actual,max=+g.dataset.max;let val=+g.dataset.init;
 const out=g.querySelector('.gv'),rng=g.querySelector('input[type=range]');
@@ -1036,5 +1035,6 @@ g.querySelector('.gbtn').addEventListener('click',()=>{g.classList.add('done');i
  g.querySelector('.gscore').textContent=near?'Close call. You read data well.':'Off by '+(kind==='pct'?Math.round(off)+' points':off)+'. That surprise is what the project is about.';
  g.querySelector('.gres').focus();});
 })();</script>
+<script src="sqlproof.js" defer id="x7sql"></script>
 </body>
 </html>
