@@ -23,5 +23,57 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/linkedin",
+      "destination": "https://www.linkedin.com/in/anto-abraham-197a80434/",
+      "permanent": false
+    },
+    {
+      "source": "/in",
+      "destination": "https://www.linkedin.com/in/anto-abraham-197a80434/",
+      "permanent": false
+    },
+    {
+      "source": "/github",
+      "destination": "https://github.com/ANTO-ABRAHAM-AJ",
+      "permanent": false
+    },
+    {
+      "source": "/cv",
+      "destination": "/Anto_Abraham_Resume.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/pack",
+      "destination": "/Anto_Abraham_Portfolio_Pack.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/efpip-code",
+      "destination": "https://github.com/ANTO-ABRAHAM-AJ/Enterprise_FinTech_Payment_Intelligence_Platform",
+      "permanent": false
+    },
+    {
+      "source": "/orgee-code",
+      "destination": "https://github.com/ANTO-ABRAHAM-AJ/Omnichannel-Retail-Growth-Experimentation-Engine-ORGEE",
+      "permanent": false
+    },
+    {
+      "source": "/pulse-code",
+      "destination": "https://github.com/ANTO-ABRAHAM-AJ/PULSE---Predictive-Urban-Logistics-Supply-Exchange",
+      "permanent": false
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "permanent": false
+    },
+    {
+      "source": "/sql",
+      "destination": "/?audit=1",
+      "permanent": false
+    }
   ]
 }
