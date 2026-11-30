@@ -864,14 +864,15 @@ a.x10b:focus-visible{box-shadow:0 0 0 2px var(--gold)}
 /* contact: LinkedIn first-class + short links */
 .x10li{display:inline-flex!important;align-items:center;gap:10px}
 .x10li svg{width:18px;height:18px;flex:none}
-.x10sl{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
-.x10sl>span{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-right:4px}
+.x10sl{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
+.x10sl>span{flex-basis:100%;text-align:center;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
 .x10sl button{all:unset;cursor:pointer;font:500 12.5px/1 var(--mono);color:var(--ink);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(17,24,46,.6)}
 .x10sl button b{color:var(--gold);font-weight:600}
 .x10sl button:hover,.x10sl button:focus-visible{border-color:var(--gold);outline:none}
 .x10sl button.ok::after{content:" ✓ copied";color:var(--green)}
 @media print{.x10seg,.x10sl{display:none}.x10wrap{overflow:visible;border:0}.x10t{min-width:0}}
 </style>
+<script src="theme.js" id="x11th"></script>
 </head>
 <body>
 <div id="loader" aria-hidden="true">
@@ -1072,6 +1073,13 @@ a.x10b:focus-visible{box-shadow:0 0 0 2px var(--gold)}
   
   
   
+  
+  
+  
+  
+  
+  
+  
   <section class="block x10cmp" id="compare">
     <div class="wrap">
       <div class="eyebrow rv">Side by side</div>
@@ -1238,6 +1246,13 @@ a.x10b:focus-visible{box-shadow:0 0 0 2px var(--gold)}
           <a class="btn ghost mag" href="Anto_Abraham.vcf" download>Save my contact</a>
         </div>
         <p class="x10sl"><span>Short links · anto-abraham.vercel.app</span><button type="button" data-u="linkedin" title="Copy anto-abraham.vercel.app/linkedin">/<b>linkedin</b></button><button type="button" data-u="github" title="Copy anto-abraham.vercel.app/github">/<b>github</b></button><button type="button" data-u="cv" title="Copy anto-abraham.vercel.app/cv">/<b>cv</b></button><button type="button" data-u="sql" title="Copy anto-abraham.vercel.app/sql">/<b>sql</b></button></p><!--/x10sl-->
+        
+        
+        
+        
+        
+        
+        
         
         
         
@@ -2159,7 +2174,7 @@ const here=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,
 const li=document.createElement('li');li.innerHTML='<button class="mmbtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mmpanel"><span class="bars"><i></i></span><span class="mml">Menu</span></button>';nav.appendChild(li);
 const btn=li.firstChild,p=document.createElement('div');p.className='mmpanel';p.id='mmpanel';p.setAttribute('role','dialog');p.setAttribute('aria-label','Site menu');
 const sec=[...document.querySelectorAll('.nav ul li.hide a')].map(a=>`<a href="${a.getAttribute('href')}">${a.textContent.trim()}<span>→</span></a>`).join('');
-const pages=[['index','Home','Overview'],['efpip','EFPIP','FinTech fraud'],['orgee','ORGEE','E-commerce'],['pulse','PULSE','Mobility'],['ba','BA toolkit','PULSE'],['resume','Resume','One page']].filter(x=>x[0]!==here&&!(here==='design4'&&x[0]==='index'));
+const pages=[['index','Home','Overview'],['efpip','EFPIP','FinTech fraud'],['orgee','ORGEE','E-commerce'],['pulse','PULSE','Mobility'],['ba','BA toolkit','PULSE'],['resume','Resume','One page'],['changelog','Changelog','How it was built']].filter(x=>x[0]!==here&&!(here==='design4'&&x[0]==='index'));
 let h='';if(sec)h+='<h6>On this page</h6><div class="grid">'+sec+'</div><hr>';
 h+='<h6>Pages</h6>'+pages.map(([f,t,d])=>`<a href="${f==='index'?'index.html':f+'.html'}">${t}<span>${d}</span></a>`).join('');
 h+='<hr>';if(document.getElementById('openFinder'))h+='<button type="button" data-mm="finder">Find a skill<span>search</span></button>';

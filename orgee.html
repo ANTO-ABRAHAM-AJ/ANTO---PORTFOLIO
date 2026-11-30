@@ -582,6 +582,7 @@ h2:hover .anch,.anch:focus-visible{opacity:1}
 @keyframes gsin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media print{.guess{display:none!important}}
 </style>
+<script src="theme.js" id="x11th"></script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -928,7 +929,7 @@ const here=(location.pathname.split('/').pop()||'index.html').replace(/\.html$/,
 const li=document.createElement('li');li.innerHTML='<button class="mmbtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mmpanel"><span class="bars"><i></i></span><span class="mml">Menu</span></button>';nav.appendChild(li);
 const btn=li.firstChild,p=document.createElement('div');p.className='mmpanel';p.id='mmpanel';p.setAttribute('role','dialog');p.setAttribute('aria-label','Site menu');
 const sec=[...document.querySelectorAll('.nav ul li.hide a')].map(a=>`<a href="${a.getAttribute('href')}">${a.textContent.trim()}<span>→</span></a>`).join('');
-const pages=[['index','Home','Overview'],['efpip','EFPIP','FinTech fraud'],['orgee','ORGEE','E-commerce'],['pulse','PULSE','Mobility'],['ba','BA toolkit','PULSE'],['resume','Resume','One page']].filter(x=>x[0]!==here&&!(here==='design4'&&x[0]==='index'));
+const pages=[['index','Home','Overview'],['efpip','EFPIP','FinTech fraud'],['orgee','ORGEE','E-commerce'],['pulse','PULSE','Mobility'],['ba','BA toolkit','PULSE'],['resume','Resume','One page'],['changelog','Changelog','How it was built']].filter(x=>x[0]!==here&&!(here==='design4'&&x[0]==='index'));
 let h='';if(sec)h+='<h6>On this page</h6><div class="grid">'+sec+'</div><hr>';
 h+='<h6>Pages</h6>'+pages.map(([f,t,d])=>`<a href="${f==='index'?'index.html':f+'.html'}">${t}<span>${d}</span></a>`).join('');
 h+='<hr>';if(document.getElementById('openFinder'))h+='<button type="button" data-mm="finder">Find a skill<span>search</span></button>';

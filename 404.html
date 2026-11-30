@@ -374,6 +374,7 @@ html.calm.finecursor,html.calm.finecursor *{cursor:auto}
 @keyframes vtin{from{opacity:0;transform:translateY(12px)}}
 .sb5{position:fixed;display:block;opacity:1;z-index:9995;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;background:#E6C66E;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 </style>
+<script src="theme.js" id="x11th"></script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -386,7 +387,7 @@ html.calm.finecursor,html.calm.finecursor *{cursor:auto}
 WHERE url = '<span id="u"></span>';
 -- 0 rows returned</pre>
   <div class="actions">
-    <a class="btn primary" href="/">← Back home</a>
+    <a class="btn primary" href="/">← Back home</a> <button class="btn ghost" type="button" id="x11s" onclick="window.x10search&&x10search()">Search the site</button>
     <a class="btn ghost" href="/efpip">EFPIP</a><a class="btn ghost" href="/orgee">ORGEE</a><a class="btn ghost" href="/pulse">PULSE</a><a class="btn ghost" href="/resume">Resume</a>
   </div>
 </main>
@@ -401,5 +402,6 @@ new MutationObserver(()=>{ if(done||!bt.classList.contains('full')) return; done
     s.animate([{transform:'translate(0,0) scale(.3) rotate(0deg)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+8}px) scale(1) rotate(${140+k*20}deg)`,opacity:1,offset:.75},{transform:`translate(${Math.cos(a)*d*1.25}px,${Math.sin(a)*d*1.25+30}px) scale(.4) rotate(${220+k*20}deg)`,opacity:0}],{duration:1800,easing:'ease-out',fill:'both'}).onfinish=()=>s.remove(); }
 }).observe(bt,{attributes:true,attributeFilter:['class']});
 })();</script>
+<script src="search.js" defer id="x10s"></script>
 </body>
 </html>
