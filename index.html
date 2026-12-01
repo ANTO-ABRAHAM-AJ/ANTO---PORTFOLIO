@@ -1528,7 +1528,10 @@ html.calm .i14-replay{display:none}
     sk.addEventListener('click',skip); addEventListener('keydown',skip); L.addEventListener('pointerdown',skip);
   }
   window.__i14=()=>{ if(reduce||calmNow()) return; scrollTo({top:0,behavior:'instant'}); intro(); };
-  if(reduce||calmNow()||(seen&&!force)){ $('loader').style.display='none'; readyOnce(); }
+  /* plays every time the site is opened or reloaded; skipped when moving inside the site (Back, or a link from another page here) */
+  const nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{}, ref=document.referrer||'';
+  const inside=nav.type==='back_forward'||(nav.type!=='reload'&&ref.indexOf(location.origin+'/')===0);
+  if(reduce||calmNow()||(inside&&!force)){ $('loader').style.display='none'; readyOnce(); }
   else intro();
   /* /i14 */
 
