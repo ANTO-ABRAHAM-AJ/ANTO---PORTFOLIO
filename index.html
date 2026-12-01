@@ -938,14 +938,67 @@ html{scrollbar-color:#2E3A63 #070B18}
 }
 @media print{.eyebrow::before{display:none}}
 </style>
+<style id="x14css">
+/* day 13 bonus: home intro */
+#loader.i14{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;transition:none;animation:ldfail .01s 9s forwards;overflow:hidden;
+ background:radial-gradient(700px 520px at 50% 40%,rgba(47,85,179,.22),transparent 70%),var(--night)}
+body.ready #loader.i14{transform:none}
+#loader.i14.open{-webkit-mask:radial-gradient(circle at var(--cx,50%) var(--cy,40%),transparent var(--r,0px),#000 calc(var(--r,0px) + 1px));mask:radial-gradient(circle at var(--cx,50%) var(--cy,40%),transparent var(--r,0px),#000 calc(var(--r,0px) + 1px))}
+.i14-stage{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(620px,100%);margin-top:-4vh}
+.i14-mono{width:min(190px,42vw);height:auto;overflow:visible}
+.i14-ring{fill:none;stroke:rgba(230,198,110,.5);stroke-width:.6;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.3s cubic-bezier(.6,0,.3,1)}
+.i14-st{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0) rotate(-120deg);transition:opacity .2s,transform .6s cubic-bezier(.3,1.7,.5,1);transition-delay:calc(var(--k)*80ms)}
+.i14-stars{transform-origin:50px 50px;transition:transform 1s cubic-bezier(.6,0,.3,1),opacity .7s}
+.i14-glow{opacity:0;transition:opacity 1.2s}
+.i14-aj{opacity:0;filter:blur(6px);transform-box:fill-box;transform-origin:center;transform:scale(.8);transition:opacity .7s,filter .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.i14-burst{fill:none;stroke:#E6C66E;stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center}
+#loader.s1 .i14-ring{stroke-dashoffset:0}
+#loader.s1 .i14-st{opacity:1;transform:none}
+#loader.s2 .i14-st{filter:drop-shadow(0 0 1.6px #E6C66E)}
+#loader.s2 .i14-glow{opacity:1}
+#loader.s2 .i14-aj{opacity:1;filter:none;transform:none}
+#loader.s2 .i14-burst{animation:i14b .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes i14b{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.9)}}
+.i14-name{font-family:var(--display);font-size:clamp(34px,7.2vw,66px);line-height:1.05;margin-top:20px;white-space:nowrap;letter-spacing:.01em}
+.i14-name span{display:inline-block;opacity:0;transform:translateY(.55em);filter:blur(5px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1),filter .5s;transition-delay:calc(var(--c,0)*38ms)}
+.i14-name .sp{width:.28em}
+.i14-name .g{color:var(--gold)}
+.i14-role{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);margin-top:12px;opacity:0;transition:opacity .7s .5s}
+.i14-count{margin-top:28px;display:flex;gap:12px;align-items:baseline;justify-content:center;font-family:var(--mono);font-size:12.5px;color:var(--muted);min-height:44px}
+.i14-count b{font-family:var(--display);font-weight:400;font-size:clamp(30px,5vw,42px);color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+.i14-count.ok span{color:var(--green)}
+.i14-proj{list-style:none;margin:14px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.i14-proj li{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s,border-color .45s;transition-delay:calc(.35s + var(--p)*.18s)}
+.i14-proj li b{color:var(--ink);font-weight:500;margin-right:4px}.i14-proj li i{font-style:normal;color:var(--green);margin-left:4px}
+#loader.s3 .i14-name span{opacity:1;transform:none;filter:none}
+#loader.s3 .i14-role{opacity:1}
+#loader.s3 .i14-proj li{opacity:1;transform:none;border-color:rgba(111,211,160,.45)}
+#loader.i14 .ld-bar{position:absolute;left:max(24px,6vw);right:max(24px,6vw);bottom:7vh;margin:0}
+#loader.out .i14-stars{transform:scale(2.2) rotate(50deg);opacity:0}
+#loader.out .i14-stage>*:not(.i14-mono){opacity:0;transition:opacity .35s}
+.i14-edge{position:fixed;z-index:101;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px rgba(230,198,110,.85),0 0 46px 8px rgba(230,198,110,.28)}
+.i14-skip{position:fixed;right:max(16px,3vw);bottom:max(16px,3vh);z-index:102;font:500 12px/1 var(--mono);color:var(--muted);background:rgba(8,12,26,.6);border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer}
+.i14-skip:hover,.i14-skip:focus-visible{color:var(--ink);border-color:var(--gold);outline:none}
+.i14-replay{display:block;width:calc(100% - 24px);margin:0 12px 12px;font:inherit;font-family:var(--mono);font-size:11.5px;color:var(--gold);background:rgba(230,198,110,.06);border:1px solid rgba(230,198,110,.35);border-radius:8px;padding:8px 10px;cursor:pointer;text-align:left}
+.i14-replay:hover,.i14-replay:focus-visible{background:rgba(230,198,110,.14);border-color:var(--gold);outline:none}
+@media (max-width:520px){.i14-count{flex-direction:column;align-items:center;gap:8px;margin-top:22px}}
+@media (max-width:420px){.i14-proj li{font-size:10.5px;padding:4px 9px}}
+@media print{.i14-skip,.i14-replay{display:none!important}}
+html.calm .i14-replay{display:none}
+@media (prefers-reduced-motion:reduce){.i14-replay{display:none}}
+</style>
 </head>
 <body>
-<div id="loader" aria-hidden="true">
-  <div class="ld-mono"><svg class="mono" viewBox="0 0 100 100" role="img" aria-label="AJ monogram"><defs><pattern id="mdotsL" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r=".95" fill="#AFC6FF"/></pattern><radialGradient id="mglowL"><stop offset="0" stop-color="#2F55B3" stop-opacity=".55"/><stop offset="1" stop-color="#2F55B3" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="34" fill="url(#mglowL)"/><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(230,198,110,.25)" stroke-width=".6"/><g class="mstars" fill="#E6C66E"><polygon class="mst" style="--k:0" points="50.00,3.80 51.04,6.57 53.99,6.70 51.68,8.55 52.47,11.40 50.00,9.76 47.53,11.40 48.32,8.55 46.01,6.70 48.96,6.57"/><polygon class="mst" style="--k:1" points="71.00,9.43 72.04,12.20 74.99,12.33 72.68,14.17 73.47,17.02 71.00,15.39 68.53,17.02 69.32,14.17 67.01,12.33 69.96,12.20"/><polygon class="mst" style="--k:2" points="86.37,24.80 87.41,27.57 90.37,27.70 88.05,29.55 88.84,32.40 86.37,30.76 83.90,32.40 84.70,29.55 82.38,27.70 85.34,27.57"/><polygon class="mst" style="--k:3" points="92.00,45.80 93.04,48.57 95.99,48.70 93.68,50.55 94.47,53.40 92.00,51.76 89.53,53.40 90.32,50.55 88.01,48.70 90.96,48.57"/><polygon class="mst" style="--k:4" points="86.37,66.80 87.41,69.57 90.37,69.70 88.05,71.55 88.84,74.40 86.37,72.76 83.90,74.40 84.70,71.55 82.38,69.70 85.34,69.57"/><polygon class="mst" style="--k:5" points="71.00,82.17 72.04,84.95 74.99,85.08 72.68,86.92 73.47,89.77 71.00,88.14 68.53,89.77 69.32,86.92 67.01,85.08 69.96,84.95"/><polygon class="mst" style="--k:6" points="50.00,87.80 51.04,90.57 53.99,90.70 51.68,92.55 52.47,95.40 50.00,93.76 47.53,95.40 48.32,92.55 46.01,90.70 48.96,90.57"/><polygon class="mst" style="--k:7" points="29.00,82.17 30.04,84.95 32.99,85.08 30.68,86.92 31.47,89.77 29.00,88.14 26.53,89.77 27.32,86.92 25.01,85.08 27.96,84.95"/><polygon class="mst" style="--k:8" points="13.63,66.80 14.66,69.57 17.62,69.70 15.30,71.55 16.10,74.40 13.63,72.76 11.16,74.40 11.95,71.55 9.63,69.70 12.59,69.57"/><polygon class="mst" style="--k:9" points="8.00,45.80 9.04,48.57 11.99,48.70 9.68,50.55 10.47,53.40 8.00,51.76 5.53,53.40 6.32,50.55 4.01,48.70 6.96,48.57"/><polygon class="mst" style="--k:10" points="13.63,24.80 14.66,27.57 17.62,27.70 15.30,29.55 16.10,32.40 13.63,30.76 11.16,32.40 11.95,29.55 9.63,27.70 12.59,27.57"/><polygon class="mst" style="--k:11" points="29.00,9.43 30.04,12.20 32.99,12.33 30.68,14.17 31.47,17.02 29.00,15.39 26.53,17.02 27.32,14.17 25.01,12.33 27.96,12.20"/></g><text x="50" y="63" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="40" fill="url(#mdotsL)" stroke="#7EA2FF" stroke-width=".35">AJ</text></svg></div>
-  <div class="ld-num" id="ldn">0</div>
-  <div class="ld-row"><span id="ldt">loading transactions…</span><b id="ldok"></b></div>
+<div id="loader" class="i14" aria-hidden="true">
+  <div class="i14-stage">
+    <svg class="i14-mono" viewBox="0 0 100 100"><defs><pattern id="mdotsL" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r=".95" fill="#AFC6FF"/></pattern><radialGradient id="mglowL"><stop offset="0" stop-color="#2F55B3" stop-opacity=".6"/><stop offset="1" stop-color="#2F55B3" stop-opacity="0"/></radialGradient></defs><circle class="i14-glow" cx="50" cy="50" r="40" fill="url(#mglowL)"/><circle class="i14-ring" cx="50" cy="50" r="42" pathLength="100"/><circle class="i14-burst" cx="50" cy="50" r="30"/><g class="i14-stars" fill="#E6C66E"><polygon class="i14-st" style="--k:0" points="50.00,3.80 51.06,6.54 53.99,6.70 51.71,8.56 52.47,11.40 50.00,9.80 47.53,11.40 48.29,8.56 46.01,6.70 48.94,6.54"/><polygon class="i14-st" style="--k:1" points="71.00,9.43 72.06,12.17 74.99,12.33 72.71,14.18 73.47,17.02 71.00,15.43 68.53,17.02 69.29,14.18 67.01,12.33 69.94,12.17"/><polygon class="i14-st" style="--k:2" points="86.37,24.80 87.43,27.54 90.37,27.70 88.08,29.56 88.84,32.40 86.37,30.80 83.90,32.40 84.66,29.56 82.38,27.70 85.32,27.54"/><polygon class="i14-st" style="--k:3" points="92.00,45.80 93.06,48.54 95.99,48.70 93.71,50.56 94.47,53.40 92.00,51.80 89.53,53.40 90.29,50.56 88.01,48.70 90.94,48.54"/><polygon class="i14-st" style="--k:4" points="86.37,66.80 87.43,69.54 90.37,69.70 88.08,71.56 88.84,74.40 86.37,72.80 83.90,74.40 84.66,71.56 82.38,69.70 85.32,69.54"/><polygon class="i14-st" style="--k:5" points="71.00,82.17 72.06,84.92 74.99,85.08 72.71,86.93 73.47,89.77 71.00,88.17 68.53,89.77 69.29,86.93 67.01,85.08 69.94,84.92"/><polygon class="i14-st" style="--k:6" points="50.00,87.80 51.06,90.54 53.99,90.70 51.71,92.56 52.47,95.40 50.00,93.80 47.53,95.40 48.29,92.56 46.01,90.70 48.94,90.54"/><polygon class="i14-st" style="--k:7" points="29.00,82.17 30.06,84.92 32.99,85.08 30.71,86.93 31.47,89.77 29.00,88.17 26.53,89.77 27.29,86.93 25.01,85.08 27.94,84.92"/><polygon class="i14-st" style="--k:8" points="13.63,66.80 14.68,69.54 17.62,69.70 15.34,71.56 16.10,74.40 13.63,72.80 11.16,74.40 11.92,71.56 9.63,69.70 12.57,69.54"/><polygon class="i14-st" style="--k:9" points="8.00,45.80 9.06,48.54 11.99,48.70 9.71,50.56 10.47,53.40 8.00,51.80 5.53,53.40 6.29,50.56 4.01,48.70 6.94,48.54"/><polygon class="i14-st" style="--k:10" points="13.63,24.80 14.68,27.54 17.62,27.70 15.34,29.56 16.10,32.40 13.63,30.80 11.16,32.40 11.92,29.56 9.63,27.70 12.57,27.54"/><polygon class="i14-st" style="--k:11" points="29.00,9.43 30.06,12.17 32.99,12.33 30.71,14.18 31.47,17.02 29.00,15.43 26.53,17.02 27.29,14.18 25.01,12.33 27.94,12.17"/></g><text class="i14-aj" x="50" y="63" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="40" fill="url(#mdotsL)" stroke="#7EA2FF" stroke-width=".35">AJ</text></svg>
+    <div class="i14-name"><span style="--c:0">A</span><span style="--c:1">N</span><span style="--c:2">T</span><span style="--c:3">O</span><span class="sp"> </span><span style="--c:5">A</span><span style="--c:6">B</span><span style="--c:7">R</span><span style="--c:8">A</span><span style="--c:9">H</span><span style="--c:10">A</span><span style="--c:11">M</span><span class="sp"> </span><span style="--c:13" class="g">A</span><span class="sp"> </span><span style="--c:15" class="g">J</span></div>
+    <div class="i14-role">Business Analyst · Product &amp; Growth Analytics</div>
+    <div class="i14-count"><b id="ldn">0</b><span id="ldt">payments loaded</span></div>
+    <ul class="i14-proj"><li style="--p:0"><b>EFPIP</b> 6.36M payments <i>✓</i></li><li style="--p:1"><b>ORGEE</b> 99,441 orders <i>✓</i></li><li style="--p:2"><b>PULSE</b> 24 zones <i>✓</i></li></ul>
+  </div>
   <div class="ld-bar"><i id="ldb"></i></div>
-</div>
+</div><!--/i14-->
 <div id="prog" aria-hidden="true"></div>
 <div id="cur" aria-hidden="true"></div><div id="cur2" aria-hidden="true"></div>
 <div id="hud" aria-hidden="true"><b id="hudn">01</b><div><div id="hudt">EFPIP</div><div class="bar"><i id="hudb"></i></div></div></div>
@@ -1387,7 +1440,7 @@ html{scrollbar-color:#2E3A63 #070B18}
 </main>
 <footer class="fx" id="fx">
   <div class="fx-in">
-    <div class="fx-card"><div class="fx-tag">ANTO.AJ · v1.0</div><svg class="mono" viewBox="0 0 100 100" role="img" aria-label="AJ monogram"><defs><pattern id="mdotsF" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r=".95" fill="#AFC6FF"/></pattern><radialGradient id="mglowF"><stop offset="0" stop-color="#2F55B3" stop-opacity=".55"/><stop offset="1" stop-color="#2F55B3" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="34" fill="url(#mglowF)"/><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(230,198,110,.25)" stroke-width=".6"/><g class="mstars" fill="#E6C66E"><polygon class="mst" style="--k:0" points="50.00,3.80 51.04,6.57 53.99,6.70 51.68,8.55 52.47,11.40 50.00,9.76 47.53,11.40 48.32,8.55 46.01,6.70 48.96,6.57"/><polygon class="mst" style="--k:1" points="71.00,9.43 72.04,12.20 74.99,12.33 72.68,14.17 73.47,17.02 71.00,15.39 68.53,17.02 69.32,14.17 67.01,12.33 69.96,12.20"/><polygon class="mst" style="--k:2" points="86.37,24.80 87.41,27.57 90.37,27.70 88.05,29.55 88.84,32.40 86.37,30.76 83.90,32.40 84.70,29.55 82.38,27.70 85.34,27.57"/><polygon class="mst" style="--k:3" points="92.00,45.80 93.04,48.57 95.99,48.70 93.68,50.55 94.47,53.40 92.00,51.76 89.53,53.40 90.32,50.55 88.01,48.70 90.96,48.57"/><polygon class="mst" style="--k:4" points="86.37,66.80 87.41,69.57 90.37,69.70 88.05,71.55 88.84,74.40 86.37,72.76 83.90,74.40 84.70,71.55 82.38,69.70 85.34,69.57"/><polygon class="mst" style="--k:5" points="71.00,82.17 72.04,84.95 74.99,85.08 72.68,86.92 73.47,89.77 71.00,88.14 68.53,89.77 69.32,86.92 67.01,85.08 69.96,84.95"/><polygon class="mst" style="--k:6" points="50.00,87.80 51.04,90.57 53.99,90.70 51.68,92.55 52.47,95.40 50.00,93.76 47.53,95.40 48.32,92.55 46.01,90.70 48.96,90.57"/><polygon class="mst" style="--k:7" points="29.00,82.17 30.04,84.95 32.99,85.08 30.68,86.92 31.47,89.77 29.00,88.14 26.53,89.77 27.32,86.92 25.01,85.08 27.96,84.95"/><polygon class="mst" style="--k:8" points="13.63,66.80 14.66,69.57 17.62,69.70 15.30,71.55 16.10,74.40 13.63,72.76 11.16,74.40 11.95,71.55 9.63,69.70 12.59,69.57"/><polygon class="mst" style="--k:9" points="8.00,45.80 9.04,48.57 11.99,48.70 9.68,50.55 10.47,53.40 8.00,51.76 5.53,53.40 6.32,50.55 4.01,48.70 6.96,48.57"/><polygon class="mst" style="--k:10" points="13.63,24.80 14.66,27.57 17.62,27.70 15.30,29.55 16.10,32.40 13.63,30.76 11.16,32.40 11.95,29.55 9.63,27.70 12.59,27.57"/><polygon class="mst" style="--k:11" points="29.00,9.43 30.04,12.20 32.99,12.33 30.68,14.17 31.47,17.02 29.00,15.39 26.53,17.02 27.32,14.17 25.01,12.33 27.96,12.20"/></g><text x="50" y="63" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="40" fill="url(#mdotsF)" stroke="#7EA2FF" stroke-width=".35">AJ</text></svg><p>© 2026 Anto Abraham A J. Made in Coimbatore, with care and a lot of checked numbers. <span class="x6upd">· Last updated <time datetime="2026-12-01">1 Dec 2026</time></span></p></div>
+    <div class="fx-card"><div class="fx-tag">ANTO.AJ · v1.0</div><svg class="mono" viewBox="0 0 100 100" role="img" aria-label="AJ monogram"><defs><pattern id="mdotsF" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r=".95" fill="#AFC6FF"/></pattern><radialGradient id="mglowF"><stop offset="0" stop-color="#2F55B3" stop-opacity=".55"/><stop offset="1" stop-color="#2F55B3" stop-opacity="0"/></radialGradient></defs><circle cx="50" cy="50" r="34" fill="url(#mglowF)"/><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(230,198,110,.25)" stroke-width=".6"/><g class="mstars" fill="#E6C66E"><polygon class="mst" style="--k:0" points="50.00,3.80 51.04,6.57 53.99,6.70 51.68,8.55 52.47,11.40 50.00,9.76 47.53,11.40 48.32,8.55 46.01,6.70 48.96,6.57"/><polygon class="mst" style="--k:1" points="71.00,9.43 72.04,12.20 74.99,12.33 72.68,14.17 73.47,17.02 71.00,15.39 68.53,17.02 69.32,14.17 67.01,12.33 69.96,12.20"/><polygon class="mst" style="--k:2" points="86.37,24.80 87.41,27.57 90.37,27.70 88.05,29.55 88.84,32.40 86.37,30.76 83.90,32.40 84.70,29.55 82.38,27.70 85.34,27.57"/><polygon class="mst" style="--k:3" points="92.00,45.80 93.04,48.57 95.99,48.70 93.68,50.55 94.47,53.40 92.00,51.76 89.53,53.40 90.32,50.55 88.01,48.70 90.96,48.57"/><polygon class="mst" style="--k:4" points="86.37,66.80 87.41,69.57 90.37,69.70 88.05,71.55 88.84,74.40 86.37,72.76 83.90,74.40 84.70,71.55 82.38,69.70 85.34,69.57"/><polygon class="mst" style="--k:5" points="71.00,82.17 72.04,84.95 74.99,85.08 72.68,86.92 73.47,89.77 71.00,88.14 68.53,89.77 69.32,86.92 67.01,85.08 69.96,84.95"/><polygon class="mst" style="--k:6" points="50.00,87.80 51.04,90.57 53.99,90.70 51.68,92.55 52.47,95.40 50.00,93.76 47.53,95.40 48.32,92.55 46.01,90.70 48.96,90.57"/><polygon class="mst" style="--k:7" points="29.00,82.17 30.04,84.95 32.99,85.08 30.68,86.92 31.47,89.77 29.00,88.14 26.53,89.77 27.32,86.92 25.01,85.08 27.96,84.95"/><polygon class="mst" style="--k:8" points="13.63,66.80 14.66,69.57 17.62,69.70 15.30,71.55 16.10,74.40 13.63,72.76 11.16,74.40 11.95,71.55 9.63,69.70 12.59,69.57"/><polygon class="mst" style="--k:9" points="8.00,45.80 9.04,48.57 11.99,48.70 9.68,50.55 10.47,53.40 8.00,51.76 5.53,53.40 6.32,50.55 4.01,48.70 6.96,48.57"/><polygon class="mst" style="--k:10" points="13.63,24.80 14.66,27.57 17.62,27.70 15.30,29.55 16.10,32.40 13.63,30.76 11.16,32.40 11.95,29.55 9.63,27.70 12.59,27.57"/><polygon class="mst" style="--k:11" points="29.00,9.43 30.04,12.20 32.99,12.33 30.68,14.17 31.47,17.02 29.00,15.39 26.53,17.02 27.32,14.17 25.01,12.33 27.96,12.20"/></g><text x="50" y="63" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="40" fill="url(#mdotsF)" stroke="#7EA2FF" stroke-width=".35">AJ</text></svg><p>© 2026 Anto Abraham A J. Made in Coimbatore, with care and a lot of checked numbers. <span class="x6upd">· Last updated <time datetime="2026-12-01">1 Dec 2026</time></span></p><button class="i14-replay" type="button" onclick="window.__i14&&window.__i14()">▶ Replay the intro</button></div>
     <nav><div class="fx-h">Navigate</div><a href="index.html">~/home</a><a href="efpip.html">~/efpip</a><a href="orgee.html">~/orgee</a><a href="pulse.html">~/pulse</a><a href="ba.html">~/ba-toolkit</a><a href="resume.html">~/resume</a><a href="notes.html" class="x11fl">~/notes</a><a href="changelog.html" class="x10fl">~/changelog</a></nav>
     <nav><div class="fx-h">Connect</div><a href="mailto:anto.abraham.aj@gmail.com">Email</a><a href="https://www.linkedin.com/in/anto-abraham-197a80434/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/ANTO-ABRAHAM-AJ" target="_blank" rel="noopener">GitHub ↗</a><a href="Anto_Abraham_Resume.pdf">resume.pdf</a><a href="Anto_Abraham_Portfolio_Pack.pdf" title="Resume plus the three decision memos, one PDF">portfolio-pack.pdf</a><a href="Anto_Abraham.vcf" download title="Add me to your phone contacts">contact.vcf</a><a href="?audit=1" data-audit>audit-my-numbers</a></nav>
     <div class="fx-col"><div class="fx-h">Colophon</div><p>Hand-built in HTML, CSS and JavaScript. 3D by Three.js, SQL by sql.js, type in Instrument Serif and Manrope. Every figure traced back to its source.</p><p class="keyhint">Press <kbd>?</kbd> for keyboard shortcuts</p></div>
@@ -1442,16 +1495,42 @@ html{scrollbar-color:#2E3A63 #070B18}
 
   /* ===== Loader ===== */
   function ready(){ document.body.classList.add('ready'); scramble(); }
+  /* i14 */
   let seen=false; try{ seen=localStorage.getItem('aa_seen')==='1'; localStorage.setItem('aa_seen','1'); }catch(e){}
-  if(reduce||seen){ $('loader').style.display='none'; ready(); }
-  else {
-    const TOTAL=6362620, t0=performance.now(), D=1500, n=$('ldn'), b=$('ldb');
-    const step=t=>{ const k=Math.min(1,(t-t0)/D), e=1-Math.pow(1-k,3);
+  const calmNow=()=>document.documentElement.classList.contains('calm');
+  const force=/[?&]intro\b/.test(location.search);
+  let readyDone=false; const readyOnce=()=>{ if(!readyDone){ readyDone=true; ready(); } };
+  let running=false;
+  function intro(){
+    if(running) return; running=true;
+    const L=$('loader'), T=[], n=$('ldn'), b=$('ldb'), c=n.parentNode; let raf=0, done=false;
+    L.className='i14'; L.style.display=''; L.style.removeProperty('--r'); n.textContent='0'; b.style.width='0'; c.classList.remove('ok'); $('ldt').textContent='payments loaded';
+    const sk=document.createElement('button'); sk.type='button'; sk.className='i14-skip'; sk.textContent='Skip intro ↵'; document.body.appendChild(sk);
+    const at=(ms,fn)=>T.push(setTimeout(fn,ms));
+    const TOTAL=6362620, t0=performance.now()+150, D=1500;
+    const count=t=>{ const k=Math.max(0,Math.min(1,(t-t0)/D)), e=1-Math.pow(1-k,3);
       n.textContent=Math.round(TOTAL*e).toLocaleString('en-US'); b.style.width=(e*100)+'%';
-      if(k<1) requestAnimationFrame(step);
-      else { $('ldt').textContent='6.36M rows · validated'; $('ldok').textContent='no leakage ✓'; setTimeout(ready,450); } };
-    requestAnimationFrame(step);
+      if(k<1) raf=requestAnimationFrame(count); else { $('ldt').textContent='rows · validated · no leakage ✓'; c.classList.add('ok'); } };
+    raf=requestAnimationFrame(count);
+    at(60,()=>L.classList.add('s1')); at(1200,()=>L.classList.add('s2')); at(1750,()=>L.classList.add('s3')); at(3700,()=>exit(1000));
+    function exit(dur){ if(done) return; done=true; T.forEach(clearTimeout); cancelAnimationFrame(raf);
+      L.classList.add('s1','s2','s3','out'); n.textContent=TOTAL.toLocaleString('en-US'); b.style.width='100%';
+      const m=L.querySelector('.i14-mono').getBoundingClientRect(), cx=m.left+m.width/2, cy=m.top+m.height/2;
+      const R=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))+60;
+      L.style.setProperty('--cx',cx+'px'); L.style.setProperty('--cy',cy+'px'); L.classList.add('open');
+      const ed=document.createElement('i'); ed.className='i14-edge'; ed.style.left=cx+'px'; ed.style.top=cy+'px'; document.body.appendChild(ed);
+      sk.remove(); readyOnce(); const s0=performance.now()+(dur>600?250:0);
+      const op=t=>{ const k=Math.max(0,Math.min(1,(t-s0)/dur)), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2, r=R*e;
+        L.style.setProperty('--r',r+'px'); ed.style.width=ed.style.height=(2*r)+'px'; ed.style.opacity=String(1-k*k);
+        if(k<1) requestAnimationFrame(op); else { L.style.display='none'; L.classList.remove('open'); ed.remove(); running=false; } };
+      requestAnimationFrame(op); }
+    const skip=e=>{ if(e.type==='keydown'&&['Shift','Control','Alt','Meta','Tab'].includes(e.key)) return; removeEventListener('keydown',skip); L.removeEventListener('pointerdown',skip); exit(550); };
+    sk.addEventListener('click',skip); addEventListener('keydown',skip); L.addEventListener('pointerdown',skip);
   }
+  window.__i14=()=>{ if(reduce||calmNow()) return; scrollTo({top:0,behavior:'instant'}); intro(); };
+  if(reduce||calmNow()||(seen&&!force)){ $('loader').style.display='none'; readyOnce(); }
+  else intro();
+  /* /i14 */
 
   /* ===== Eyebrow scramble ===== */
   function scramble(){
@@ -2321,7 +2400,7 @@ const tick=t=>{if(!start){start=t;last=t}else{fr.push(t-last);last=t}
  n.innerHTML='<span>Switched to Calm mode for smoother scrolling on this device.</span><button type="button" style="all:unset;cursor:pointer;color:#E6C66E;font-weight:600;padding:4px 8px">Undo</button>';
  n.querySelector('button').onclick=()=>{H.classList.remove('calm');try{sessionStorage.setItem('aa_lite_undo','1')}catch(e){}if(cb){cb.setAttribute('aria-pressed','false');cb.innerHTML='◐<span class="cl"> Calm mode</span>'}n.remove()};
  document.body.appendChild(n);setTimeout(()=>n.remove(),9000);};
-addEventListener('load',()=>setTimeout(()=>requestAnimationFrame(tick),1400));
+const go14=()=>{const L=document.getElementById('loader');if(L&&getComputedStyle(L).display!=='none'){setTimeout(go14,400);return}setTimeout(()=>requestAnimationFrame(tick),1400)};addEventListener('load',go14);
 })();</script>
 <script src="sqlproof.js" defer id="x7sql"></script>
 <script id="x10js">(()=>{const r=document.getElementById('compare');if(r){const bs=r.querySelectorAll('.x10seg button');bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));const v=b.dataset.v;r.querySelectorAll('tbody tr[data-g]').forEach(tr=>tr.classList.toggle('x10off',v!=='all'&&tr.dataset.g!==v))}));
