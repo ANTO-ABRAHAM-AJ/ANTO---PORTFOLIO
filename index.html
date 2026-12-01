@@ -2328,7 +2328,7 @@ ORDER BY area_type, rank_in_type;`},
   const mobile=innerWidth<820, lowPower=mobile||softGL||(navigator.hardwareConcurrency||8)<=4, N=(mobile||softGL)?1300:(lowPower?3200:5200);
   const canvas=$('gl');
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-  renderer.setPixelRatio(softGL?.75:Math.min(devicePixelRatio||1,mobile?1.5:2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.5:2));
   const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(50,1,.1,100); camera.position.set(0,0,7.2);
   const group=new THREE.Group(); scene.add(group);
 
@@ -2418,9 +2418,7 @@ ORDER BY area_type, rank_in_type;`},
   document.querySelector('.hero').addEventListener('click',e=>{ if(e.target.closest('a,button')) return; shockT=performance.now(); });
   const halfH=Math.tan(25*Math.PI/180)*7.2;
 
-  let softLast=0;
   function frame(now){
-    if(softGL&&now-softLast<62){ requestAnimationFrame(frame); return; } softLast=now; /* x16 soft fps */
     if(document.documentElement.classList.contains('calm')){ if(!reduce) requestAnimationFrame(frame); return; }
     const t=(now-tStart)/1000;
     if(document.body.classList.contains('ready')){ if(!window.__rdy) window.__rdy=now; intro=reduce?1:Math.min(1,(now-window.__rdy)/1600); }
