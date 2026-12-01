@@ -927,6 +927,17 @@ a.x10b:focus-visible{box-shadow:0 0 0 2px var(--gold)}
 .x10sl button.ok::after{content:" ✓ copied";color:var(--green)}
 @media print{.x10seg,.x10sl{display:none}.x10wrap{overflow:visible;border:0}.x10t{min-width:0}}
 </style>
+<style id="x12css">
+::selection{background:rgba(230,198,110,.32);color:#fff}
+html{scrollbar-color:#2E3A63 #070B18}
+::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-track{background:#070B18}
+::-webkit-scrollbar-thumb{background:#24305A;border-radius:999px;border:3px solid #070B18}::-webkit-scrollbar-thumb:hover{background:#3A4673}
+.eyebrow::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;vertical-align:0;background:var(--gold,#E6C66E);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);opacity:.9}
+@media (hover:hover) and (pointer:fine){
+ a.x11card:hover,a.x11nb:hover,.x11chk a:hover,.x11pn a:hover{box-shadow:0 0 0 1px rgba(230,198,110,.18),0 22px 60px -28px rgba(230,198,110,.45)}
+}
+@media print{.eyebrow::before{display:none}}
+</style>
 </head>
 <body>
 <div id="loader" aria-hidden="true">
@@ -1158,6 +1169,10 @@ a.x10b:focus-visible{box-shadow:0 0 0 2px var(--gold)}
   
   
   
+  
+  
+  
+  
   <section class="block x11home" id="notes">
     <div class="wrap">
       <div class="eyebrow rv">Notes</div>
@@ -1301,13 +1316,13 @@ a.x10b:focus-visible{box-shadow:0 0 0 2px var(--gold)}
     <div class="wrap">
       <div class="now-top">
         <div><div class="eyebrow rv">Now</div><h2 class="rv">What I'm working on <em>this month.</em></h2></div>
-        <div class="now-up rv"><i></i>Updated November 2026</div>
+        <div class="now-up rv"><i></i>Updated December 2026</div>
       </div>
       <div class="now-grid">
-        <div class="nowc rv"><div class="nk">Finishing</div><h3>Certifications</h3><p>Completing my certifications this month. They'll appear here and on my resume in December.</p></div>
+        <div class="nowc rv"><div class="nk">Finishing</div><h3>Certifications</h3><p>Completing my certifications this month. They'll appear here and on my resume by the end of December.</p></div>
         <div class="nowc rv" style="--i:1"><div class="nk">Preparing</div><h3>Analyst interviews</h3><p>Practicing case questions, SQL and the stories behind my three projects, out loud.</p></div>
         <div class="nowc rv" style="--i:2"><div class="nk">Learning</div><h3>Agile and Jira</h3><p>Hands-on Scrum: writing user stories, running sprints and tracking a full project as a BA.</p></div>
-        <div class="nowc rv" style="--i:3"><div class="nk">Building</div><h3>This site</h3><p>Improving it a little every day before launch: you're looking at the work in progress.</p></div>
+        <div class="nowc rv" style="--i:3"><div class="nk">Writing</div><h3>Notes</h3><p>Short write-ups on the decision behind each project. Three are out: <a href="notes.html">read them →</a></p></div>
       </div>
     </div>
   </section>
@@ -1333,6 +1348,8 @@ a.x10b:focus-visible{box-shadow:0 0 0 2px var(--gold)}
           <a class="btn ghost mag" href="Anto_Abraham.vcf" download>Save my contact</a>
         </div>
         <p class="x10sl"><span>Short links · anto-abraham.vercel.app</span><button type="button" data-u="linkedin" title="Copy anto-abraham.vercel.app/linkedin">/<b>linkedin</b></button><button type="button" data-u="github" title="Copy anto-abraham.vercel.app/github">/<b>github</b></button><button type="button" data-u="cv" title="Copy anto-abraham.vercel.app/cv">/<b>cv</b></button><button type="button" data-u="sql" title="Copy anto-abraham.vercel.app/sql">/<b>sql</b></button></p><!--/x10sl-->
+        
+        
         
         
         

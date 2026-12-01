@@ -527,6 +527,17 @@ h2:hover .anch,.anch:focus-visible{opacity:1}
 @media print{.mx-pick{display:none}}
 </style>
 <style id="x11ncss">.x11nb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:16px;padding:16px 20px;margin:0 0 28px;background:var(--panel);text-decoration:none;color:var(--ink)}.x11nb span{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}.x11nb b{display:block;margin-top:6px;font:400 clamp(20px,2.2vw,26px)/1.2 var(--display)}.x11nb em{font-style:normal;color:var(--gold);font-weight:600;white-space:nowrap}.x11nb:hover,.x11nb:focus-visible{border-color:var(--gold);outline:none}</style>
+<style id="x12css">
+::selection{background:rgba(230,198,110,.32);color:#fff}
+html{scrollbar-color:#2E3A63 #070B18}
+::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-track{background:#070B18}
+::-webkit-scrollbar-thumb{background:#24305A;border-radius:999px;border:3px solid #070B18}::-webkit-scrollbar-thumb:hover{background:#3A4673}
+.eyebrow::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;vertical-align:0;background:var(--gold,#E6C66E);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);opacity:.9}
+@media (hover:hover) and (pointer:fine){
+ a.x11card:hover,a.x11nb:hover,.x11chk a:hover,.x11pn a:hover{box-shadow:0 0 0 1px rgba(230,198,110,.18),0 22px 60px -28px rgba(230,198,110,.45)}
+}
+@media print{.eyebrow::before{display:none}}
+</style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -771,7 +782,7 @@ h2:hover .anch,.anch:focus-visible{opacity:1}
 
   <section style="padding-top:60px">
     <div class="wrap">
-                  <a class="x11nb rv" href="notes-85-percent.html"><div><span>The short version · 3 min note</span><b>The number I'm proudest of is the lower one</b></div><em>Read the note →</em></a><!--/x11nb-->
+                              <a class="x11nb rv" href="notes-85-percent.html"><div><span>The short version · 3 min note</span><b>The number I'm proudest of is the lower one</b></div><em>Read the note →</em></a><!--/x11nb-->
       <div class="next rv">
         <div><div class="eyebrow">Next case study</div><h3>ORGEE <em style="color:var(--gold)">· growth experiments</em></h3></div>
         <div style="display:flex;gap:12px;flex-wrap:wrap">
