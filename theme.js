@@ -68,7 +68,7 @@ let sheet=null;const done=new WeakSet();
 function declText(st){let out='';const clip=/text/.test(st.getPropertyValue('background-clip')+st.getPropertyValue('-webkit-background-clip'));for(let i=0;i<st.length;i++){const p=st[i];if(!COLORISH.test(p))continue;const v=st.getPropertyValue(p);if(!/#|rgb|white|black/i.test(v))continue;
   const nv=mapStr(v,clip&&/background/.test(p)?'c':modeFor(p));if(nv!==v)out+=p+':'+nv+(st.getPropertyPriority(p)?' !important':'')+';'}return out}
 function walk(rules,out){for(const r of rules){
-  if(r.type===1){const t=declText(r.style);if(t)out.push(r.selectorText+'{'+t+'}')}
+  if(r.type===1){if(r.selectorText.indexOf('aa-light')>-1)continue;const t=declText(r.style);if(t)out.push(r.selectorText+'{'+t+'}')}
   else if(r.type===4){if(/print/.test(r.media.mediaText)&&!/screen/.test(r.media.mediaText))continue;const o=[];walk(r.cssRules,o);if(o.length)out.push('@media '+r.media.mediaText+'{'+o.join('')+'}')}
   else if(r.type===12){const o=[];walk(r.cssRules,o);if(o.length)out.push('@supports '+r.conditionText+'{'+o.join('')+'}')}
   else if(r.type===7){let o='';for(const k of r.cssRules){o+=k.keyText+'{'+declTextAll(k.style)+'}'}out.push('@keyframes '+r.name+'{'+o+'}')}}}
