@@ -1,20 +1,33 @@
-# antoabraham portfolio
+<p align="center"><a href="https://anto-abraham.vercel.app"><img src="https://anto-abraham.vercel.app/og.jpg" width="100%" alt="Anto Abraham A J · Business Analyst portfolio"></a></p>
 
-Plain HTML/CSS/JS, no build step. Deploy on Vercel:
+# Portfolio · Anto Abraham A J
 
-1. Create a new GitHub repo (e.g. `portfolio`) and upload everything in this folder.
-2. On vercel.com: Add New → Project → import the repo → Framework preset "Other" → Deploy.
-3. Live at https://anto-abraham.vercel.app (share images, sitemap, robots and contact card already use this address).
+**Live:** [anto-abraham.vercel.app](https://anto-abraham.vercel.app) · Business Analyst · Product & Data Analytics
 
-Pages: `/` home · `/efpip` · `/orgee` · `/pulse` · `/ba` (BA toolkit) · `/resume`
+This repo is the source of my portfolio website. It holds three case studies, three short notes, my resume, and a BA toolkit. Every number on the site traces back to SQL or a results file in the project repos.
 
-After deploying, turn on **Analytics** in the Vercel project (Analytics tab → Enable). The pages already include the loader, which only runs on the live site.
+## What's inside
 
-Share a role-specific link: `/?role=ba`, `/?role=pa` or `/?role=da`.
+| Page | What it shows |
+|---|---|
+| [Home](https://anto-abraham.vercel.app) | The three projects side by side, a dashboard wall, the proof matrix and a 60-second tour |
+| [EFPIP](https://anto-abraham.vercel.app/efpip) | FinTech fraud: how I caught a data leak and reported 85% recall instead of 99% |
+| [ORGEE](https://anto-abraham.vercel.app/orgee) | E-commerce growth: five ideas tested, three rejected, an A/B test that said do not ship |
+| [PULSE](https://anto-abraham.vercel.app/pulse) | Mobility marketplace: a Bengaluru zone map and OR-Tools repositioning |
+| [BA toolkit](https://anto-abraham.vercel.app/ba) | PULSE as a BA would run it: stakeholders, requirements, user stories, process maps and scope |
+| [Notes](https://anto-abraham.vercel.app/notes) | Three short write-ups on the decision behind each project |
+| [Resume](https://anto-abraham.vercel.app/resume) | One page, also as [PDF](https://anto-abraham.vercel.app/cv) |
+| [Changelog](https://anto-abraham.vercel.app/changelog) | How the site was built and how it is tested |
 
+## Check my numbers
+Press **S** on any page, or open [anto-abraham.vercel.app/sql](https://anto-abraham.vercel.app/sql), to see each SQL-backed figure next to the exact query and the output it returned.
 
-## Before going live (2 minutes)
-After the first Vercel deploy you get an address like `antoabraham.vercel.app`.
-Replace the text `SITE_URL` with that address in **sitemap.xml**, **robots.txt** and **Anto_Abraham.vcf** (or ask Claude to do it).
-Then in Google Search Console: add the site, and submit `https://<your-address>/sitemap.xml` so Google can find it.
-`404.html` is served automatically by Vercel for any page that doesn't exist.
+## How it's built
+Plain HTML, CSS and JavaScript, with no framework and no build step, hosted on Vercel. Each page is tested before release with axe-core for accessibility and at laptop, iPhone, Pixel and iPad sizes. Press **?** on the site for keyboard shortcuts.
+
+## Project repos
+- [EFPIP · Enterprise FinTech Payment Intelligence Platform](https://github.com/ANTO-ABRAHAM-AJ/Enterprise_FinTech_Payment_Intelligence_Platform)
+- [ORGEE · Omnichannel Retail Growth Experimentation Engine](https://github.com/ANTO-ABRAHAM-AJ/Omnichannel-Retail-Growth-Experimentation-Engine-ORGEE)
+- [PULSE · Predictive Urban Logistics & Supply Exchange](https://github.com/ANTO-ABRAHAM-AJ/PULSE---Predictive-Urban-Logistics-Supply-Exchange)
+
+**Contact:** [LinkedIn](https://anto-abraham.vercel.app/linkedin) · [anto.abraham.aj@gmail.com](mailto:anto.abraham.aj@gmail.com)
