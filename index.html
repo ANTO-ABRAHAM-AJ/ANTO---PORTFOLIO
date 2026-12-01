@@ -202,7 +202,7 @@ section.block{padding-block:110px}
 .tl .fill{position:absolute;left:7px;top:6px;width:2px;height:0;background:linear-gradient(var(--sky),var(--gold));box-shadow:0 0 12px rgba(230,198,110,.6)}
 .tl li.fill{padding:0;opacity:1}
 .tl li.fill::before{display:none}
-.tl li{position:relative;padding:0 0 34px;opacity:.4;transition:opacity .5s}
+.tl li{position:relative;padding:0 0 34px;opacity:.8;transition:opacity .5s}
 .tl li.on{opacity:1}
 .tl li::before{content:"";position:absolute;left:-29px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--night);border:2px solid var(--line);transition:all .3s}
 .tl li.on::before{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 6px rgba(230,198,110,.15)}
@@ -472,7 +472,7 @@ main{position:relative}
 .manifesto{height:200vh}
 .mf-in{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:1160px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
 .mf-words{font-family:var(--display);font-size:clamp(52px,10vw,150px);line-height:1;letter-spacing:-.02em;margin:18px 0 0}
-.mw{display:inline-block;opacity:.12;transform:translateY(20px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),color .5s}
+.mw{display:inline-block;opacity:.45;transform:translateY(20px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),color .5s}
 .mw.on{opacity:1;transform:none}
 .mw.gold.on{color:var(--gold)}
 .mw.strike{position:relative}
@@ -941,7 +941,7 @@ html{scrollbar-color:#2E3A63 #070B18}
 </style>
 <style id="x14css">
 /* day 13 bonus: home intro v6 */
-#loader.i14{display:block;padding:0;transition:none;animation:ldfail .01s 10s forwards;overflow:hidden;background:radial-gradient(760px 560px at 50% 42%,rgba(47,85,179,.24),transparent 70%),var(--night)}
+#loader.i14{--F:min(46vh,520px,33vw);--D:calc(var(--F) * .72);--cx:50vw;--cy:40vh;display:block;padding:0;transition:none;animation:ldfail .01s 10s forwards;overflow:hidden;background:radial-gradient(760px 560px at 50% 42%,rgba(47,85,179,.24),transparent 70%),var(--night)}
 body.ready #loader.i14{transform:none}
 #loader.i14.open{-webkit-mask:radial-gradient(circle at var(--ix,50%) var(--iy,40%),transparent var(--r,0px),#000 calc(var(--r,0px) + 1px));mask:radial-gradient(circle at var(--ix,50%) var(--iy,40%),transparent var(--r,0px),#000 calc(var(--r,0px) + 1px))}
 .i14-flow{position:absolute;left:0;top:0;pointer-events:none}
@@ -977,7 +977,8 @@ body.ready #loader.i14{transform:none}
 .i14-pic::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,240,205,.22) 48%,rgba(255,255,255,.06) 54%,transparent 64%);background-size:260% 100%;background-position:130% 0;opacity:0}
 #loader.s5 .i14-pic::after{animation:i14sheen 1.4s .15s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes i14sheen{0%{opacity:1;background-position:130% 0}100%{opacity:1;background-position:-30% 0}}
-.i14-nameblk{position:absolute;left:0;right:0;text-align:center;padding:0 16px}
+.i14-nameblk{position:absolute;left:0;right:0;top:calc(var(--cy) + var(--F) * .68 + 40px);text-align:center;padding:0 16px}
+@media (max-width:699px){#loader.i14{--F:min(68vw,35vh);--cy:41vh}.i14-nameblk{top:calc(var(--cy) + var(--F) * .86 + 34px)}}
 .i14-name{font-family:var(--display);font-size:clamp(30px,4.2vw,58px);line-height:1.05;white-space:nowrap;letter-spacing:.01em}
 .i14-name span{display:inline-block;opacity:0;transform:translateY(.55em);filter:blur(5px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1),filter .5s;transition-delay:calc(var(--c,0)*36ms)}
 .i14-name .sp{width:.28em}
@@ -1531,7 +1532,7 @@ html.calm #x15orb{display:none!important}
     <nav><div class="fx-h">Navigate</div><a href="index.html">~/home</a><a href="efpip.html">~/efpip</a><a href="orgee.html">~/orgee</a><a href="pulse.html">~/pulse</a><a href="ba.html">~/ba-toolkit</a><a href="resume.html">~/resume</a><a href="notes.html" class="x11fl">~/notes</a><a href="changelog.html" class="x10fl">~/changelog</a></nav>
     <nav><div class="fx-h">Connect</div><a href="mailto:anto.abraham.aj@gmail.com">Email</a><a href="https://www.linkedin.com/in/anto-abraham-197a80434/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/ANTO-ABRAHAM-AJ" target="_blank" rel="noopener">GitHub ↗</a><a href="Anto_Abraham_Resume.pdf">resume.pdf</a><a href="Anto_Abraham_Portfolio_Pack.pdf" title="Resume plus the three decision memos, one PDF">portfolio-pack.pdf</a><a href="Anto_Abraham.vcf" download title="Add me to your phone contacts">contact.vcf</a><a href="?audit=1" data-audit>audit-my-numbers</a></nav>
     <div class="fx-col"><div class="fx-h">Colophon</div><p>Hand-built in HTML, CSS and JavaScript. 3D by Three.js, SQL by sql.js, type in Instrument Serif and Manrope. Every figure traced back to its source.</p><p class="keyhint">Press <kbd>?</kbd> for keyboard shortcuts</p></div>
-    <button class="fx-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">cd ~ ↑</button>
+    <button class="fx-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="cd ~ ↑ back to top">cd ~ ↑</button>
   </div>
 </footer>
 
@@ -2322,7 +2323,8 @@ ORDER BY area_type, rank_in_type;`},
   try{ const t=document.createElement('canvas'); ok = ok && !!(t.getContext('webgl')||t.getContext('experimental-webgl')); }catch(e){ ok=false; }
   if(!ok){ document.documentElement.classList.add('nogl'); addEventListener('scroll',()=>onScroll(),{passive:true}); onScroll(); return; }
 
-  const mobile=innerWidth<820, lowPower=mobile||(navigator.hardwareConcurrency||8)<=4, N=mobile?1300:(lowPower?3200:5200);
+  const softGL=(()=>{ try{ const c=document.createElement('canvas'), g=c.getContext('webgl'), x=g&&g.getExtension('WEBGL_debug_renderer_info'); return !!(x&&/swiftshader|llvmpipe|software|basic render/i.test(g.getParameter(x.UNMASKED_RENDERER_WEBGL))); }catch(e){ return false; } })(); /* x15 softGL */
+  const mobile=innerWidth<820, lowPower=mobile||softGL||(navigator.hardwareConcurrency||8)<=4, N=(mobile||softGL)?1300:(lowPower?3200:5200);
   const canvas=$('gl');
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.5:2));
@@ -2352,7 +2354,7 @@ ORDER BY area_type, rank_in_type;`},
   const SH=[S0,S1,S2,S3,S0], KC=[K0,K1,K2,K3,K0];
   /* x15 role shapes: the globe answers the "Hiring for" buttons */
   const RSH={}, RKC={};
-  (()=>{ const seg=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+  const buildRoles=()=>{ const seg=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
     const box=(cx,cy,w,h,t)=>{ const P=2*(w+h), d=t*P; if(d<w) return [cx-w/2+d,cy+h/2]; if(d<w+h) return [cx+w/2,cy+h/2-(d-w)]; if(d<2*w+h) return [cx+w/2-(d-w-h),cy-h/2]; return [cx-w/2,cy-h/2+(d-2*w-h)]; };
     // BA: Question -> Data -> Analysis -> Decision
     const ba=new Float32Array(N*3), bk=new Float32Array(N*3), xs=[-2.55,-.85,.85,2.55];
@@ -2375,9 +2377,9 @@ ORDER BY area_type, rank_in_type;`},
       else if(r<.8){ da.set([-3.1+rnd()*6.2,-1.5+(rnd()-.5)*.03,0],i*3); dk.set(C.blue,i*3); }
       else { const t=rnd()*5, b=Math.floor(t), u=t-b, y=-1.45+hb[b]+(hb[Math.min(5,b+1)]-hb[b])*u+.25; da.set([bx(b)+u,y+(rnd()-.5)*.04,.05],i*3); dk.set(C.gold,i*3); } }
     RSH.da=da; RKC.da=dk;
-    [ba,pa,da].forEach(S=>{ for(let i=0;i<S.length;i+=3){ S[i]=S[i]*.66+.14; S[i+1]*=.7; } }); })();
+    [ba,pa,da].forEach(S=>{ for(let i=0;i<S.length;i+=3){ S[i]=S[i]*.66+.14; S[i+1]*=.7; } }); };
   let roleK=null, roleT=-1e9; const ROLE_HOLD=2600;
-  window.__globeRole=k=>{ if(!RSH[k]||reduce||innerWidth<980) return; roleK=k; roleT=performance.now(); };
+  window.__globeRole=k=>{ if(reduce||innerWidth<980) return; if(!RSH.ba) buildRoles(); if(!RSH[k]) return; roleK=k; roleT=performance.now(); };
   const roleW=now=>{ if(!roleK) return 0; const a=(now-roleT)/1000; const w=a<.9?ease(a/.9):a<.9+ROLE_HOLD/1000?1:Math.max(0,1-ease((a-.9-ROLE_HOLD/1000)/.9)); if(w<=0&&a>1) roleK=null; return w; };
 
   // intro: points fly in from a wide scatter
