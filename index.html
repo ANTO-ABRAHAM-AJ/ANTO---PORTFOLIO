@@ -970,22 +970,21 @@ body.ready #loader.i14{transform:none}
 .i14-proj{list-style:none;margin:14px 0 0;padding:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .i14-proj li{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px;opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s,border-color .45s;transition-delay:calc(.35s + var(--p)*.18s)}
 .i14-proj li b{color:var(--ink);font-weight:500;margin-right:4px}.i14-proj li i{font-style:normal;color:var(--green);margin-left:4px}
-.i14-face,.i14-fring{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.9);transition:opacity .9s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.i14-fring{fill:none;stroke:#E6C66E;stroke-width:.7}
-#loader.s25 .i14-face,#loader.s25 .i14-fring{opacity:1;transform:none}
-#loader.s25 .i14-aj{opacity:0;filter:blur(3px);transform:scale(1.2);transition:opacity .6s,filter .6s,transform .8s}
-#loader.out .i14-face,#loader.out .i14-fring{opacity:0;transition:opacity .2s}
-#hface{position:fixed;left:0;top:0;z-index:1;pointer-events:none;opacity:0;display:none;will-change:transform,opacity}
+.i14-photo{display:block;height:clamp(160px,34vh,400px);width:auto;margin:6px auto -14px;opacity:0;transform:translateY(24px);filter:drop-shadow(0 0 22px rgba(126,162,255,.28));-webkit-mask-image:linear-gradient(#000 72%,transparent 98%);mask-image:linear-gradient(#000 72%,transparent 98%);transition:opacity 1s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+#loader.s25 .i14-photo{opacity:1;transform:none}
+#loader.out .i14-photo{opacity:0;transition:opacity .25s}
+@media (max-width:979px){.i14-mono{width:min(118px,30vw)}.i14-stage{margin-top:-2vh}}
+#loader.hasp .i14-photo{display:none}
+#loader.hasp .i14-stage{position:absolute;left:var(--sl);width:var(--sw);top:50%;transform:translateY(-50%);margin:0}
+#loader.hasp .i14-name{font-size:min(66px,calc(var(--sw) / 9.6))}
+#loader.hasp .i14-mono{width:min(170px,30vh)}
+#hface{position:absolute;left:0;top:0;z-index:1;pointer-events:none;display:none}
 #hface.on{display:block}
-#hface.fly{z-index:103}
-#hface .hf-in{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px rgba(230,198,110,.75),0 0 60px 10px rgba(47,85,179,.45),0 24px 60px -20px rgba(0,0,0,.8)}
-#hface img{width:100%;height:100%;display:block;object-fit:cover}
-#hface svg{position:absolute;inset:-22%;width:144%;height:144%;overflow:visible}
-#hface .hf-st{transform-origin:50px 50px;animation:mspin 80s linear infinite}
-#hface .hf-tag{position:absolute;left:50%;top:calc(100% + 27%);transition:opacity .6s;transform:translateX(-50%);white-space:nowrap;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);background:rgba(8,12,26,.72);border:1px solid rgba(230,198,110,.25);border-radius:999px;padding:6px 11px}
-#hface .hf-tag i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:1px;box-shadow:0 0 8px var(--green)}
-#hface.fly .hf-tag{opacity:0;transition:none}
-@media (prefers-reduced-motion:reduce){#hface .hf-st{animation:none}}
+#hface.intro{z-index:102}
+#hface::before{content:"";position:absolute;left:4%;right:4%;top:6%;height:70%;background:radial-gradient(closest-side,rgba(47,85,179,.5),rgba(47,85,179,0));filter:blur(10px)}
+#hface img{position:relative;display:block;width:100%;height:100%;filter:drop-shadow(0 0 26px rgba(126,162,255,.22)) drop-shadow(0 30px 40px rgba(0,0,0,.5));-webkit-mask-image:linear-gradient(#000 74%,transparent 99%);mask-image:linear-gradient(#000 74%,transparent 99%);opacity:0;transform:translateY(5%);transition:opacity 1.1s,transform 1.3s cubic-bezier(.2,.8,.2,1)}
+#hface.in img{opacity:1;transform:none}
+@media print{#hface{display:none!important}}
 #loader.s3 .i14-name span{opacity:1;transform:none;filter:none}
 #loader.s3 .i14-role{opacity:1}
 #loader.s3 .i14-proj li{opacity:1;transform:none;border-color:rgba(111,211,160,.45)}
@@ -1003,12 +1002,13 @@ body.ready #loader.i14{transform:none}
 html.calm .i14-replay{display:none}
 @media (prefers-reduced-motion:reduce){.i14-replay{display:none}}
 </style>
-<link rel="preload" as="image" href="anto-portrait.webp">
+<link rel="preload" as="image" href="anto.webp">
 </head>
 <body>
 <div id="loader" class="i14" aria-hidden="true">
   <div class="i14-stage">
-    <svg class="i14-mono" viewBox="0 0 100 100"><defs><pattern id="mdotsL" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r=".95" fill="#AFC6FF"/></pattern><clipPath id="i14clip"><circle cx="50" cy="50" r="33"/></clipPath><radialGradient id="mglowL"><stop offset="0" stop-color="#2F55B3" stop-opacity=".6"/><stop offset="1" stop-color="#2F55B3" stop-opacity="0"/></radialGradient></defs><circle class="i14-glow" cx="50" cy="50" r="40" fill="url(#mglowL)"/><circle class="i14-ring" cx="50" cy="50" r="42" pathLength="100"/><circle class="i14-burst" cx="50" cy="50" r="30"/><image class="i14-face" href="anto-portrait.webp" x="17" y="17" width="66" height="66" clip-path="url(#i14clip)" preserveAspectRatio="xMidYMid slice"/><circle class="i14-fring" cx="50" cy="50" r="33"/><g class="i14-stars" fill="#E6C66E"><polygon class="i14-st" style="--k:0" points="50.00,3.80 51.06,6.54 53.99,6.70 51.71,8.56 52.47,11.40 50.00,9.80 47.53,11.40 48.29,8.56 46.01,6.70 48.94,6.54"/><polygon class="i14-st" style="--k:1" points="71.00,9.43 72.06,12.17 74.99,12.33 72.71,14.18 73.47,17.02 71.00,15.43 68.53,17.02 69.29,14.18 67.01,12.33 69.94,12.17"/><polygon class="i14-st" style="--k:2" points="86.37,24.80 87.43,27.54 90.37,27.70 88.08,29.56 88.84,32.40 86.37,30.80 83.90,32.40 84.66,29.56 82.38,27.70 85.32,27.54"/><polygon class="i14-st" style="--k:3" points="92.00,45.80 93.06,48.54 95.99,48.70 93.71,50.56 94.47,53.40 92.00,51.80 89.53,53.40 90.29,50.56 88.01,48.70 90.94,48.54"/><polygon class="i14-st" style="--k:4" points="86.37,66.80 87.43,69.54 90.37,69.70 88.08,71.56 88.84,74.40 86.37,72.80 83.90,74.40 84.66,71.56 82.38,69.70 85.32,69.54"/><polygon class="i14-st" style="--k:5" points="71.00,82.17 72.06,84.92 74.99,85.08 72.71,86.93 73.47,89.77 71.00,88.17 68.53,89.77 69.29,86.93 67.01,85.08 69.94,84.92"/><polygon class="i14-st" style="--k:6" points="50.00,87.80 51.06,90.54 53.99,90.70 51.71,92.56 52.47,95.40 50.00,93.80 47.53,95.40 48.29,92.56 46.01,90.70 48.94,90.54"/><polygon class="i14-st" style="--k:7" points="29.00,82.17 30.06,84.92 32.99,85.08 30.71,86.93 31.47,89.77 29.00,88.17 26.53,89.77 27.29,86.93 25.01,85.08 27.94,84.92"/><polygon class="i14-st" style="--k:8" points="13.63,66.80 14.68,69.54 17.62,69.70 15.34,71.56 16.10,74.40 13.63,72.80 11.16,74.40 11.92,71.56 9.63,69.70 12.57,69.54"/><polygon class="i14-st" style="--k:9" points="8.00,45.80 9.06,48.54 11.99,48.70 9.71,50.56 10.47,53.40 8.00,51.80 5.53,53.40 6.29,50.56 4.01,48.70 6.94,48.54"/><polygon class="i14-st" style="--k:10" points="13.63,24.80 14.68,27.54 17.62,27.70 15.34,29.56 16.10,32.40 13.63,30.80 11.16,32.40 11.92,29.56 9.63,27.70 12.57,27.54"/><polygon class="i14-st" style="--k:11" points="29.00,9.43 30.06,12.17 32.99,12.33 30.71,14.18 31.47,17.02 29.00,15.43 26.53,17.02 27.29,14.18 25.01,12.33 27.94,12.17"/></g><text class="i14-aj" x="50" y="63" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="40" fill="url(#mdotsL)" stroke="#7EA2FF" stroke-width=".35">AJ</text></svg>
+    <svg class="i14-mono" viewBox="0 0 100 100"><defs><pattern id="mdotsL" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r=".95" fill="#AFC6FF"/></pattern><radialGradient id="mglowL"><stop offset="0" stop-color="#2F55B3" stop-opacity=".6"/><stop offset="1" stop-color="#2F55B3" stop-opacity="0"/></radialGradient></defs><circle class="i14-glow" cx="50" cy="50" r="40" fill="url(#mglowL)"/><circle class="i14-ring" cx="50" cy="50" r="42" pathLength="100"/><circle class="i14-burst" cx="50" cy="50" r="30"/><g class="i14-stars" fill="#E6C66E"><polygon class="i14-st" style="--k:0" points="50.00,3.80 51.06,6.54 53.99,6.70 51.71,8.56 52.47,11.40 50.00,9.80 47.53,11.40 48.29,8.56 46.01,6.70 48.94,6.54"/><polygon class="i14-st" style="--k:1" points="71.00,9.43 72.06,12.17 74.99,12.33 72.71,14.18 73.47,17.02 71.00,15.43 68.53,17.02 69.29,14.18 67.01,12.33 69.94,12.17"/><polygon class="i14-st" style="--k:2" points="86.37,24.80 87.43,27.54 90.37,27.70 88.08,29.56 88.84,32.40 86.37,30.80 83.90,32.40 84.66,29.56 82.38,27.70 85.32,27.54"/><polygon class="i14-st" style="--k:3" points="92.00,45.80 93.06,48.54 95.99,48.70 93.71,50.56 94.47,53.40 92.00,51.80 89.53,53.40 90.29,50.56 88.01,48.70 90.94,48.54"/><polygon class="i14-st" style="--k:4" points="86.37,66.80 87.43,69.54 90.37,69.70 88.08,71.56 88.84,74.40 86.37,72.80 83.90,74.40 84.66,71.56 82.38,69.70 85.32,69.54"/><polygon class="i14-st" style="--k:5" points="71.00,82.17 72.06,84.92 74.99,85.08 72.71,86.93 73.47,89.77 71.00,88.17 68.53,89.77 69.29,86.93 67.01,85.08 69.94,84.92"/><polygon class="i14-st" style="--k:6" points="50.00,87.80 51.06,90.54 53.99,90.70 51.71,92.56 52.47,95.40 50.00,93.80 47.53,95.40 48.29,92.56 46.01,90.70 48.94,90.54"/><polygon class="i14-st" style="--k:7" points="29.00,82.17 30.06,84.92 32.99,85.08 30.71,86.93 31.47,89.77 29.00,88.17 26.53,89.77 27.29,86.93 25.01,85.08 27.94,84.92"/><polygon class="i14-st" style="--k:8" points="13.63,66.80 14.68,69.54 17.62,69.70 15.34,71.56 16.10,74.40 13.63,72.80 11.16,74.40 11.92,71.56 9.63,69.70 12.57,69.54"/><polygon class="i14-st" style="--k:9" points="8.00,45.80 9.06,48.54 11.99,48.70 9.71,50.56 10.47,53.40 8.00,51.80 5.53,53.40 6.29,50.56 4.01,48.70 6.94,48.54"/><polygon class="i14-st" style="--k:10" points="13.63,24.80 14.68,27.54 17.62,27.70 15.34,29.56 16.10,32.40 13.63,30.80 11.16,32.40 11.92,29.56 9.63,27.70 12.57,27.54"/><polygon class="i14-st" style="--k:11" points="29.00,9.43 30.06,12.17 32.99,12.33 30.71,14.18 31.47,17.02 29.00,15.43 26.53,17.02 27.29,14.18 25.01,12.33 27.94,12.17"/></g><text class="i14-aj" x="50" y="63" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="40" fill="url(#mdotsL)" stroke="#7EA2FF" stroke-width=".35">AJ</text></svg>
+    <img class="i14-photo" src="anto.webp" alt="" width="900" height="939">
     <div class="i14-name"><span style="--c:0">A</span><span style="--c:1">N</span><span style="--c:2">T</span><span style="--c:3">O</span><span class="sp"> </span><span style="--c:5">A</span><span style="--c:6">B</span><span style="--c:7">R</span><span style="--c:8">A</span><span style="--c:9">H</span><span style="--c:10">A</span><span style="--c:11">M</span><span class="sp"> </span><span style="--c:13" class="g">A</span><span class="sp"> </span><span style="--c:15" class="g">J</span></div>
     <div class="i14-role">Business Analyst · Product &amp; Growth Analytics</div>
     <div class="i14-count"><b id="ldn">0</b><span id="ldt">payments loaded</span></div>
@@ -1020,7 +1020,26 @@ html.calm .i14-replay{display:none}
 <div id="cur" aria-hidden="true"></div><div id="cur2" aria-hidden="true"></div>
 <div id="hud" aria-hidden="true"><b id="hudn">01</b><div><div id="hudt">EFPIP</div><div class="bar"><i id="hudb"></i></div></div></div>
 <canvas id="gl" aria-hidden="true"></canvas>
-<div id="hface" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="rgba(230,198,110,.28)" stroke-width=".35"/><g class="hf-st" fill="#E6C66E"><polygon points="50.00,0.40 50.65,2.11 52.47,2.20 51.05,3.34 51.53,5.10 50.00,4.10 48.47,5.10 48.95,3.34 47.53,2.20 49.35,2.11"/><polygon points="73.50,6.70 74.15,8.41 75.97,8.49 74.55,9.64 75.03,11.40 73.50,10.40 71.97,11.40 72.45,9.64 71.03,8.49 72.85,8.41"/><polygon points="90.70,23.90 91.35,25.61 93.18,25.70 91.75,26.84 92.23,28.60 90.70,27.60 89.17,28.60 89.66,26.84 88.23,25.70 90.06,25.61"/><polygon points="97.00,47.40 97.65,49.11 99.47,49.20 98.05,50.34 98.53,52.10 97.00,51.10 95.47,52.10 95.95,50.34 94.53,49.20 96.35,49.11"/><polygon points="90.70,70.90 91.35,72.61 93.18,72.70 91.75,73.84 92.23,75.60 90.70,74.60 89.17,75.60 89.66,73.84 88.23,72.70 90.06,72.61"/><polygon points="73.50,88.10 74.15,89.81 75.97,89.90 74.55,91.04 75.03,92.81 73.50,91.80 71.97,92.81 72.45,91.04 71.03,89.90 72.85,89.81"/><polygon points="50.00,94.40 50.65,96.11 52.47,96.20 51.05,97.34 51.53,99.10 50.00,98.10 48.47,99.10 48.95,97.34 47.53,96.20 49.35,96.11"/><polygon points="26.50,88.10 27.15,89.81 28.97,89.90 27.55,91.04 28.03,92.81 26.50,91.80 24.97,92.81 25.45,91.04 24.03,89.90 25.85,89.81"/><polygon points="9.30,70.90 9.94,72.61 11.77,72.70 10.34,73.84 10.83,75.60 9.30,74.60 7.77,75.60 8.25,73.84 6.82,72.70 8.65,72.61"/><polygon points="3.00,47.40 3.65,49.11 5.47,49.20 4.05,50.34 4.53,52.10 3.00,51.10 1.47,52.10 1.95,50.34 0.53,49.20 2.35,49.11"/><polygon points="9.30,23.90 9.94,25.61 11.77,25.70 10.34,26.84 10.83,28.60 9.30,27.60 7.77,28.60 8.25,26.84 6.82,25.70 8.65,25.61"/><polygon points="26.50,6.70 27.15,8.41 28.97,8.49 27.55,9.64 28.03,11.40 26.50,10.40 24.97,11.40 25.45,9.64 24.03,8.49 25.85,8.41"/></g></svg><div class="hf-in"><img src="anto-portrait.webp" alt="" width="600" height="600" decoding="async"></div><div class="hf-tag"><i></i>Anto · Coimbatore</div></div><!--/hface-->
+<div id="hface" aria-hidden="true"><img src="anto.webp" alt="" width="900" height="939" decoding="async"></div><!--/hface-->
+<script id="x14face">(()=>{/* full photo beside the headline, standing in front of the globe (desktop). Same spot in the intro and on the page. */
+const F=document.getElementById('hface');if(!F)return;
+const tr=el=>{const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().right};
+function lay(){const W=innerWidth,H=innerHeight,c=document.querySelector('.hero .copy');
+ if(W<980||!c){F.classList.remove('on');return null}
+ const k=(H/2)/(Math.tan(25*Math.PI/180)*7.2),gx=W/2+2.5*k,cy=H/2,r=2.15*1.02*k;
+ let lb=0;c.querySelectorAll('h1,#rIntro,.eyebrow').forEach(e=>{lb=Math.max(lb,tr(e))});
+ c.querySelectorAll('.roles>*,.starthere>*,.actions>*,.socials>*').forEach(e=>{lb=Math.max(lb,e.getBoundingClientRect().right)});
+ let h=2.25*r,w=h*900/939;const room=gx-lb-12;
+ if(.445*w>room){w=room/.445;h=w*939/900}
+ if(h<1.45*r){F.classList.remove('on');return null}
+ const bottom=cy+1.2*r,top=Math.max(96,bottom-h);h=bottom-top;w=h*900/939;const left=gx-.545*w;
+ Object.assign(F.style,{left:left+'px',top:(top+scrollY)+'px',width:w+'px',height:h+'px'});F.classList.add('on');
+ const cl=c.getBoundingClientRect().left;return {sl:cl,sw:Math.max(260,left+.1*w-cl-28)}}
+window.__hp=lay;lay();
+let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(lay,150)});
+addEventListener('load',lay);if(document.fonts)document.fonts.ready.then(lay);
+addEventListener('scroll',()=>{F.style.opacity=Math.max(0,Math.min(1,1-scrollY/(innerHeight*.7)))},{passive:true});
+})();</script>
 <div class="vignette" aria-hidden="true"></div>
 
 <header class="nav">
@@ -1525,7 +1544,8 @@ html.calm .i14-replay{display:none}
     try{ history.scrollRestoration='manual'; }catch(e){} scrollTo(0,0);
     const block=e=>{ if(e.cancelable) e.preventDefault(); };
     addEventListener('wheel',block,{passive:false}); addEventListener('touchmove',block,{passive:false});
-    L.className='i14'; L.style.display=''; L.style.removeProperty('--r'); n.textContent='0'; b.style.width='0'; c.classList.remove('ok'); $('ldt').textContent='payments loaded';
+    const F=$('hface'), P=window.__hp?window.__hp():null; L.className='i14'+(P?' hasp':''); L.style.display='';
+    if(F){ F.classList.remove('in'); if(P){ F.classList.add('intro'); L.style.setProperty('--sl',P.sl+'px'); L.style.setProperty('--sw',P.sw+'px'); } } L.style.removeProperty('--r'); n.textContent='0'; b.style.width='0'; c.classList.remove('ok'); $('ldt').textContent='payments loaded';
     const sk=document.createElement('button'); sk.type='button'; sk.className='i14-skip'; sk.textContent='Skip intro ↵'; document.body.appendChild(sk);
     const at=(ms,fn)=>T.push(setTimeout(fn,ms));
     const TOTAL=6362620, t0=performance.now()+150, D=1500;
@@ -1533,12 +1553,13 @@ html.calm .i14-replay{display:none}
       n.textContent=Math.round(TOTAL*e).toLocaleString('en-US'); b.style.width=(e*100)+'%';
       if(k<1) raf=requestAnimationFrame(count); else { $('ldt').textContent='rows · validated · no leakage ✓'; c.classList.add('ok'); } };
     raf=requestAnimationFrame(count);
-    at(60,()=>L.classList.add('s1')); at(1150,()=>L.classList.add('s2')); at(1950,()=>L.classList.add('s25')); at(2250,()=>L.classList.add('s3')); at(4300,()=>exit(1000));
+    at(60,()=>L.classList.add('s1')); at(1150,()=>L.classList.add('s2')); at(1600,()=>{ L.classList.add('s25'); if(F) F.classList.add('in'); }); at(2250,()=>L.classList.add('s3')); at(4300,()=>exit(1000));
     function exit(dur){ if(done) return; done=true; T.forEach(clearTimeout); cancelAnimationFrame(raf);
       L.classList.add('s1','s2','s25','s3','out'); n.textContent=TOTAL.toLocaleString('en-US'); b.style.width='100%';
-      const m=L.querySelector('.i14-mono').getBoundingClientRect(), cx=m.left+m.width/2, cy=m.top+m.height/2;
+      if(F) F.classList.add('in');
+      const ph=P?F.getBoundingClientRect():L.querySelector('.i14-photo').getBoundingClientRect();
+      const cx=ph.left+ph.width*.545, cy=ph.top+ph.height*(P?.3:.32);
       const R=Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy))+60;
-      window.__i14fly={x:cx,y:cy,d:m.width*.66,t:performance.now()+(dur>600?250:0),dur:dur+150};
       removeEventListener('wheel',block); removeEventListener('touchmove',block); removeEventListener('keydown',skip,true); L.removeEventListener('pointerdown',skip);
       const h=location.hash&&document.getElementById(location.hash.slice(1)); if(h) h.scrollIntoView(); else scrollTo(0,0);
       try{ history.scrollRestoration='auto'; }catch(e){}
@@ -1547,7 +1568,7 @@ html.calm .i14-replay{display:none}
       sk.remove(); readyOnce(); const s0=performance.now()+(dur>600?250:0);
       const op=t=>{ const k=Math.max(0,Math.min(1,(t-s0)/dur)), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2, r=R*e;
         L.style.setProperty('--r',r+'px'); ed.style.width=ed.style.height=(2*r)+'px'; ed.style.opacity=String(1-k*k);
-        if(k<1) requestAnimationFrame(op); else { L.style.display='none'; L.classList.remove('open'); ed.remove(); running=false; } };
+        if(k<1) requestAnimationFrame(op); else { L.style.display='none'; L.classList.remove('open'); ed.remove(); if(F) F.classList.remove('intro'); running=false; } };
       requestAnimationFrame(op); }
     function skip(e){ if(e.type==='keydown'){ if(['Shift','Control','Alt','Meta','Tab'].includes(e.key)) return; e.preventDefault(); e.stopImmediatePropagation(); }
       exit(550); }
@@ -1557,7 +1578,7 @@ html.calm .i14-replay{display:none}
   /* plays every time the site is opened or reloaded; skipped when moving inside the site (Back, or a link from another page here) */
   const nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{}, ref=document.referrer||'';
   const inside=nav.type==='back_forward'||(nav.type!=='reload'&&ref.indexOf(location.origin+'/')===0);
-  if(reduce||calmNow()||(inside&&!force)){ $('loader').style.display='none'; readyOnce(); }
+  if(reduce||calmNow()||(inside&&!force)){ $('loader').style.display='none'; readyOnce(); const F=$('hface'); if(F) F.classList.add('in'); }
   else intro();
   /* /i14 */
 
@@ -2226,7 +2247,7 @@ ORDER BY area_type, rank_in_type;`},
   for(let i=0;i<N2;i++){ const y=1-(i/(N2-1))*2, r=Math.sqrt(1-y*y), th=i*2.399963, R=1.35; ip.set([Math.cos(th)*r*R,y*R,Math.sin(th)*r*R],i*3); }
   ig.setAttribute('position',new THREE.BufferAttribute(ip,3));
   const innerMat=new THREE.PointsMaterial({size:mobile?.05:.038,map:mat.map,color:0x9FB8FF,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0});
-  const inner=new THREE.Points(ig,innerMat); scene.add(inner); window.__glob={group,camera,THREE};
+  const inner=new THREE.Points(ig,innerMat); scene.add(inner);
 
   function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
   resize(); addEventListener('resize',resize);
@@ -2437,21 +2458,5 @@ const pt=r.querySelectorAll('.x10pt button'),tb=r.querySelector('.x10t');pt.forE
 const tl=r.querySelector('.x10tl');if(tl&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tl.classList.add('anim');io.disconnect()}})},{threshold:.3});io.observe(tl)}}
 document.querySelectorAll('.x10sl button[data-u]').forEach(b=>b.addEventListener('click',()=>{const u='https://anto-abraham.vercel.app/'+b.dataset.u;const done=()=>{b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1600)};(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(done,()=>{window.open(u,'_blank','noopener')})}));})();</script>
 <script src="search.js" defer id="x10s"></script>
-<script id="x14face">(()=>{/* hero portrait at the center of the globe (desktop); flies in from the intro */
-const F=document.getElementById('hface');if(!F)return;const H=document.documentElement;let v=null,e=null,shown=0,last={x:-9e9,y:0,d:0,o:-1};
-const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-function loop(now){requestAnimationFrame(loop);const G=window.__glob;
- const ok=G&&innerWidth>=980&&!H.classList.contains('calm')&&!H.classList.contains('nogl')&&document.body.classList.contains('ready')&&scrollY<innerHeight*1.1;
- if(!ok){if(F.classList.contains('on'))F.classList.remove('on','fly');shown=0;last.x=-9e9;return}
- if(!v){v=new G.THREE.Vector3();e=new G.THREE.Vector3()}
- const g=G.group;v.copy(g.position).project(G.camera);e.set(g.position.x+1.12*g.scale.x,g.position.y,g.position.z).project(G.camera);
- let x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight,d=Math.abs(e.x-v.x)*innerWidth;
- const fade=Math.max(0,Math.min(1,1-scrollY/(innerHeight*.45)));
- let op=fade;const f=window.__i14fly;
- if(f&&now<f.t+f.dur){const k=ease(Math.max(0,Math.min(1,(now-f.t)/f.dur)));x=f.x+(x-f.x)*k;y=f.y+(y-f.y)*k;d=f.d+(d-f.d)*k;F.classList.add('fly');op=1}
- else{F.classList.remove('fly');if(f)window.__i14fly=null;shown=Math.min(1,shown+.04);op*=f===undefined&&!window.__i14seenfly?shown:1}
- if(!F.classList.contains('on'))F.classList.add('on');
- if(Math.abs(x-last.x)+Math.abs(y-last.y)+Math.abs(d-last.d)+Math.abs(op-last.o)>.2){F.style.width=F.style.height=d+'px';F.style.transform=`translate(${x-d/2}px,${y-d/2}px)`;F.style.opacity=op;last={x,y,d,o:op}}}
-requestAnimationFrame(loop);})();</script>
 </body>
 </html>
