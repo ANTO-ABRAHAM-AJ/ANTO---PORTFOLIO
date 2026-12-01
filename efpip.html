@@ -417,12 +417,13 @@ h2:hover .anch,.anch:focus-visible{opacity:1}
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   ::view-transition-old(root){animation:.28s cubic-bezier(.4,0,1,1) both vtout}
-  ::view-transition-new(root){animation:.42s cubic-bezier(0,0,.2,1) both vtin}
+  ::view-transition-new(root){animation:.6s cubic-bezier(.6,0,.25,1) both vtiris}
   .nav .ava{view-transition-name:ava}
   ::view-transition-group(ava){animation-duration:.45s}
 }
 @keyframes vtout{to{opacity:0;transform:translateY(-8px)}}
 @keyframes vtin{from{opacity:0;transform:translateY(12px)}}
+@keyframes vtiris{from{clip-path:circle(0% at 50% 42%)}to{clip-path:circle(140% at 50% 42%)}}
 .sb5{position:fixed;display:block;opacity:1;z-index:9995;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;background:#E6C66E;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 </style>
 <style id="mmcss">

@@ -773,12 +773,13 @@ h2:hover .anch,.anch:focus-visible{opacity:1}
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   ::view-transition-old(root){animation:.28s cubic-bezier(.4,0,1,1) both vtout}
-  ::view-transition-new(root){animation:.42s cubic-bezier(0,0,.2,1) both vtin}
+  ::view-transition-new(root){animation:.6s cubic-bezier(.6,0,.25,1) both vtiris}
   .nav .ava{view-transition-name:ava}
   ::view-transition-group(ava){animation-duration:.45s}
 }
 @keyframes vtout{to{opacity:0;transform:translateY(-8px)}}
 @keyframes vtin{from{opacity:0;transform:translateY(12px)}}
+@keyframes vtiris{from{clip-path:circle(0% at 50% 42%)}to{clip-path:circle(140% at 50% 42%)}}
 .sb5{position:fixed;display:block;opacity:1;z-index:9995;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;background:#E6C66E;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 </style>
 <style id="mmcss">
@@ -1038,6 +1039,34 @@ html.calm .i14-replay{display:none}
 @media (prefers-reduced-motion:reduce){.i14-replay{display:none}}
 </style>
 <link rel="preload" as="image" href="anto.webp">
+<style id="x15css">
+#x15orb{position:fixed;inset:0;pointer-events:none;z-index:2;display:none}
+#x15orb.on{display:block}
+.x15c{position:absolute;left:0;top:0;display:flex;align-items:baseline;gap:8px;white-space:nowrap;padding:8px 13px;border-radius:999px;background:rgba(10,16,38,.78);border:1px solid rgba(230,198,110,.4);box-shadow:0 0 24px rgba(47,85,179,.35);color:#C9D3EC;font:500 11.5px/1 var(--mono);text-decoration:none;pointer-events:auto;will-change:transform,opacity;backdrop-filter:blur(4px)}
+.x15c b{font:400 19px/1 var(--display);color:#F3DA8E;letter-spacing:.01em}
+.x15c span{letter-spacing:.06em}
+.x15c:hover,.x15c:focus-visible{border-color:#E6C66E;color:#fff;outline:none;box-shadow:0 0 0 1px #E6C66E,0 0 30px rgba(230,198,110,.35)}
+html.calm #x15orb{display:none!important}
+/* phones: a calmer first screen */
+@media (max-width:600px){
+ main#top>.status{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:8px;padding-top:12px;font-size:11px}
+ main#top>.status>div{background:rgba(8,12,26,.6);border:1px solid var(--line);border-radius:999px;padding:6px 10px;white-space:nowrap;backdrop-filter:blur(6px)}
+ main#top>.status>div>span{display:none}
+ main#top>.status>div:first-child{display:none}
+ main#top>.status>div:not(.st-ok){display:none}
+ #scr{font-size:10.5px;letter-spacing:.06em}
+ .roles button{white-space:nowrap}
+}
+.roles button .x15a{font:inherit;letter-spacing:inherit;text-transform:none;color:inherit;padding:0;margin:0;display:inline;grid-column:auto}
+@media (max-width:420px){ .roles button .x15a{display:none} main#top>.status{font-size:10.5px} }
+@media (max-width:380px){ #scr{font-size:10px;letter-spacing:.03em} }
+/* section headings: a gold line draws out from the star when the section arrives */
+.eyebrow.x15e::after{content:"";display:inline-block;vertical-align:middle;height:1px;width:0;margin-left:12px;background:linear-gradient(90deg,rgba(230,198,110,.9),rgba(230,198,110,0));transition:width 1.1s .15s cubic-bezier(.2,.8,.2,1)}
+.eyebrow.x15e.x15on::after{width:clamp(36px,6vw,72px)}
+@media (prefers-reduced-motion:reduce){.eyebrow.x15e::after{transition:none}}
+@media print{.eyebrow.x15e::after{display:none}}
+@media print{#x15orb{display:none!important}}
+</style>
 </head>
 <body>
 <div id="loader" class="i14" aria-hidden="true">
@@ -1060,6 +1089,7 @@ html.calm .i14-replay{display:none}
 <div id="cur" aria-hidden="true"></div><div id="cur2" aria-hidden="true"></div>
 <div id="hud" aria-hidden="true"><b id="hudn">01</b><div><div id="hudt">EFPIP</div><div class="bar"><i id="hudb"></i></div></div></div>
 <canvas id="gl" aria-hidden="true"></canvas>
+<div id="x15orb" aria-label="Key results"><a class="x15c" href="efpip.html#honest" data-k="0"><b>6.36M</b><span>transactions checked · EFPIP</span></a><a class="x15c" href="orgee.html#experiment" data-k="1"><b>p = 0.81</b><span>A/B test said no · ORGEE</span></a><a class="x15c" href="pulse.html#optimize" data-k="2"><b>−13%</b><span>lost jobs · PULSE</span></a></div><!--/x15orb-->
 <div class="vignette" aria-hidden="true"></div>
 
 <header class="nav">
@@ -1090,7 +1120,7 @@ html.calm .i14-replay{display:none}
     <div class="copy">
       <div class="eyebrow" id="scr" data-text="Business Analyst · Product &amp; Growth Analytics">Business Analyst · Product &amp; Growth Analytics</div>
       <h1><span class="ln"><span style="--i:0">An engineer</span></span><span class="ln"><span style="--i:1">who thinks like a</span></span><span class="ln"><span style="--i:2"><em>business analyst.</em></span></span></h1>
-      <div class="roles fade-up" style="--i:0" role="group" aria-label="Show this site for a role"><span>Hiring for</span><button type="button" data-role="ba" aria-pressed="true">Business Analyst</button><button type="button" data-role="pa" aria-pressed="false">Product Analyst</button><button type="button" data-role="da" aria-pressed="false">Data Analyst</button></div>
+      <div class="roles fade-up" style="--i:0" role="group" aria-label="Show this site for a role"><span>Hiring for</span><button type="button" data-role="ba" aria-pressed="true">Business<span class="x15a"> Analyst</span></button><button type="button" data-role="pa" aria-pressed="false">Product<span class="x15a"> Analyst</span></button><button type="button" data-role="da" aria-pressed="false">Data<span class="x15a"> Analyst</span></button></div>
       <p class="intro fade-up" style="--i:0" id="rIntro">I'm Anto, an EEE undergraduate at Amrita Vishwa Vidyapeetham. I take business questions all the way to decisions, and I don't trust a number until I've checked it.</p>
       <div class="starthere fade-up" style="--i:1" id="rStart"></div>
       <div class="actions fade-up" style="--i:1">
@@ -1569,7 +1599,7 @@ html.calm .i14-replay{display:none}
   const onCase=(i,f)=>{ if(caseDone[i]) f(); else (caseWait[i]=caseWait[i]||[]).push(f); };
   addEventListener('load',()=>setTimeout(loadCases,600));
   function intro(full){
-    if(running) return; running=true; loadCases();
+    if(running) return; running=true; if(document.readyState==='complete') loadCases(); else addEventListener('load',loadCases,{once:true});
     let quick=false; try{ quick=!full&&!force&&sessionStorage.getItem('aa_i14')==='1'; sessionStorage.setItem('aa_i14','1'); }catch(e){}
     const L=$('loader'), T=[], bar=$('ldb'), END=quick?1500:6300; let raf=0, done=false, outT=0, tagT=0; const t0=performance.now()-(quick?3000:0), tS=performance.now();
     const R=RL[roleKey()];
@@ -2320,6 +2350,35 @@ ORDER BY area_type, rank_in_type;`},
     const spread=isP?.18:.26*Math.sqrt(rnd()); const a=rnd()*Math.PI*2;
     S3.set([cx+Math.cos(a)*spread, cy+Math.sin(a)*spread, (rnd()-.5)*.25], i*3); K3.set(isP?C.gold:C.blue, i*3); }
   const SH=[S0,S1,S2,S3,S0], KC=[K0,K1,K2,K3,K0];
+  /* x15 role shapes: the globe answers the "Hiring for" buttons */
+  const RSH={}, RKC={};
+  (()=>{ const seg=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+    const box=(cx,cy,w,h,t)=>{ const P=2*(w+h), d=t*P; if(d<w) return [cx-w/2+d,cy+h/2]; if(d<w+h) return [cx+w/2,cy+h/2-(d-w)]; if(d<2*w+h) return [cx+w/2-(d-w-h),cy-h/2]; return [cx-w/2,cy-h/2+(d-2*w-h)]; };
+    // BA: Question -> Data -> Analysis -> Decision
+    const ba=new Float32Array(N*3), bk=new Float32Array(N*3), xs=[-2.55,-.85,.85,2.55];
+    for(let i=0;i<N;i++){ const r=rnd(); let p,c=C.blue;
+      if(r<.72){ const n=i%4; p=box(xs[n],0,1.15,.78,rnd()); if(n===3) c=C.gold; }
+      else if(r<.95){ const n=i%3, t=rnd(); p=seg([xs[n]+.62,0],[xs[n+1]-.62,0],t); if(t>.82) p[1]+=(rnd()-.5)*(1-t)*1.4; c=C.gold; }
+      else { p=[(rnd()-.5)*6.4,(rnd()-.5)*2.6]; c=C.blue; }
+      ba.set([p[0]+(rnd()-.5)*.03,p[1]+(rnd()-.5)*.03,(rnd()-.5)*.12],i*3); bk.set(c,i*3); }
+    RSH.ba=ba; RKC.ba=bk;
+    // PA: the ORGEE funnel, with the leak falling out
+    const pa=new Float32Array(N*3), pk=new Float32Array(N*3), fv=[500,406,151,82,47];
+    for(let i=0;i<N;i++){ const r=rnd();
+      if(r<.86){ const l=Math.min(4,Math.floor(rnd()*5)), w=3.9*fv[l]/500+.25, y=1.55-l*.78; pa.set([(rnd()-.5)*w,y+(rnd()-.5)*.36,(rnd()-.5)*.12],i*3); pk.set(l===4?C.green:C.blue,i*3); }
+      else { const side=rnd()<.5?-1:1, t=rnd(); pa.set([side*(.9+t*1.9),.9-t*2.6,(rnd()-.5)*.2],i*3); pk.set(C.red,i*3); } }
+    RSH.pa=pa; RKC.pa=pk;
+    // DA: a dashboard - bars, a baseline and a gold trend line
+    const da=new Float32Array(N*3), dk=new Float32Array(N*3), hb=[1.1,1.7,1.4,2.3,2.0,2.8], bx=i=>-2.5+i*1.0;
+    for(let i=0;i<N;i++){ const r=rnd();
+      if(r<.7){ const b=i%6, h=hb[b]; da.set([bx(b)+(rnd()-.5)*.62,-1.45+rnd()*h,(rnd()-.5)*.12],i*3); dk.set(C.blue,i*3); }
+      else if(r<.8){ da.set([-3.1+rnd()*6.2,-1.5+(rnd()-.5)*.03,0],i*3); dk.set(C.blue,i*3); }
+      else { const t=rnd()*5, b=Math.floor(t), u=t-b, y=-1.45+hb[b]+(hb[Math.min(5,b+1)]-hb[b])*u+.25; da.set([bx(b)+u,y+(rnd()-.5)*.04,.05],i*3); dk.set(C.gold,i*3); } }
+    RSH.da=da; RKC.da=dk;
+    [ba,pa,da].forEach(S=>{ for(let i=0;i<S.length;i+=3){ S[i]=S[i]*.66+.14; S[i+1]*=.7; } }); })();
+  let roleK=null, roleT=-1e9; const ROLE_HOLD=2600;
+  window.__globeRole=k=>{ if(!RSH[k]||reduce||innerWidth<980) return; roleK=k; roleT=performance.now(); };
+  const roleW=now=>{ if(!roleK) return 0; const a=(now-roleT)/1000; const w=a<.9?ease(a/.9):a<.9+ROLE_HOLD/1000?1:Math.max(0,1-ease((a-.9-ROLE_HOLD/1000)/.9)); if(w<=0&&a>1) roleK=null; return w; };
 
   // intro: points fly in from a wide scatter
   const START=new Float32Array(N*3); for(let i=0;i<N*3;i++) START[i]=(rnd()-.5)*22;
@@ -2372,8 +2431,10 @@ ORDER BY area_type, rank_in_type;`},
     const pX=((mx*2*halfW)-group.position.x)/sc, pY=((-my*2*halfH)-group.position.y)/sc;
     const cr=Math.cos(group.rotation.y), sr=Math.sin(group.rotation.y);
 
+    const rw=(cur<.6&&roleK)?roleW(now)*(1-Math.min(1,cur/.6)):0, RS=rw?RSH[roleK]:null, RK=rw?RKC[roleK]:null, cRY=Math.cos(group.rotation.y), sRY=Math.sin(group.rotation.y); /* x15 blend */
     for(let k=0;k<N;k++){ const o=k*3;
       let x=A[o]+(B[o]-A[o])*f, y=A[o+1]+(B[o+1]-A[o+1])*f, z=A[o+2]+(B[o+2]-A[o+2])*f;
+      if(rw){ const sx=RS[o],sy=RS[o+1],sz=RS[o+2], lx=sx*cRY-sz*sRY, lz=sx*sRY+sz*cRY, gx=lx/(group.scale.x||1)*1.0; x+=(lx-x)*rw; y+=(sy-y)*rw; z+=(lz-z)*rw; }
       if(pulseW&&partner[k]){ const ph=k*.37; x+=Math.sin(t*.6+ph)*.42*pulseW; y+=Math.cos(t*.5+ph)*.3*pulseW; }
       let tx=0,ty=0,tz=0;
       if(active){ const xr=x*cr+z*sr, dx=xr-pX, dy=y-pY, d2=dx*dx+dy*dy;
@@ -2383,7 +2444,8 @@ ORDER BY area_type, rank_in_type;`},
       const sAge=(now-shockT)/1000; if(sAge<2.2){ const rr=Math.sqrt(x*x+y*y+z*z)||1, front=sAge*3.2, amp=.55*Math.exp(-((rr-front)**2)/.18)*(1-sAge/2.2); x+=x/rr*amp; y+=y/rr*amp; z+=z/rr*amp; }
       if(ie<1){ x=START[o]+(x-START[o])*ie; y=START[o+1]+(y-START[o+1])*ie; z=START[o+2]+(z-START[o+2])*ie; }
       pos[o]=x; pos[o+1]=y; pos[o+2]=z;
-      col[o]=CA[o]+(CB[o]-CA[o])*f; col[o+1]=CA[o+1]+(CB[o+1]-CA[o+1])*f; col[o+2]=CA[o+2]+(CB[o+2]-CA[o+2])*f; }
+      col[o]=CA[o]+(CB[o]-CA[o])*f; col[o+1]=CA[o+1]+(CB[o+1]-CA[o+1])*f; col[o+2]=CA[o+2]+(CB[o+2]-CA[o+2])*f;
+      if(rw){ col[o]+=(RK[o]-col[o])*rw; col[o+1]+=(RK[o+1]-col[o+1])*rw; col[o+2]+=(RK[o+2]-col[o+2])*rw; } }
     geo.attributes.position.needsUpdate=true; geo.attributes.color.needsUpdate=true;
 
     const wide=innerWidth>=980;
@@ -2404,12 +2466,13 @@ ORDER BY area_type, rank_in_type;`},
     const hbr=$('honest').getBoundingClientRect(), onH=hbr.top<innerHeight*.7&&hbr.bottom>innerHeight*.3;
     canvas.style.opacity = story.getBoundingClientRect().bottom<-innerHeight*.2 ? .7 : onCopy ? .4 : onH ? .45 : heroText ? .7 : 1;
 
-    const gv=Math.max(0,1-cur*1.7,Math.min(1,(cur-3.3)*1.4))*ie;   // globe-only extras fade out as the morph begins
+    const gv=Math.max(0,1-cur*1.7,Math.min(1,(cur-3.3)*1.4))*ie*(1-rw*.9); /* x15 gv */   // globe-only extras fade out as the morph begins
     [atmo,coreS,inner].forEach(o=>{ o.position.copy(group.position); });
     atmo.scale.setScalar(7.4*group.scale.x); coreS.scale.setScalar(5*group.scale.x); inner.scale.setScalar(group.scale.x);
     atmoMat.opacity=.85*gv; coreMat.opacity=.9*gv; innerMat.opacity=.55*gv;
     inner.rotation.y=-t*.18; inner.rotation.x=.3+Math.sin(t*.2)*.1;
     if(!document.documentElement.classList.contains('calm')) renderer.render(scene,camera);
+    if(window.__x15orb) window.__x15orb(now,t,group,camera,ie,rw,wide); /* x15 orbit call */
     onScroll(cur);
     if(!reduce) requestAnimationFrame(frame);
   }
@@ -2556,5 +2619,23 @@ const pt=r.querySelectorAll('.x10pt button'),tb=r.querySelector('.x10t');pt.forE
 const tl=r.querySelector('.x10tl');if(tl&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tl.classList.add('anim');io.disconnect()}})},{threshold:.3});io.observe(tl)}}
 document.querySelectorAll('.x10sl button[data-u]').forEach(b=>b.addEventListener('click',()=>{const u='https://anto-abraham.vercel.app/'+b.dataset.u;const done=()=>{b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),1600)};(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(done,()=>{window.open(u,'_blank','noopener')})}));})();</script>
 <script src="search.js" defer id="x10s"></script>
+<script id="x15js">(()=>{const W=document.getElementById('x15orb');if(!W)return;const C=[...W.querySelectorAll('.x15c')];let lb=0,V=null;
+const tr=el=>{const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().right};
+const measure=()=>{const c=document.querySelector('.hero .copy');lb=0;if(!c)return;c.querySelectorAll('h1,#rIntro,.eyebrow').forEach(e=>{lb=Math.max(lb,tr(e))});c.querySelectorAll('.roles>*,.starthere>*,.actions>*').forEach(e=>{lb=Math.max(lb,e.getBoundingClientRect().right)})};
+addEventListener('resize',measure);addEventListener('load',measure);if(document.fonts)document.fonts.ready.then(measure);setTimeout(measure,1500);
+document.addEventListener('click',e=>{const b=e.target.closest('.roles button');if(b&&scrollY<innerHeight*.6&&window.__globeRole)window.__globeRole(b.dataset.role)});
+document.querySelectorAll('.eyebrow').forEach(e=>{if(e.id!=='scr')e.classList.add('x15e')});
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('x15on');io.unobserve(en.target)}}),{threshold:.6});document.querySelectorAll('.eyebrow.x15e').forEach(e=>io.observe(e))}else document.querySelectorAll('.eyebrow.x15e').forEach(e=>e.classList.add('x15on'));
+window.__x15orb=(now,t,g,cam,ie,rw,wide)=>{const vis=wide&&document.body.classList.contains('ready')&&scrollY<innerHeight*.6&&!document.documentElement.classList.contains('calm');
+ if(!vis){if(W.classList.contains('on'))W.classList.remove('on');return}
+ if(!W.classList.contains('on')){W.classList.add('on');measure()}
+ if(!V)V=new THREE.Vector3();const fade=Math.max(0,Math.min(1,1-scrollY/(innerHeight*.45)))*ie*(1-rw);const sc=g.scale.x||1;
+ const P=C.map((c,k)=>{const a=t*.11+k*2.0944+.6,x=2.75*Math.cos(a),y=1.05*Math.cos(a)+.6*Math.sin(a)+.1,z=2.75*Math.sin(a);
+  V.set(g.position.x+x*sc,g.position.y+y*sc,z*sc).project(cam);const px=(V.x+1)/2*innerWidth,py=(1-V.y)/2*innerHeight,front=(Math.sin(a)+1)/2;
+  const w=c.offsetWidth,h=c.offsetHeight,left=Math.cos(a)<0;let X=left?px:px-w;X=Math.max(X,lb+18);X=Math.min(X,innerWidth-w-16);return {c,X,Y:py-h/2,w,h,front}});
+ P.slice().sort((A,B)=>B.front-A.front).forEach((p,i,arr)=>{for(let j=0;j<i;j++){const q=arr[j];if(p.X<q.X+q.w&&q.X<p.X+p.w&&p.Y<q.Y+q.h+6&&q.Y<p.Y+p.h+6){p.Y=p.Y+p.h/2<q.Y+q.h/2?q.Y-p.h-8:q.Y+q.h+8}}});
+ P.forEach(({c,X,Y,front})=>{const sc2=.82+.18*front;c.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) scale(${sc2.toFixed(3)})`;
+  c.style.opacity=(fade*(.35+.65*front)).toFixed(3);c.style.zIndex=front>.5?2:1;c.style.pointerEvents=fade*front>.4?'auto':'none';c.tabIndex=fade>.3?0:-1})};
+})();</script>
 </body>
 </html>
