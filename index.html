@@ -1216,7 +1216,7 @@ html.calm .stage .dpbtn{display:none}
       <div class="actions fade-up" style="--i:1">
         <a class="btn primary mag" href="#work">Watch the data tell it →</a>
         <a class="btn ghost mag" href="Anto_Abraham_Resume.pdf">Download resume</a>
-        <button class="btn ghost mag" type="button" id="tourBtn">Take the 60-second tour ▸</button>
+        <button class="btn ghost mag" type="button" id="tourBtn">▶ Play the whole site · 2 min</button>
       </div>
       <div class="socials fade-up" style="--i:2">
         <a href="https://www.linkedin.com/in/anto-abraham-197a80434/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -2689,31 +2689,52 @@ document.querySelectorAll('main section[id]').forEach(sec=>{const h=sec.querySel
 })();</script>
 <div class="tour" id="tour" role="dialog" aria-modal="false" aria-labelledby="tourT" aria-hidden="true" inert><div class="th"><span id="tourN">Tour · 1 / 8</span><button type="button" id="tourX">Exit tour · Esc</button></div><h4 id="tourT"></h4><p id="tourD" aria-live="polite"></p><div class="tb"><i id="tourBar"></i></div><div class="tc"><button type="button" id="tourB">← Back</button><button type="button" class="nx" id="tourNx">Next →</button><span class="sp"><button type="button" id="tourP" style="all:unset;cursor:pointer">❚❚ Pause</button></span></div></div><!--/tour-->
 <script id="tourjs">(()=>{const $=i=>document.getElementById(i),btn=$('tourBtn');if(!btn)return;
+/* [element, title, caption, seconds to stay, element to centre (optional)] */
 const S=[
- ['.hero h1','Hi, I\'m Anto.','An EEE undergraduate who takes business questions all the way to a decision. Pick the role you\'re hiring for and the site adapts.'],
- ['#about h2','Why business analysis','I chose engineering for electric vehicles, then found I cared most about the business behind them.'],
- ['#honest .hb-num','The number I\'m proudest of','My fraud model scored 99% recall. I found four leaking features and reported the honest 85% instead.'],
- ['#work','Three questions, three industries','FinTech fraud, e-commerce growth and a mobility marketplace. Scroll the globe to watch each one unfold.'],
- ['#dwall h2','Ten Power BI pages','Real dashboards from the three projects. Each one ends in a decision. Click any to enlarge it.'],
- ['#proof h2','Proof, not skill bars','Every skill links to the exact place I used it.'],
- ['#play h2','Run it yourself','A real SQL engine in your browser. Switch the tab to query my resume instead of reading it.'],
- ['#contact h2','That\'s the tour','Email me, grab the resume or the portfolio pack, or save my contact in one tap.'],
+ ['.hero h1','Hi, I\'m Anto.','An EEE undergraduate who takes business questions all the way to a decision. Pick the role you\'re hiring for and the site adapts.',6],
+ ['#stage','Meet Anto','Why I moved from engineering to analysis, and my photo turned into the data behind my three projects.',10],
+ ['#honest .hb-num','The number I\'m proudest of','My fraud model scored 99% recall. I found four leaking features and reported the honest 85% instead.',6],
+ ['#p1','EFPIP · FinTech fraud','The existing rule caught 16 of 8,213 frauds. My model catches 85% at 78% precision, after a leakage check.',6],
+ ['#p2','ORGEE · E-commerce growth','Three of five growth ideas rejected. The A/B test said no (p = 0.81), and I reported it.',6],
+ ['#p3','PULSE · Mobility marketplace','72% of lost jobs were partners in the wrong place. Repositioning with OR-Tools cut lost jobs by 13%.',6],
+ ['#desk','What I do','Raw data in, a decision out. The monitor shows my real Power BI dashboards.',7],
+ ['#dwall','Ten Power BI pages','Real dashboards from the three projects. Each one ends in a decision.',3,'end'],
+ ['#compare h2','Three projects, one way of working','The same habit in three industries: ask, check, decide.',5],
+ ['#four','Four kinds of analytics','What happened, why, what will happen, what to do: one real number for each.',9],
+ ['#proof h2','Proof, not skill bars','Every skill links to the exact place I used it.',5],
+ ['#play h2','Run it yourself','A real SQL engine in your browser, my resume as a database, and my A/B test calculator.',6],
+ ['#thinking h2','How I think','Five principles, each learned the hard way.',5],
+ ['#journey h2','The journey','From engineering to business intelligence, step by step.',5],
+ ['#asked h2','Questions recruiters ask','Short answers, each linked to its proof.',6],
+ ['#contact h2','That\'s the whole site','Email me, grab the resume or the portfolio pack, or save my contact in one tap.',8],
 ];
-const DUR=7500,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,tour=$('tour'),ring=document.createElement('div');ring.className='tring';ring.setAttribute('aria-hidden','true');document.body.appendChild(ring);
-let i=0,on=false,paused=false,t0=0,el=null,raf=0,left=DUR;
-const place=()=>{ if(!on) return; if(el){ const r=el.getBoundingClientRect(),p=14; ring.style.left=(r.left-p)+'px'; ring.style.top=(r.top-p)+'px'; ring.style.width=(r.width+2*p)+'px'; ring.style.height=Math.min(r.height+2*p,innerHeight*.7)+'px'; }
-  if(!paused){ const k=Math.min(1,(performance.now()-t0)/left); $('tourBar').style.width=((1-left/DUR)+k*left/DUR)*100+'%'; if(k>=1){ go(i+1); return; } }
-  raf=requestAnimationFrame(place); };
-function go(n){ if(n>=S.length){ stop(); return; } i=Math.max(0,n); const [sel,t,d]=S[i]; el=document.querySelector(sel);
-  $('tourN').textContent='Tour · '+(i+1)+' / '+S.length; $('tourT').textContent=t; $('tourD').textContent=d; $('tourB').disabled=i===0; $('tourB').style.opacity=i?1:.4; $('tourNx').textContent=i===S.length-1?'Finish ✓':'Next →';
-  if(el){ el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); el.closest('section,div')?.querySelectorAll('.rv').forEach(x=>x.classList.add('in')); }
-  left=DUR; t0=performance.now(); $('tourBar').style.width='0'; cancelAnimationFrame(raf); raf=requestAnimationFrame(place); }
-function start(){ on=true; paused=false; $('tourP').textContent='❚❚ Pause'; tour.classList.add('on'); tour.setAttribute('aria-hidden','false'); tour.inert=false; ring.classList.add('on'); go(0); $('tourNx').focus({preventScroll:true}); }
-function stop(){ on=false; cancelAnimationFrame(raf); tour.classList.remove('on'); tour.setAttribute('aria-hidden','true'); tour.inert=true; ring.classList.remove('on'); btn.focus({preventScroll:true}); }
-function pause(v){ if(v===paused) return; paused=v; if(v){ left=Math.max(0,left-(performance.now()-t0)); } else { t0=performance.now(); } $('tourP').textContent=v?'▶ Resume':'❚❚ Pause'; }
-btn.addEventListener('click',start); $('tourX').onclick=stop; $('tourNx').onclick=()=>go(i+1); $('tourB').onclick=()=>go(i-1); $('tourP').onclick=()=>pause(!paused);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,tour=$('tour'),ring=document.createElement('div');ring.className='tring';ring.setAttribute('aria-hidden','true');document.body.appendChild(ring);
+let i=0,on=false,paused=false,raf=0,el=null,mode='idle',g0=0,gFrom=0,gTo=0,gDur=0,left=0,t0=0,DUR=6000;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const targetY=(e,how)=>{ const r=e.getBoundingClientRect(), y=scrollY+r.top; if(how==='end') return Math.max(0,y+r.height-innerHeight); return Math.max(0,y+r.height/2-innerHeight/2-(r.height>innerHeight*.8?(r.height-innerHeight*.8)/2:0)); };
+const sy=y=>{ try{ window.scrollTo({top:y,behavior:'instant'}); }catch(e){ window.scrollTo(0,y); } };
+function ringTo(){ if(!el||mode!=='dwell'){ ring.classList.remove('on'); return; } const r=el.getBoundingClientRect(),p=14; ring.classList.add('on'); ring.style.left=(r.left-p)+'px'; ring.style.top=(Math.max(70,r.top)-p)+'px'; ring.style.width=(r.width+2*p)+'px'; ring.style.height=Math.min(r.height+2*p,innerHeight*.7)+'px'; }
+function loop(){ if(!on) return; const now=performance.now();
+  if(mode==='glide'&&!paused){ const k=Math.min(1,(now-g0)/gDur); sy(gFrom+(gTo-gFrom)*ease(k)); if(k>=1){ mode='dwell'; t0=now; left=DUR; } }
+  if(mode==='dwell'){ if(!paused){ const k=Math.min(1,(now-t0)/left); $('tourBar').style.width=((1-left/DUR)+k*left/DUR)*100+'%'; if(k>=1){ go(i+1); return; } } }
+  ringTo(); raf=requestAnimationFrame(loop); }
+function go(n){ if(n>=S.length){ stop(); return; } i=Math.max(0,n); const [sel,t,d,sec,how]=S[i]; el=document.querySelector(sel);
+  $('tourN').textContent='Playing · '+(i+1)+' / '+S.length; $('tourT').textContent=t; $('tourD').textContent=d; $('tourB').disabled=i===0; $('tourB').style.opacity=i?1:.4; $('tourNx').textContent=i===S.length-1?'Finish ✓':'Next →';
+  DUR=sec*1000; $('tourBar').style.width='0';
+  if(el){ el.closest('section,div')?.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));
+    gFrom=scrollY; gTo=targetY(el,how); const dist=Math.abs(gTo-gFrom);
+    gDur=reduce?0:Math.min(9000,Math.max(900,dist/(how==='end'?420:760)*1000)); g0=performance.now(); mode=gDur?'glide':'dwell'; if(!gDur){ sy(gTo); t0=performance.now(); left=DUR; } }
+  else { mode='dwell'; t0=performance.now(); left=DUR; }
+  cancelAnimationFrame(raf); raf=requestAnimationFrame(loop); }
+function start(){ on=true; paused=false; $('tourP').textContent='❚❚ Pause'; tour.classList.add('on'); tour.setAttribute('aria-hidden','false'); tour.inert=false; document.documentElement.classList.add('autoplaying'); go(0); $('tourNx').focus({preventScroll:true}); }
+function stop(){ on=false; cancelAnimationFrame(raf); mode='idle'; tour.classList.remove('on'); tour.setAttribute('aria-hidden','true'); tour.inert=true; ring.classList.remove('on'); document.documentElement.classList.remove('autoplaying'); btn.focus({preventScroll:true}); }
+function pause(v){ if(v===paused||!on) return; paused=v; const now=performance.now();
+  if(v){ if(mode==='dwell') left=Math.max(0,left-(now-t0)); if(mode==='glide'){ mode='dwell'; left=DUR; t0=now; } }
+  else { if(mode==='dwell'){ t0=now; } }
+  $('tourP').textContent=v?'▶ Resume':'❚❚ Pause'; }
+btn.addEventListener('click',start); $('tourX').onclick=stop; $('tourNx').onclick=()=>{ paused=false; $('tourP').textContent='❚❚ Pause'; go(i+1); }; $('tourB').onclick=()=>{ paused=false; $('tourP').textContent='❚❚ Pause'; go(i-1); }; $('tourP').onclick=()=>{ if(paused&&mode==='dwell'&&el&&Math.abs(scrollY-targetY(el,S[i][4]))>40){ paused=false; $('tourP').textContent='❚❚ Pause'; go(i); } else pause(!paused); };
 tour.addEventListener('mouseenter',()=>pause(true));
-addEventListener('keydown',e=>{ if(!on) return; if(e.key==='Escape'){ e.preventDefault(); e.stopImmediatePropagation(); stop(); } else if(e.key==='ArrowRight'){ go(i+1); } else if(e.key==='ArrowLeft'){ go(i-1); } },true);
+addEventListener('keydown',e=>{ if(!on) return; if(e.key==='Escape'){ e.preventDefault(); e.stopImmediatePropagation(); stop(); } else if(e.key==='ArrowRight'){ go(i+1); } else if(e.key==='ArrowLeft'){ go(i-1); } else if(e.key===' '&&!e.target.closest('button,input,textarea')){ e.preventDefault(); pause(!paused); } },true);
 addEventListener('wheel',()=>on&&pause(true),{passive:true}); addEventListener('touchmove',()=>on&&pause(true),{passive:true});
 })();</script>
 <script id="sbjs">(()=>{/* gold-star burst when the reading battery is full */
