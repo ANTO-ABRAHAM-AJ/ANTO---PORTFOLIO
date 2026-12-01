@@ -2949,8 +2949,13 @@ window.__x15orb=(now,t,g,cam,ie,rw,wide)=>{const vis=wide&&document.body.classLi
     running=true; btn.disabled=true; st.classList.add('dp3on'); t0=performance.now(); raf=requestAnimationFrame(frame);
   }
   btn.addEventListener('click',e=>{ e.stopPropagation(); play(); });
-  let seen=false;
-  new IntersectionObserver(e=>{ const en=e[0]; if(en.isIntersecting&&en.intersectionRatio>.55&&!seen){ seen=true; setTimeout(()=>{ const r=st.getBoundingClientRect(); if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5) play(); else seen=false; },700); } if(!en.isIntersecting&&running) stop(); },{threshold:[0,.55,.8]}).observe(st);
+  // plays by itself whenever the section settles in the middle of the screen; re-arms once it has fully left the screen
+  let armed=true, near=false, chk=0;
+  function check(){ chk=0; if(!near) return; const r=st.getBoundingClientRect(), mid=innerHeight/2;
+    const centred=r.top<mid-innerHeight*.12&&r.bottom>mid+innerHeight*.12;
+    if(armed&&centred&&!running){ armed=false; setTimeout(()=>{ const q=st.getBoundingClientRect(); if(q.top<mid&&q.bottom>mid) play(); else armed=true; },450); } }
+  new IntersectionObserver(e=>{ near=e[0].isIntersecting; if(!near){ armed=true; if(running) stop(); } else check(); },{threshold:[0,.25,.5,.75,1]}).observe(st);
+  addEventListener('scroll',()=>{ if(near&&armed&&!chk) chk=requestAnimationFrame(check); },{passive:true});
   let rt=0; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(built&&!running){ try{ R.dispose(); }catch(e){} G.clear(); built=false; } },300); });
 })();
 </script></body>
