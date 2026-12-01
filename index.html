@@ -1122,7 +1122,24 @@ html.calm #four .f4ring,html.calm #four .f4best{animation:none}
 .rql:hover{text-decoration:underline}.rql:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
 @media (max-width:760px){#asked .rqg{grid-template-columns:1fr}.rqq{font-size:20px}}
 @media print{.rq{break-inside:avoid}.rqa{display:block}}
-</style><style id="x19ring">.nav .brand{position:relative}.x19ring{position:absolute;pointer-events:none;overflow:visible}.x19ring circle{fill:#E6C66E;opacity:.16;transition:opacity .35s,filter .35s}.x19ring circle.on{opacity:.95;filter:drop-shadow(0 0 2px rgba(230,198,110,.9))}@media print{.x19ring{display:none}}</style><style id="x19snd">.x19snd{margin-left:6px}.x19snd[aria-pressed=true]{color:var(--gold);border-color:rgba(230,198,110,.55)}</style></head>
+</style><style id="x19ring">.nav .brand{position:relative}.x19ring{position:absolute;pointer-events:none;overflow:visible}.x19ring circle{fill:#E6C66E;opacity:.16;transition:opacity .35s,filter .35s}.x19ring circle.on{opacity:.95;filter:drop-shadow(0 0 2px rgba(230,198,110,.9))}@media print{.x19ring{display:none}}</style><style id="x19snd">.x19snd{margin-left:6px}.x19snd[aria-pressed=true]{color:var(--gold);border-color:rgba(230,198,110,.55)}</style><style id="x20dp">
+#dp3{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s}
+.stage.dp3on #dp3{opacity:1}
+.stage.dp3on #me{opacity:calc(1 - var(--dpo,0));transition:none}
+.stage.dp3on .fchip,.stage.dp3on #orbitBack,.stage.dp3on #orbitFront,.stage.dp3on .dhint,.stage.dp3on .avail{opacity:0!important;transition:opacity .5s}
+.dpn{position:absolute;left:0;top:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .5s;white-space:nowrap}
+.dpn b{display:block;font:400 clamp(30px,3.4vw,44px)/1 var(--display);color:var(--ink)}
+.dpn span{display:block;margin-top:6px;font:500 10.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.dpn.on{opacity:1}
+.stage .dpbtn{position:absolute;z-index:4;left:50%;bottom:2.5%;transform:translateX(-50%);font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--muted);padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(8,12,26,.55);backdrop-filter:blur(6px);cursor:pointer;transition:color .3s,border-color .3s,opacity .4s}
+.stage .dpbtn:hover{color:var(--gold);border-color:rgba(230,198,110,.6)}
+.stage .dpbtn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.stage.dp3on .dpbtn{opacity:0;pointer-events:none}
+.stage.dp3ok .dhint{display:none}
+html.calm .stage .dpbtn{display:none}
+@media (max-width:760px){.stage .dpbtn{bottom:1%}}
+@media print{#dp3,.dpn,.dpbtn{display:none}}
+</style></head>
 <body>
 <div id="loader" class="i14" aria-hidden="true">
   <canvas class="i14-flow"></canvas>
@@ -1208,7 +1225,7 @@ html.calm #four .f4ring,html.calm #four .f4best{animation:none}
       <canvas id="orbitBack" aria-hidden="true"></canvas>
       <img class="me" id="me" src="anto.webp" srcset="anto-480.webp 480w, anto.webp 900w" sizes="(max-width: 760px) 80vw, 460px" width="900" height="939" alt="Portrait of Anto Abraham A J">
       <canvas class="me" id="meData" aria-hidden="true" width="900" height="939"></canvas>
-      <div class="dhint" id="dhint">a portrait made of data · tap or hover to see it again</div>
+      <button type="button" class="dpbtn" id="dpBtn" hidden>▶ See me as data</button><div class="dpn" id="dpn0" aria-hidden="true"><b>16 of 8,213</b><span>EFPIP · what happened</span></div><div class="dpn" id="dpn1" aria-hidden="true"><b>p = 0.81</b><span>ORGEE · why it happened</span></div><div class="dpn" id="dpn2" aria-hidden="true"><b>−13%</b><span>PULSE · what to do</span></div><canvas id="dp3" aria-hidden="true"></canvas><div class="dhint" id="dhint">a portrait made of data · tap or hover to see it again</div>
       <canvas id="orbitFront" aria-hidden="true"></canvas>
       <div class="fchip c1" data-d="-30"><b data-rc="EFPIP · payments|PaySim simulated payments, 6,362,620 rows|Loaded into a SQL Server star schema (1 fact, 5 dimensions)|Row counts reconciled from raw file to fact table" data-sql="efpip_kpi1" tabindex="0">6.36M</b>transactions analyzed</div>
       <div class="fchip c2" data-d="40"><b data-rc="ORGEE · exp_001|Two-proportion z-test written in T-SQL|Reproduced exactly in Python (scipy)|Sample ratio check clean: 49,720 vs 49,721" data-sql="orgee_ztest" tabindex="0">p = 0.81</b>so it was not shipped</div>
@@ -2176,7 +2193,7 @@ ORDER BY area_type, rank_in_type;`},
       const tick=t=>{ const p=(t-t0)/1000; draw(Math.min(1.6,p)); if(p<1.6) raf=requestAnimationFrame(tick); }; raf=requestAnimationFrame(tick); }
     function settle(){ draw(1.6); }
     function start(){
-      if(played) return; played=true; if(reduce){ return; }
+      if(played) return; played=true; if(reduce||window.__dp3d){ return; }
       play(); setTimeout(()=>{ st.classList.remove('dataview'); st.classList.add('hinted'); setTimeout(()=>st.classList.remove('hinted'),4000); },3200);
     }
     const ready=()=>new IntersectionObserver((e,o)=>{ if(e[0].isIntersecting&&e[0].intersectionRatio>.35){ o.disconnect(); start(); } },{threshold:[.35,.6]}).observe(st);
@@ -2185,15 +2202,15 @@ ORDER BY area_type, rank_in_type;`},
     if(fine && !reduce){
       let hovering=false;
       img.parentElement.addEventListener('pointermove',e=>{ const r=img.getBoundingClientRect(); const inside=e.clientX>r.left+r.width*.22&&e.clientX<r.right-r.width*.22&&e.clientY>r.top&&e.clientY<r.bottom;
-        if(inside&&!hovering&&played){ hovering=true; if(!cells) build(); settle(); st.classList.add('dataview'); }
+        if(inside&&!hovering&&played&&!window.__dp3d){ hovering=true; if(!cells) build(); settle(); st.classList.add('dataview'); }
         else if(!inside&&hovering){ hovering=false; st.classList.remove('dataview'); } });
       img.parentElement.addEventListener('pointerleave',()=>{ hovering=false; st.classList.remove('dataview'); });
     }
     /* tap to switch (phones and anyone who clicks the portrait) */
-    st.addEventListener('click',e=>{ if(e.target.closest('a,button,[data-rc]')||!played) return; if(!cells&&!build()) return; settle(); st.classList.toggle('dataview'); });
+    st.addEventListener('click',e=>{ if(e.target.closest('a,button,[data-rc]')||!played||window.__dp3d) return; if(!cells&&!build()) return; settle(); st.classList.toggle('dataview'); });
     /* gentle data flicker every 15 s while the portrait is on screen */
     let onScreen=false; new IntersectionObserver(e=>{ onScreen=e[0].isIntersecting; },{threshold:.4}).observe(st);
-    setInterval(()=>{ if(!onScreen||!played||reduce||document.documentElement.classList.contains('calm')||st.classList.contains('dataview')) return;
+    setInterval(()=>{ if(window.__dp3d||!onScreen||!played||reduce||document.documentElement.classList.contains('calm')||st.classList.contains('dataview')) return;
       if(!cells&&!build()) return; play(); setTimeout(()=>{ if(!st.matches(':hover')) st.classList.remove('dataview'); },1900); },15000);
   })();
 
@@ -2845,6 +2862,96 @@ window.__x15orb=(now,t,g,cam,ie,rw,wide)=>{const vis=wide&&document.body.classLi
   const c4=document.querySelector('#four .f4c[data-k="3"]'); let c4d=false;
   if(c4) new MutationObserver(()=>{ if(c4.classList.contains('lit')&&!c4d){ c4d=true; S.drop(); } }).observe(c4,{attributes:true,attributeFilter:['class']});
   const f=document.getElementById('four'); if(f) new IntersectionObserver(e=>{ if(!e[0].isIntersecting) c4d=false; }).observe(f);
+})();
+</script><script id="x20dpjs">/* x20: the analyst, made of data. Photo -> 3D points -> strands -> three project nodes -> photo. Plays once on view and on request. */
+(function(){
+  const st=document.getElementById('stage'), img=document.getElementById('me'), cv=document.getElementById('dp3'), btn=document.getElementById('dpBtn'); if(!st||!img||!cv) return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let gl=false; try{ const t=document.createElement('canvas'); gl=!!(t.getContext('webgl')||t.getContext('experimental-webgl')); }catch(e){}
+  if(reduce||!gl) return;
+  window.__dp3d=true; st.classList.add('dp3ok'); btn.hidden=false;
+  const calm=()=>document.documentElement.classList.contains('calm');
+  const labels=[0,1,2].map(i=>document.getElementById('dpn'+i));
+  let R,S,C,G,N=0,H,T,Cc,COL,DL,ND,pos,col,lpos,lcol,pts,lines,NODES,built=false,running=false,raf=0,t0=0,mob=false;
+  const soft=(()=>{ try{ const c=document.createElement('canvas').getContext('webgl'), x=c&&c.getExtension('WEBGL_debug_renderer_info'); return !!(x&&/swiftshader|llvmpipe|software|basic render/i.test(c.getParameter(x.UNMASKED_RENDERER_WEBGL))); }catch(e){ return false; } })();
+  const waitTHREE=()=>new Promise((res,rej)=>{ let n=0; const f=()=>{ if(window.THREE) return res(); if(++n>60) return rej(); setTimeout(f,250); }; f(); });
+  function setup(){
+    const THREE=window.THREE; mob=innerWidth<760;
+    R=new THREE.WebGLRenderer({canvas:cv,antialias:false,alpha:true}); R.setPixelRatio(Math.min(devicePixelRatio||1,soft?1:1.5));
+    S=new THREE.Scene(); C=new THREE.PerspectiveCamera(36,1,.1,100); C.position.set(0,0,9); G=new THREE.Group(); S.add(G);
+    const sr=st.getBoundingClientRect(), mr=img.getBoundingClientRect(), Hw=2*9*Math.tan(18*Math.PI/180), k=Hw/sr.height, Ww=Hw*sr.width/sr.height;
+    R.setSize(sr.width,sr.height,false); C.aspect=sr.width/sr.height; C.updateProjectionMatrix();
+    const W=soft?110:(mob?130:220), Hh=Math.round(W*939/900), off=document.createElement('canvas'); off.width=W; off.height=Hh; const x=off.getContext('2d'); x.drawImage(img,0,0,W,Hh);
+    let d; try{ d=x.getImageData(0,0,W,Hh).data; }catch(e){ return false; }
+    const A=new Uint8Array(W*Hh); for(let i=0;i<W*Hh;i++) A[i]=d[i*4+3]>90?1:0;
+    const D=new Float32Array(W*Hh); for(let i=0;i<W*Hh;i++) D[i]=A[i]?1e9:0;
+    for(let yy=0;yy<Hh;yy++) for(let xx=0;xx<W;xx++){ const i=yy*W+xx; if(!A[i]) continue; let m=D[i]; if(xx>0) m=Math.min(m,D[i-1]+1); if(yy>0) m=Math.min(m,D[i-W]+1); D[i]=m; }
+    for(let yy=Hh-1;yy>=0;yy--) for(let xx=W-1;xx>=0;xx--){ const i=yy*W+xx; if(!A[i]) continue; let m=D[i]; if(xx<W-1) m=Math.min(m,D[i+1]+1); if(yy<Hh-1) m=Math.min(m,D[i+W]+1); D[i]=m; }
+    // the photo's place in world units (camera looks at the stage centre)
+    const cx=(mr.left+mr.width/2-sr.left-sr.width/2)*k, cy=-(mr.top+mr.height/2-sr.top-sr.height/2)*k, sc=mr.height*k/Hh;
+    NODES = mob ? [[-.25,.29],[.25,.04],[-.2,-.2]] : [[-.23,.12],[.23,.12],[.02,-.25]];
+    NODES=NODES.map(([a,b],i)=>new THREE.Vector3(a*Ww,b*Hw,[.3,-.2,.6][i]));
+    const L=[]; for(let yy=0;yy<Hh;yy++) for(let xx=0;xx<W;xx++){ const i=yy*W+xx; if(A[i]) L.push(i); }
+    N=L.length; H=new Float32Array(N*3); COL=new Float32Array(N*3); DL=new Float32Array(N); ND=new Uint8Array(N); Cc=new Float32Array(N*3); T=new Float32Array(N*3);
+    const V=new THREE.Vector3();
+    L.forEach((i,n)=>{ const xx=i%W, yy=(i/W)|0, X=cx+(xx-W/2)*sc, Y=cy+(Hh/2-yy)*sc, Z=Math.sqrt(Math.min(D[i],W/8))*sc*2.2;
+      H[n*3]=X; H[n*3+1]=Y; H[n*3+2]=Z;
+      const r=d[i*4]/255,g=d[i*4+1]/255,b=d[i*4+2]/255; COL[n*3]=Math.min(1,r*1.25+.07); COL[n*3+1]=Math.min(1,g*1.25+.07); COL[n*3+2]=Math.min(1,b*1.25+.11);
+      const rel=(Y-cy)/(Hh*sc); const kk= mob ? (rel>.17?0:(rel>-.17?1:2)) : (rel<-.12?2:(X<cx?0:1)); ND[n]=kk;
+      DL[n]=(yy/Hh)*.25+Math.abs(X-cx)*.1+Math.random()*.35;
+      const th=Math.random()*6.283, ph=Math.acos(Math.random()*2-1), rr=(mob?.2:.26)+Math.random()*(mob?.3:.4);
+      T[n*3]=NODES[kk].x+rr*Math.sin(ph)*Math.cos(th); T[n*3+1]=NODES[kk].y+rr*Math.cos(ph); T[n*3+2]=NODES[kk].z+rr*Math.sin(ph)*Math.sin(th);
+      V.set(X,Y,Z).lerp(NODES[kk],.45); const a=Math.random()*6.283, rad=.5+Math.random()*1.4; Cc[n*3]=V.x+Math.cos(a)*rad; Cc[n*3+1]=V.y+Math.sin(a)*rad*.8; Cc[n*3+2]=V.z+.6+Math.random()*1.6; });
+    pos=new Float32Array(N*3); col=new Float32Array(N*3); lpos=new Float32Array(N*6); lcol=new Float32Array(N*6);
+    const g1=new THREE.BufferGeometry(); g1.setAttribute('position',new THREE.BufferAttribute(pos,3)); g1.setAttribute('color',new THREE.BufferAttribute(col,3));
+    pts=new THREE.Points(g1,new THREE.PointsMaterial({size:mob?.03:.022,vertexColors:true,transparent:true,depthWrite:false}));
+    const g2=new THREE.BufferGeometry(); g2.setAttribute('position',new THREE.BufferAttribute(lpos,3)); g2.setAttribute('color',new THREE.BufferAttribute(lcol,3));
+    lines=new THREE.LineSegments(g2,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.38,blending:THREE.AdditiveBlending,depthWrite:false}));
+    G.add(lines); G.add(pts);
+    NODES.forEach(nd=>{ const s=new THREE.Mesh(new THREE.SphereGeometry(.07,14,14),new THREE.MeshBasicMaterial({color:0xFFB347,transparent:true,opacity:0})); s.position.copy(nd); G.add(s); nd.core=s; });
+    built=true; return true;
+  }
+  const bz=(a,c,b,t)=>{ const u=1-t; return u*u*a+2*u*t*c+t*t*b; };
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const gold=[1,.78,.36], white=[.93,.95,1];
+  let mx=0,my=0; st.addEventListener('pointermove',e=>{ const r=st.getBoundingClientRect(); mx=(e.clientX-r.left)/r.width-.5; my=(e.clientY-r.top)/r.height-.5; });
+  // timeline (seconds): photo -> out 0.4..3.3, hold to 5.6, back to 8.2
+  const OUT0=.4,OUT1=3.3,HOLD=5.6,END=8.2;
+  function frame(t){
+    if(!running) return; raf=requestAnimationFrame(frame);
+    if(soft&&t-(frame.l||0)<45) return; frame.l=t;
+    const el=(t-t0)/1000;
+    if(calm()||el>END+.3){ stop(); return; }
+    const out= el<OUT0?0 : el<OUT1? (el-OUT0)/(OUT1-OUT0) : el<HOLD? 1 : Math.max(0,1-(el-HOLD)/(END-HOLD-.2));
+    const back=el>HOLD;
+    for(let i=0;i<N;i++){ const o=i*3; let u=Math.max(0,Math.min(1,(out-DL[i]*.55)/.45)); u=ease(u); const up=Math.max(0,u-.09), nd=NODES[ND[i]];
+      const m=Math.min(1,u*3), tip=u>0&&u<1?1:0, at=u>=.999;
+      for(let a=0;a<3;a++){ const h=H[o+a], c=Cc[o+a]+(back&&a===1?-.5:0), tt=T[o+a];
+        const p=bz(h,c,tt,u); pos[o+a]=p; lpos[i*6+a]=p; const nc=a===0?nd.x:a===1?nd.y:nd.z; lpos[i*6+3+a]= at ? nc+(tt-nc)*.25 : bz(h,c,tt,up);
+        const base=COL[o+a]*(1-m)+white[a]*m; col[o+a]= at ? gold[a]*.55+white[a]*.15 : base*(1-tip*.6)+gold[a]*tip*.6;
+        lcol[i*6+a]= at ? gold[a]*.32 : (u>0? gold[a]*.8 : 0); lcol[i*6+3+a]= at ? .02 : (u>0? .05 : 0); } }
+    pts.geometry.attributes.position.needsUpdate=true; pts.geometry.attributes.color.needsUpdate=true; lines.geometry.attributes.position.needsUpdate=true; lines.geometry.attributes.color.needsUpdate=true;
+    const vis=Math.min(1,out*7); st.style.setProperty('--dpo',vis.toFixed(3)); pts.material.opacity=.95*vis; lines.visible=vis>0;
+    G.rotation.y=(mx*.4+Math.sin(el*.6)*.08)*vis; G.rotation.x=my*.14*vis;
+    const hold=el>OUT1-.4&&el<HOLD+.5, sr=st.getBoundingClientRect();
+    NODES.forEach((nd,k)=>{ nd.core.material.opacity=Math.min(1,out*1.3); nd.core.scale.setScalar(1+.25*Math.sin(el*3+k)*out);
+      G.updateMatrixWorld(); const v=nd.clone().applyMatrix4(G.matrixWorld).project(C), sx=(v.x+1)/2*sr.width, sy=(1-v.y)/2*sr.height, L=labels[k];
+      if(mob){ const right=sx<sr.width/2, g=Math.min(70,sr.width*.17); L.style.transform=`translate(${right?sx+g:sx-g}px,${sy}px) translate(${right?0:-100}%,-50%)`; L.style.textAlign=right?'left':'right'; }
+      else { const g=Math.min(115,sr.width*.08), left=k===0; L.style.transform=`translate(${left?sx-g:sx+g}px,${sy}px) translate(${left?-100:0}%,-50%)`; L.style.textAlign=left?'right':'left'; }
+      L.classList.toggle('on',hold); });
+    R.render(S,C);
+  }
+  function stop(){ running=false; cancelAnimationFrame(raf); st.classList.remove('dp3on'); st.style.removeProperty('--dpo'); labels.forEach(l=>l.classList.remove('on')); btn.disabled=false; }
+  async function play(){
+    if(running||calm()) return;
+    try{ await waitTHREE(); }catch(e){ return; }
+    if(!built){ if(!img.complete) await new Promise(r=>img.addEventListener('load',r,{once:true})); if(!setup()) return; }
+    running=true; btn.disabled=true; st.classList.add('dp3on'); t0=performance.now(); raf=requestAnimationFrame(frame);
+  }
+  btn.addEventListener('click',e=>{ e.stopPropagation(); play(); });
+  let seen=false;
+  new IntersectionObserver(e=>{ const en=e[0]; if(en.isIntersecting&&en.intersectionRatio>.55&&!seen){ seen=true; setTimeout(()=>{ const r=st.getBoundingClientRect(); if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5) play(); else seen=false; },700); } if(!en.isIntersecting&&running) stop(); },{threshold:[0,.55,.8]}).observe(st);
+  let rt=0; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(built&&!running){ try{ R.dispose(); }catch(e){} G.clear(); built=false; } },300); });
 })();
 </script></body>
 </html>
