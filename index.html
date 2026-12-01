@@ -1139,6 +1139,24 @@ html.calm #four .f4ring,html.calm #four .f4best{animation:none}
 html.calm .stage .dpbtn{display:none}
 @media (max-width:760px){.stage .dpbtn{bottom:1%}}
 @media print{#dp3,.dpn,.dpbtn{display:none}}
+</style><style id="x21css">
+.x21desk{padding-bottom:40px}
+.dk-grid{display:grid;grid-template-columns:5fr 7fr;align-items:center;gap:24px}
+.dk-txt .lead{max-width:36ch}
+.dk-now{margin-top:26px;display:flex;flex-direction:column}
+.dk-now button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;font:400 13px/1.3 var(--mono);color:var(--muted);padding:11px 0;border-bottom:1px solid var(--line);transition:color .3s}
+.dk-now button:hover{color:var(--ink)}
+.dk-now button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.dk-now button i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,box-shadow .3s}
+.dk-now button.on{color:var(--ink)}.dk-now button.on i{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.dk-now button b{font-weight:400;color:var(--gold);min-width:62px}
+.dk-more{margin:18px 0 0;font:400 13px/1 var(--mono)}.dk-more a{color:var(--sky);text-decoration:none}.dk-more a:hover{text-decoration:underline}
+.dk-stage{position:relative}
+#deskCv{width:100%;aspect-ratio:7/5.4;display:block}
+.dk-fb{display:none;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.nodesk #deskCv{display:none}.nodesk .dk-fb{display:block}
+@media (max-width:860px){.dk-grid{grid-template-columns:1fr}.dk-stage{order:-1;margin:0 -10px}}
+@media print{#deskCv{display:none}.dk-fb{display:block}}
 </style></head>
 <body>
 <div id="loader" class="i14" aria-hidden="true">
@@ -1329,7 +1347,19 @@ html.calm .stage .dpbtn{display:none}
   </div>
 
 
-  <section class="dwall" id="dwall">
+  
+  <section class="block x21desk" id="desk">
+    <div class="wrap dk-grid">
+      <div class="dk-txt">
+        <div class="eyebrow rv">What I do</div>
+        <h2 class="rv">Raw data in.<br><em>A decision out.</em></h2>
+        <p class="lead rv">Every project on this site ends on a screen like this: a Power BI page someone can act on, built on SQL I reconciled first.</p>
+        <div class="dk-now rv" role="group" aria-label="Show a dashboard on the monitor"><button type="button" class="on" aria-pressed="true" data-i="0"><i></i><b>EFPIP</b>Executive overview</button><button type="button" aria-pressed="false" data-i="1"><i></i><b>ORGEE</b>Executive overview</button><button type="button" aria-pressed="false" data-i="2"><i></i><b>PULSE</b>Command center</button></div>
+        <p class="dk-more rv"><a href="#dwall">See all ten dashboards ↓</a></p>
+      </div>
+      <div class="dk-stage"><canvas id="deskCv" role="img" aria-label="A 3D desk. The monitor shows Anto's Power BI dashboards; the laptop shows a SQL query that reconciles 6,362,620 payment rows."></canvas><img class="dk-fb" src="960_dash_exec.webp" alt="EFPIP Power BI dashboard: Executive overview" loading="lazy" width="960" height="705"></div>
+    </div>
+  </section><!--/x21desk--><section class="dwall" id="dwall">
     <div class="dw-pin">
       <div class="wrap dw-head">
         <div><div class="eyebrow">Dashboard wall</div><h2>Ten Power BI pages. <em>Each one ends in a decision.</em></h2></div>
@@ -2584,7 +2614,7 @@ ORDER BY area_type, rank_in_type;`},
     const cr_=copyEl.getBoundingClientRect(), onCopy=meetW<.35 && cr_.top<innerHeight*.75 && cr_.bottom>innerHeight*.25;
     const heroText=!wide && scrollY<innerHeight*.8 && meetW<.2;
     const hbr=$('honest').getBoundingClientRect(), onH=hbr.top<innerHeight*.7&&hbr.bottom>innerHeight*.3;
-    canvas.style.opacity = story.getBoundingClientRect().bottom<-innerHeight*.2 ? .7 : onCopy ? .4 : onH ? .45 : heroText ? .7 : 1;
+    const dkr=document.getElementById('desk').getBoundingClientRect(), onDk=dkr.top<innerHeight*.75&&dkr.bottom>innerHeight*.25; /* x21 dim */ canvas.style.opacity = onDk ? .12 : story.getBoundingClientRect().bottom<-innerHeight*.2 ? .7 : onCopy ? .4 : onH ? .45 : heroText ? .7 : 1;
 
     const gv=Math.max(0,1-cur*1.7,Math.min(1,(cur-3.3)*1.4))*ie*(1-rw*.9); /* x15 gv */   // globe-only extras fade out as the morph begins
     [atmo,coreS,inner].forEach(o=>{ o.position.copy(group.position); });
@@ -2957,6 +2987,133 @@ window.__x15orb=(now,t,g,cam,ie,rw,wide)=>{const vis=wide&&document.body.classLi
   new IntersectionObserver(e=>{ near=e[0].isIntersecting; if(!near){ armed=true; if(running) stop(); } else check(); },{threshold:[0,.25,.5,.75,1]}).observe(st);
   addEventListener('scroll',()=>{ if(near&&armed&&!chk) chk=requestAnimationFrame(check); },{passive:true});
   let rt=0; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(built&&!running){ try{ R.dispose(); }catch(e){} G.clear(); built=false; } },300); });
+})();
+</script><script id="x21js">/* x21: 3D desk. Real dashboards on the monitor, a real EFPIP query on the laptop. Lazy, pauses off-screen, still in Calm/reduced motion. */
+(function(){
+  const sec=document.getElementById('desk'), cv=document.getElementById('deskCv'); if(!sec||!cv) return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm=()=>document.documentElement.classList.contains('calm');
+  let gl=false; try{ const t=document.createElement('canvas'); gl=!!t.getContext('webgl'); }catch(e){}
+  if(!gl){ sec.classList.add('nodesk'); return; }
+  const soft=(()=>{ try{ const c=document.createElement('canvas').getContext('webgl'), x=c&&c.getExtension('WEBGL_debug_renderer_info'); return !!(x&&/swiftshader|llvmpipe|software|basic render/i.test(c.getParameter(x.UNMASKED_RENDERER_WEBGL))); }catch(e){ return false; } })();
+  const btns=[...sec.querySelectorAll('.dk-now button')];
+  const SRC=['960_dash_exec.webp','orgee-960_dash_exec.webp','960_dash_command.webp'];
+  let R,S,C,G,scrA,scrB,TX=[],glowL,built=false,vis=false,raf=0,cur=0,fadeT=-1,nextI=0,last=0,dirty=true,mx=0,my=0,ry=-.12,rx=0;
+  const waitTHREE=()=>new Promise((res,rej)=>{ let n=0; const f=()=>{ if(window.THREE) return res(); if(++n>80) return rej(); setTimeout(f,250); }; f(); });
+  function canvasTex(w,h,draw){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h); const t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=4; return t; }
+  function rrect(w,h,r){ const s=new THREE.Shape(), x=-w/2, y=-h/2; s.moveTo(x+r,y); s.lineTo(x+w-r,y); s.quadraticCurveTo(x+w,y,x+w,y+r); s.lineTo(x+w,y+h-r); s.quadraticCurveTo(x+w,y+h,x+w-r,y+h); s.lineTo(x+r,y+h); s.quadraticCurveTo(x,y+h,x,y+h-r); s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y); return s; }
+  function slab(w,h,d,r,bev,mat){ const g=new THREE.ExtrudeGeometry(rrect(w,h,r),{depth:d,bevelEnabled:bev>0,bevelSize:bev,bevelThickness:bev,bevelSegments:3,curveSegments:8}); g.translate(0,0,-d/2); const m=new THREE.Mesh(g,mat); m.castShadow=!soft; m.receiveShadow=!soft; return m; }
+  function build(){
+    const T=window.THREE;
+    R=new T.WebGLRenderer({canvas:cv,antialias:!soft,alpha:true,powerPreference:'high-performance'});
+    R.setPixelRatio(Math.min(devicePixelRatio||1,soft?1:1.75)); R.outputEncoding=T.sRGBEncoding; R.toneMapping=T.ACESFilmicToneMapping; R.toneMappingExposure=1.05;
+    R.shadowMap.enabled=!soft; R.shadowMap.type=T.PCFSoftShadowMap;
+    S=new T.Scene(); C=new T.PerspectiveCamera(32,1,.1,100); C.position.set(1.9,3.7,9.3); C.lookAt(0,1.45,0);
+    // soft studio reflections: a dark room with three light panels, prefiltered
+    const env=new T.Scene(); env.add(new T.Mesh(new T.BoxGeometry(30,30,30),new T.MeshBasicMaterial({color:0x0b1024,side:T.BackSide})));
+    [[0,12,0,14,1,14,0xffffff,2.2],[-12,5,4,1,8,10,0xffd59a,1.4],[12,4,-2,1,8,12,0x9db4ff,1.2]].forEach(([x,y,z,w,h,d,c,k])=>{ const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k)})); m.position.set(x,y,z); env.add(m); });
+    const pm=new T.PMREMGenerator(R); S.environment=pm.fromScene(env,.04).texture; pm.dispose();
+    G=new T.Group(); S.add(G);
+    const std=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:0,envMapIntensity:.9},o||{}));
+    // floor: soft blue pool + contact shadows + faint gold ring
+    const pool=canvasTex(256,256,(x,w,h)=>{ const g=x.createRadialGradient(128,128,0,128,128,128); g.addColorStop(0,'rgba(48,80,170,.55)'); g.addColorStop(.6,'rgba(26,40,90,.22)'); g.addColorStop(1,'rgba(8,12,26,0)'); x.fillStyle=g; x.fillRect(0,0,w,h); });
+    const fl=new T.Mesh(new T.PlaneGeometry(8.5,8.5),new T.MeshBasicMaterial({map:pool,transparent:true,depthWrite:false})); fl.rotation.x=-Math.PI/2; G.add(fl);
+    const shp=new T.Mesh(new T.PlaneGeometry(9,9),new T.ShadowMaterial({opacity:.5})); shp.rotation.x=-Math.PI/2; shp.position.y=.003; shp.receiveShadow=true; G.add(shp);
+    const ringT=canvasTex(256,256,(x,w,h)=>{ const g=x.createRadialGradient(128,128,40,128,128,128); g.addColorStop(0,'rgba(230,198,110,0)'); g.addColorStop(.88,'rgba(230,198,110,0)'); g.addColorStop(.94,'rgba(230,198,110,.35)'); g.addColorStop(1,'rgba(230,198,110,0)'); x.fillStyle=g; x.fillRect(0,0,w,h); });
+    const ring=new T.Mesh(new T.PlaneGeometry(6.6,6.6),new T.MeshBasicMaterial({map:ringT,transparent:true,depthWrite:false})); ring.rotation.x=-Math.PI/2; ring.position.y=.006; G.add(ring);
+    // walnut desk top with a black steel frame
+    const wood=canvasTex(1024,512,(x,w,h)=>{ x.fillStyle='#3b2416'; x.fillRect(0,0,w,h);
+      for(let i=0;i<260;i++){ const y=Math.random()*h, a=.03+Math.random()*.09, dark=Math.random()<.6; x.strokeStyle=dark?`rgba(20,10,4,${a})`:`rgba(150,95,55,${a*.7})`; x.lineWidth=.6+Math.random()*2.2; x.beginPath();
+        const f=.004+Math.random()*.01, ph=Math.random()*6, amp=2+Math.random()*7; for(let xx=0;xx<=w;xx+=8){ const yy=y+Math.sin(xx*f+ph)*amp+Math.sin(xx*f*3.1+ph)*amp*.3; xx?x.lineTo(xx,yy):x.moveTo(xx,yy); } x.stroke(); }
+      const g=x.createLinearGradient(0,0,w,0); g.addColorStop(0,'rgba(0,0,0,.18)'); g.addColorStop(.5,'rgba(255,220,180,.04)'); g.addColorStop(1,'rgba(0,0,0,.2)'); x.fillStyle=g; x.fillRect(0,0,w,h); });
+    wood.wrapS=wood.wrapT=T.RepeatWrapping; wood.repeat.set(1/4.3,1/1.9); wood.offset.set(.5,.5);
+    const top=slab(4.2,1.8,.06,.06,.018,std(0xffffff,{map:wood,roughness:.42,envMapIntensity:.7})); top.rotation.x=-Math.PI/2; top.position.y=1.5; G.add(top);
+    const steel=std(0x15171c,{metalness:.85,roughness:.38});
+    const bar=(w,h,d,x,y,z)=>{ const m=new T.Mesh(new T.BoxGeometry(w,h,d),steel); m.position.set(x,y,z); m.castShadow=!soft; G.add(m); };
+    [-1.92,1.92].forEach(x=>{ bar(.07,1.44,.07,x,.74,-.72); bar(.07,1.44,.07,x,.74,.72); bar(.07,.06,1.5,x,1.44,0); bar(.09,.04,1.6,x,.02,0); }); bar(3.8,.06,.06,0,1.44,-.72);
+    // monitor
+    const alu=std(0xa7adb6,{metalness:.9,roughness:.28});
+    const base=slab(.62,.36,.02,.08,.008,alu); base.rotation.x=-Math.PI/2; base.position.set(.2,1.55,-.48); G.add(base);
+    const neck=new T.Mesh(new T.BoxGeometry(.1,.78,.035),alu); neck.position.set(.2,1.92,-.56); neck.rotation.x=.06; neck.castShadow=!soft; G.add(neck);
+    const bez=slab(2.7,2.0,.045,.05,.006,std(0x0b0c10,{metalness:.4,roughness:.25})); bez.position.set(.2,2.74,-.5); G.add(bez);
+    const back=slab(2.55,1.85,.07,.08,.01,std(0x1a1d24,{metalness:.6,roughness:.35})); back.position.set(.2,2.74,-.56); G.add(back);
+    const loader=new T.TextureLoader(); TX=SRC.map(s=>{ const t=loader.load(s,()=>{ dirty=true; }); t.encoding=T.sRGBEncoding; t.anisotropy=8; return t; });
+    scrA=new T.Mesh(new T.PlaneGeometry(2.6,1.9),new T.MeshBasicMaterial({map:TX[0],toneMapped:false})); scrA.position.set(.2,2.74,-.462); G.add(scrA);
+    scrB=new T.Mesh(new T.PlaneGeometry(2.6,1.9),new T.MeshBasicMaterial({map:TX[1],transparent:true,opacity:0,toneMapped:false})); scrB.position.set(.2,2.74,-.461); G.add(scrB);
+    const sheen=canvasTex(256,256,(x,w,h)=>{ const g=x.createLinearGradient(0,0,w,h); g.addColorStop(0,'rgba(255,255,255,.05)'); g.addColorStop(.35,'rgba(255,255,255,.01)'); g.addColorStop(.36,'rgba(255,255,255,0)'); g.addColorStop(1,'rgba(255,255,255,.03)'); x.fillStyle=g; x.fillRect(0,0,w,h); });
+    const gl1=new T.Mesh(new T.PlaneGeometry(2.6,1.9),new T.MeshBasicMaterial({map:sheen,transparent:true,depthWrite:false,blending:T.AdditiveBlending})); gl1.position.set(.2,2.74,-.459); G.add(gl1);
+    glowL=new T.PointLight(0x9db4ff,.9,3.8,2); glowL.position.set(.2,2.3,.25); G.add(glowL);
+    // keyboard + mouse
+    const keys=canvasTex(512,160,(x,w,h)=>{ x.fillStyle='#2b2e35'; x.fillRect(0,0,w,h); x.fillStyle='#16181d'; for(let r=0;r<5;r++) for(let c=0;c<16;c++){ const kw=w/16-6; x.fillRect(4+c*(w/16),6+r*(h/5),kw,h/5-8); } x.fillRect(w*.25,6+4*(h/5),w*.45,h/5-8); });
+    const kb=slab(1.25,.4,.025,.03,.006,std(0xb9bec6,{metalness:.85,roughness:.3})); kb.rotation.x=-Math.PI/2; kb.position.set(.12,1.565,.28); G.add(kb);
+    const kt=new T.Mesh(new T.PlaneGeometry(1.18,.34),std(0xffffff,{map:keys,roughness:.7})); kt.rotation.x=-Math.PI/2; kt.position.set(.12,1.583,.28); G.add(kt);
+    const mouse=new T.Mesh(new T.SphereGeometry(.1,24,16),std(0x1a1c21,{roughness:.35,metalness:.3})); mouse.scale.set(.62,.32,1); mouse.position.set(1.02,1.57,.32); mouse.castShadow=!soft; G.add(mouse);
+    // laptop with a real EFPIP query
+    const sql=canvasTex(640,400,(x,w,h)=>{ x.fillStyle='#0B1124'; x.fillRect(0,0,w,h); x.font='21px "JetBrains Mono", monospace';
+      [['#6E7BA0','-- EFPIP · reconcile before reporting'],['#7EA2FF','SELECT'],['#EAEEF8','  COUNT(*) AS TotalTransactions,'],['#EAEEF8','  SUM(F.Amount) AS TotalTransactionValue'],['#7EA2FF','FROM'],['#EAEEF8','  dbo.Fact_PaymentTransactions F;'],['#6FD3A0','-- 6,362,620 rows  ✓ matches raw file']].forEach(([c,t],i)=>{ x.fillStyle=c; x.fillText(t,26,56+i*44); }); });
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ const c=sql.image, x=c.getContext('2d'); x.fillStyle='#0B1124'; x.fillRect(0,0,c.width,c.height); x.font='21px "JetBrains Mono", monospace'; [['#6E7BA0','-- EFPIP · reconcile before reporting'],['#7EA2FF','SELECT'],['#EAEEF8','  COUNT(*) AS TotalTransactions,'],['#EAEEF8','  SUM(F.Amount) AS TotalTransactionValue'],['#7EA2FF','FROM'],['#EAEEF8','  dbo.Fact_PaymentTransactions F;'],['#6FD3A0','-- 6,362,620 rows  ✓ matches raw file']].forEach(([cc,t],i)=>{ x.fillStyle=cc; x.fillText(t,26,56+i*44); }); sql.needsUpdate=true; dirty=true; });
+    const lap=new T.Group(); lap.position.set(-1.35,1.55,.12); lap.rotation.y=.38; G.add(lap);
+    const grey=std(0x3d4048,{metalness:.85,roughness:.32});
+    const lb=slab(1.05,.72,.022,.03,.004,grey); lb.rotation.x=-Math.PI/2; lb.position.y=.016; lap.add(lb);
+    const lid=new T.Group(); lid.position.set(0,.03,-.36); lid.rotation.x=-.3; lap.add(lid);
+    const lp=slab(1.05,.7,.016,.03,.004,grey); lp.position.set(0,.35,0); lid.add(lp);
+    const ls=new T.Mesh(new T.PlaneGeometry(.97,.62),new T.MeshBasicMaterial({map:sql,toneMapped:false})); ls.position.set(0,.35,.013); lid.add(ls);
+    // desk lamp with a warm pool of light
+    const lampM=std(0x111317,{metalness:.7,roughness:.35}), brass=std(0xE6C66E,{metalness:.9,roughness:.25});
+    const lampG=new T.Group(); lampG.position.set(1.88,1.53,-.2); G.add(lampG);
+    const lb2=new T.Mesh(new T.CylinderGeometry(.17,.19,.035,32),lampM); lb2.castShadow=!soft; lampG.add(lb2);
+    const arm=(len,ang,x,y)=>{ const g=new T.Group(); g.position.set(x,y,0); g.rotation.z=ang; const m=new T.Mesh(new T.CylinderGeometry(.018,.018,len,12),lampM); m.position.y=len/2; m.castShadow=!soft; g.add(m); return g; };
+    const a1=arm(.9,.25,0,.02); lampG.add(a1); const j1=new T.Mesh(new T.SphereGeometry(.035,16,12),brass); j1.position.y=.9; a1.add(j1);
+    const a2=arm(.55,2.25,0,.9); a1.add(a2);
+    const head=new T.Group(); head.position.y=.55; head.rotation.z=-(.25+2.25)+.35; a2.add(head);
+    const shade=new T.Mesh(new T.ConeGeometry(.17,.26,32,1,true),std(0x111317,{metalness:.7,roughness:.35,side:T.DoubleSide})); head.add(shade);
+    const bulb=new T.Mesh(new T.CircleGeometry(.15,24),new T.MeshBasicMaterial({color:0xffe2b0})); bulb.rotation.x=Math.PI/2; bulb.position.y=-.12; head.add(bulb);
+    G.updateMatrixWorld(true); const hp=new T.Vector3(); bulb.getWorldPosition(hp); const lampL=new T.SpotLight(0xffd59a,1.5,5,.8,.85,1.6); lampL.position.copy(hp); lampL.target.position.set(hp.x-.55,1.5,hp.z+.35); lampL.castShadow=!soft; lampL.shadow.mapSize.set(1024,1024); lampL.shadow.bias=-.0006; G.add(lampL); G.add(lampL.target);
+    // mug, notebook + pen, plant
+    const mugP=[]; for(let i=0;i<=10;i++){ const t=i/10; mugP.push(new T.Vector2(.105+.012*t,t*.24)); } mugP.push(new T.Vector2(.095,.24),new T.Vector2(.095,.02));
+    const mug=new T.Mesh(new T.LatheGeometry(mugP,40),std(0xe9e4da,{roughness:.55,side:T.DoubleSide})); mug.position.set(1.2,1.535,.6); mug.castShadow=!soft; G.add(mug);
+    const hdl=new T.Mesh(new T.TorusGeometry(.06,.014,12,24,Math.PI),std(0xe9e4da,{roughness:.55})); hdl.position.set(1.32,1.66,.6); hdl.rotation.z=-Math.PI/2; G.add(hdl);
+    const nb=slab(.62,.44,.025,.02,.003,std(0x22305e,{roughness:.8})); nb.rotation.set(-Math.PI/2,0,.3); nb.position.set(1.15,1.565,-.02); G.add(nb);
+    const pen=new T.Mesh(new T.CylinderGeometry(.012,.012,.42,12),brass); pen.rotation.set(Math.PI/2,0,1.2); pen.position.set(1.15,1.6,0); pen.castShadow=!soft; G.add(pen);
+    const potP=[new T.Vector2(.0,0),new T.Vector2(.13,0),new T.Vector2(.16,.26),new T.Vector2(.145,.26),new T.Vector2(.0,.24)];
+    const pot=new T.Mesh(new T.LatheGeometry(potP,32),std(0x1b1d22,{roughness:.7})); pot.position.set(-1.82,1.535,.55); pot.castShadow=!soft; G.add(pot);
+    const leafM=std(0x3f7a4a,{roughness:.6,side:T.DoubleSide});
+    for(let i=0;i<9;i++){ const lf=new T.Mesh(new T.SphereGeometry(.1,16,10),leafM); lf.scale.set(.32,1.9,.08); const a=i/9*Math.PI*2; lf.position.set(-1.82+Math.cos(a)*.05,1.95,.55+Math.sin(a)*.05); lf.rotation.set(Math.sin(a)*.45,a,Math.cos(a)*.45); lf.castShadow=!soft; G.add(lf); }
+    // office chair, pulled out
+    const fab=std(0x0b0f19,{roughness:.97,envMapIntensity:.15});
+    const chair=new T.Group(); chair.position.set(2.05,0,1.55); chair.rotation.y=-.95; G.add(chair);
+    const seat=slab(.95,.9,.09,.14,.04,fab); seat.rotation.x=-Math.PI/2; seat.position.y=.98; chair.add(seat);
+    const backr=slab(.9,1.0,.08,.18,.035,fab); backr.position.set(0,1.62,.46); backr.rotation.x=-.12; chair.add(backr);
+    const sp=new T.Mesh(new T.BoxGeometry(.08,.7,.04),steel); sp.position.set(0,1.18,.47); chair.add(sp);
+    const gas=new T.Mesh(new T.CylinderGeometry(.045,.05,.78,16),alu); gas.position.y=.52; chair.add(gas);
+    for(let i=0;i<5;i++){ const a=i/5*Math.PI*2+.3, leg=new T.Mesh(new T.BoxGeometry(.06,.05,.5),steel); leg.position.set(Math.sin(a)*.25,.13,Math.cos(a)*.25); leg.rotation.y=a; leg.castShadow=!soft; chair.add(leg);
+      const cs=new T.Mesh(new T.SphereGeometry(.045,12,10),steel); cs.position.set(Math.sin(a)*.5,.05,Math.cos(a)*.5); chair.add(cs); }
+    [-.5,.5].forEach(x=>{ const ar=new T.Mesh(new T.BoxGeometry(.06,.04,.5),steel); ar.position.set(x,1.25,.05); chair.add(ar); const ap=new T.Mesh(new T.BoxGeometry(.04,.27,.04),steel); ap.position.set(x,1.12,.2); chair.add(ap); });
+    // lights
+    S.add(new T.AmbientLight(0x4a5a8a,.35)); S.add(new T.HemisphereLight(0x7ea2ff,0x080c1a,.3));
+    const key=new T.SpotLight(0xe8eeff,.85,22,.5,.75,1); key.position.set(1.5,9,4); key.target.position.set(0,1.4,0); key.castShadow=!soft; key.shadow.mapSize.set(2048,2048); key.shadow.bias=-.0004; key.shadow.radius=4; S.add(key); S.add(key.target);
+    const rim=new T.DirectionalLight(0xE6C66E,.3); rim.position.set(-5,1.5,-5); S.add(rim);
+    size(); built=true; dirty=true;
+  }
+  function size(){ if(!R) return; const w=cv.clientWidth, h=cv.clientHeight; if(!w||!h) return; R.setSize(w,h,false); C.aspect=w/h; C.updateProjectionMatrix(); dirty=true; }
+  function go(i,user){ if(!built) return; if(user) last=performance.now()+3000; if(i===cur&&fadeT<0) return; nextI=i; scrB.material.map=TX[i]; scrB.material.needsUpdate=true; btns.forEach((b,k)=>{ b.classList.toggle('on',k===i); b.setAttribute('aria-pressed',k===i); });
+    if(calm()||reduce){ scrA.material.map=TX[i]; scrA.material.needsUpdate=true; cur=i; dirty=true; render(); return; } fadeT=performance.now(); kick(); }
+  function render(){ R.render(S,C); dirty=false; }
+  function frame(t){ raf=0; if(!vis||document.hidden) return;
+    const still=calm()||reduce;
+    if(!still){ if(t-last>3800&&fadeT<0){ go((cur+1)%3); last=t; }
+      ry+=((-.12+mx*.42+Math.sin(t/4200)*.05)-ry)*.05; rx+=((my*.07)-rx)*.05; G.rotation.y=ry; G.rotation.x=rx; glowL.intensity=.85+.08*Math.sin(t/800); dirty=true; }
+    if(fadeT>=0){ const k=Math.min(1,(t-fadeT)/700); scrB.material.opacity=k; dirty=true; if(k>=1){ scrA.material.map=TX[nextI]; scrA.material.needsUpdate=true; scrB.material.opacity=0; cur=nextI; fadeT=-1; } }
+    if(dirty) render();
+    if(!still||fadeT>=0) raf=requestAnimationFrame(frame); }
+  function kick(){ if(!raf&&vis) raf=requestAnimationFrame(frame); }
+  btns.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i,true)));
+  cv.addEventListener('pointermove',e=>{ const r=cv.getBoundingClientRect(); mx=(e.clientX-r.left)/r.width-.5; my=(e.clientY-r.top)/r.height-.5; });
+  cv.addEventListener('pointerleave',()=>{ mx=0; my=0; });
+  addEventListener('resize',()=>{ size(); kick(); });
+  document.addEventListener('visibilitychange',kick);
+  new MutationObserver(()=>{ dirty=true; kick(); }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  new IntersectionObserver(async e=>{ vis=e[0].isIntersecting; if(!vis) return; if(!built){ try{ await waitTHREE(); }catch(err){ sec.classList.add('nodesk'); return; } build(); last=performance.now(); } kick(); },{rootMargin:'300px'}).observe(sec);
 })();
 </script></body>
 </html>
