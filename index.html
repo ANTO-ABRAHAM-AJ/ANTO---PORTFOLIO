@@ -1009,6 +1009,21 @@ body.ready #loader.i14{transform:none}
 .i14-wf span.done{color:#C9D3EC;text-shadow:none}
 @media (max-width:699px){.i14-hud .i14-l.i14-tl{display:none}.i14-hud .i14-l{font-size:9px;letter-spacing:.1em}.i14-hud .i14-l.i14-bl{bottom:calc(5vh + 50px)}.i14-hud .i14-l.i14-bl b{margin-left:6px}.i14-wf{font-size:9.5px;gap:6px;letter-spacing:.08em}}
 #loader.out .i14-hud{opacity:0;transition:opacity .3s}
+#loader.s7 .i14-l.i14-bl{opacity:0;transition:opacity .4s .3s}
+.i14-tag{position:absolute;left:0;right:0;bottom:calc(5vh + 16px);text-align:center;font-family:var(--display);font-style:italic;font-size:clamp(15px,1.5vw,19px);color:#E9EDF7;opacity:0;transition:opacity .4s;padding:0 18px;min-height:1.3em}
+.i14-tag.on{opacity:1}
+.i14-tag .cur{display:inline-block;width:1.5px;height:1em;margin-left:3px;vertical-align:-2px;background:#E6C66E;animation:i14cur .8s steps(1) infinite}
+@keyframes i14cur{50%{opacity:0}}
+#loader.out .i14-tag{opacity:0;transition:opacity .3s}
+@media (max-width:699px) and (max-height:700px){.i14-tag{display:none}#loader.i14 .ld-bar{bottom:calc(5vh + 34px)}}
+#loader.quick .i14-mono,#loader.quick .i14-disc,#loader.quick .i14-pic img,#loader.quick .i14-name span,#loader.quick .i14-role,#loader.quick .i14-wf span,#loader.quick .i14-wf i,#loader.quick .i14-aj,#loader.quick .i14-glow{transition:none!important}
+#loader.quick .i14-frame,#loader.quick .i14-nameblk{animation:i14in .45s ease-out both}
+@keyframes i14in{from{opacity:0;transform:scale(.96)}}
+#loader.flown .i14-frame{opacity:0!important;transition:none!important;animation:none!important}
+.i14-fly{position:fixed;z-index:103;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 50% 34%,#3459BE 0%,#1D3274 46%,#0D1736 100%);box-shadow:0 0 0 2px rgba(230,198,110,.9),0 0 40px rgba(47,85,179,.5);transform-origin:50% 50%}
+.i14-fly .i14-pic{left:0!important;top:0!important}
+.i14-fly .i14-pic img{opacity:1!important;transform:none!important;transition:none!important}
+.i14-fly .i14-pic::after{display:none}
 @media (max-width:699px) and (max-height:700px){.i14-hud .i14-l.i14-bl{display:none}}
 #loader.out .i14-frame{transform:scale(1.35);opacity:0;transition:transform 1.2s cubic-bezier(.5,0,.2,1),opacity 1s .25s}
 #loader.out .i14-nameblk,#loader.out .ld-bar{opacity:0;transition:opacity .35s}
@@ -1038,6 +1053,7 @@ html.calm .i14-replay{display:none}
     <div class="i14-l i14-bl">Loading case studies <b>EFPIP <i>✓</i></b> <b>ORGEE <i>✓</i></b> <b>PULSE <i>✓</i></b></div></div>
   <div class="i14-nameblk"><div class="i14-name"><span style="--c:0">A</span><span style="--c:1">N</span><span style="--c:2">T</span><span style="--c:3">O</span><span class="sp"> </span><span style="--c:5">A</span><span style="--c:6">B</span><span style="--c:7">R</span><span style="--c:8">A</span><span style="--c:9">H</span><span style="--c:10">A</span><span style="--c:11">M</span><span class="sp"> </span><span style="--c:13" class="g">A</span><span class="sp"> </span><span style="--c:15" class="g">J</span></div><div class="i14-role">Business Analyst · Product &amp; Growth Analytics</div>
     <div class="i14-wf"><span>Question</span><i>→</i><span>Data</span><i>→</i><span>Analysis</span><i>→</i><span>Decision</span></div></div>
+  <div class="i14-tag" aria-hidden="true"><span class="tx"></span><i class="cur"></i></div>
   <div class="ld-bar"><i id="ldb"></i></div>
 </div><!--/i14-->
 <div id="prog" aria-hidden="true"></div>
@@ -1542,17 +1558,32 @@ html.calm .i14-replay{display:none}
   const force=/[?&]intro\b/.test(location.search);
   let readyDone=false; const readyOnce=()=>{ if(!readyDone){ readyDone=true; ready(); } };
   let running=false;
-  function intro(){
-    if(running) return; running=true;
-    const L=$('loader'), T=[], bar=$('ldb'), END=5900; let raf=0, done=false, outT=0; const t0=performance.now();
+  const RL={ba:{role:'Business Analyst · Requirements to decisions',wf:['Question','Data','Analysis','Decision'],tag:"I don't trust a number until I've checked it.",gold:['User stories','Process maps','KPI trees','Agile · Jira']},
+    pa:{role:'Product Analyst · Funnels, experiments, growth',wf:['Funnel','Experiment','Result','Decision'],tag:'I report a \u201cno\u201d as clearly as a \u201cyes\u201d.',gold:['Funnels','A/B tests','KPI trees','Power BI']},
+    da:{role:'Data Analyst · SQL, Python, Power BI',wf:['Raw data','SQL','Check','Dashboard'],tag:'Every dashboard figure I publish is reconciled back to SQL.',gold:['SQL','Python','Power BI','Excel']}};
+  const roleKey=()=>{ try{ const al={ga:'pa'}, q=new URLSearchParams(location.search).get('role'), l=localStorage.getItem('aa_role'), a=al[q]||q, b=al[l]||l; return RL[a]?a:(RL[b]?b:'ba'); }catch(e){ return 'ba'; } };
+  /* the three case studies really load while the intro says so (and make those pages open faster) */
+  const CASES=['efpip.html','orgee.html','pulse.html'], caseDone=[0,0,0], caseWait=[];
+  let casesStarted=false; const loadCases=()=>{ if(casesStarted) return; casesStarted=true;
+    CASES.forEach((u,i)=>{ const fin=()=>{ caseDone[i]=1; (caseWait[i]||[]).forEach(f=>f()); }; try{ fetch(u,{credentials:'same-origin'}).then(r=>{ if(r.ok) fin(); }).catch(()=>{}); }catch(e){} }); };
+  const onCase=(i,f)=>{ if(caseDone[i]) f(); else (caseWait[i]=caseWait[i]||[]).push(f); };
+  addEventListener('load',()=>setTimeout(loadCases,600));
+  function intro(full){
+    if(running) return; running=true; loadCases();
+    let quick=false; try{ quick=!full&&!force&&sessionStorage.getItem('aa_i14')==='1'; sessionStorage.setItem('aa_i14','1'); }catch(e){}
+    const L=$('loader'), T=[], bar=$('ldb'), END=quick?1500:6300; let raf=0, done=false, outT=0, tagT=0; const t0=performance.now()-(quick?3000:0), tS=performance.now();
+    const R=RL[roleKey()];
     try{ history.scrollRestoration='manual'; }catch(e){} scrollTo(0,0);
     const block=e=>{ if(e.cancelable) e.preventDefault(); };
     addEventListener('wheel',block,{passive:false}); addEventListener('touchmove',block,{passive:false});
-    L.className='i14'; L.style.display=''; L.style.removeProperty('--r'); bar.style.width='0';
+    L.className='i14'+(quick?' quick':''); L.style.display=''; const frm=L.querySelector('.i14-frame'); frm.style.transition=''; frm.style.opacity=''; L.style.removeProperty('--r'); bar.style.width='0';
     const cv=L.querySelector('.i14-flow'), cx2=cv.getContext('2d'), ics=[...L.querySelectorAll('.i14-ic')], nb=L.querySelector('.i14-nameblk');
     let G={}; const SF=Array.from({length:150},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.1+.25,p:Math.random()*6.3,v:.2+Math.random()*.8}));
     try{ const c=L.querySelector('.i14-clk'); if(c) c.textContent=new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}); }catch(e){}
-    const lb=[...L.querySelectorAll('.i14-hud .i14-l.i14-bl b')], wf=[...L.querySelectorAll('.i14-wf span')]; lb.forEach(x=>x.classList.remove('ok')); wf.forEach(x=>x.classList.remove('on','done'));
+    const lb=[...L.querySelectorAll('.i14-hud .i14-l.i14-bl b')], wf=[...L.querySelectorAll('.i14-wf span')]; lb.forEach(x=>x.classList.remove('ok')); wf.forEach((x,i)=>{ x.classList.remove('on','done'); x.textContent=R.wf[i]; });
+    L.querySelector('.i14-role').textContent=R.role;
+    L.querySelectorAll('.i14-ic').forEach(ic=>ic.classList.toggle('gd',R.gold.includes(ic.querySelector('b').textContent)));
+    const tg=L.querySelector('.i14-tag .tx'); tg.textContent=''; L.querySelector('.i14-tag').classList.remove('on');
     function lay(){ const W=innerWidth,H=innerHeight,mob=W<700;
       const F=mob?Math.min(W*.68,H*.35):Math.min(H*.46,520,W*.33), cx=W/2, cy=H*(mob?.41:.4);
       const rx=mob?Math.min(W*.43,F*1.05):Math.min(W*.38,F*1.12), ry=F*(mob?.86:.68), d=Math.min(devicePixelRatio||1,2);
@@ -1567,7 +1598,8 @@ html.calm .i14-replay{display:none}
     const at=(ms,fn)=>T.push(setTimeout(fn,ms));
     const cl=c=>Math.max(0,Math.min(1,c)), back=x=>{ const c=1.7; return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2); };
     function frame(now){
-      const t=(now-t0)/1000, o=outT?cl(1-(now-outT)/380):1; bar.style.width=Math.min(100,(now-t0)/END*100)+'%';
+      const t=(now-t0)/1000, o=outT?cl(1-(now-outT)/380):1;
+      if(tagT){ const n=Math.min(R.tag.length,Math.floor((now-tagT)/26)+1); if(tg.textContent.length!==n) tg.textContent=R.tag.slice(0,n); } bar.style.width=Math.min(100,(now-tS)/END*100)+'%';
       const {W,H,cx,cy,rx,ry,D,d,list}=G, n=list.length, spin=t*2*Math.PI/48, grow=outT?1+(now-outT)/500:1;
       cx2.clearRect(0,0,W*d,H*d);
       cx2.save(); cx2.scale(d,d);
@@ -1579,6 +1611,14 @@ html.calm .i14-replay{display:none}
           cx2.beginPath(); cx2.arc(x,y,(i?2.4-i*.11:3.4),0,7); cx2.fillStyle=`rgba(255,226,150,${(cm*(1-i/18)*(i?.55:1)).toFixed(3)})`; cx2.fill(); }
         const hx=cx+R*Math.cos(a0), hy=cy+R*Math.sin(a0), gr=cx2.createRadialGradient(hx,hy,0,hx,hy,16);
         gr.addColorStop(0,`rgba(255,226,150,${(.55*cm).toFixed(3)})`); gr.addColorStop(1,'rgba(255,226,150,0)'); cx2.fillStyle=gr; cx2.beginPath(); cx2.arc(hx,hy,16,0,7); cx2.fill(); }
+      const cs=quick?0:Math.min(cl((t-2.8)/.6),cl((4.6-t)/.6))*o;
+      if(cs>0){ const R2=G.F*.42, rot=(t-1.7)*Math.PI*2/80, P=[];
+        for(let k=0;k<12;k++){ const a=-Math.PI/2+k*Math.PI/6+rot; P.push([cx+R2*Math.cos(a),cy+R2*Math.sin(a)]); }
+        cx2.lineWidth=1; cx2.shadowColor='rgba(230,198,110,.8)'; cx2.shadowBlur=6;
+        for(let k=0;k<12;k++){ [1,2].forEach(j=>{ const A=P[k],Bp=P[(k+j)%12], g=cl((t-2.8-k*.035)/.45);
+          if(g<=0) return; cx2.beginPath(); cx2.moveTo(A[0],A[1]); cx2.lineTo(A[0]+(Bp[0]-A[0])*g,A[1]+(Bp[1]-A[1])*g);
+          cx2.strokeStyle=`rgba(230,198,110,${(cs*(j===1?.55:.38)).toFixed(3)})`; cx2.stroke(); }); }
+        cx2.shadowBlur=0; }
       cx2.restore();
       const ell=cl((t-2.35)/.7)*o;
       if(ell>0){ cx2.save(); cx2.scale(d,d); cx2.beginPath(); cx2.ellipse(cx,cy,rx,ry,0,0,Math.PI*2); cx2.strokeStyle=`rgba(126,162,255,${.16*ell})`; cx2.lineWidth=1; cx2.setLineDash([2,6]); cx2.stroke(); cx2.restore(); }
@@ -1597,10 +1637,13 @@ html.calm .i14-replay{display:none}
     raf=requestAnimationFrame(frame);
     void L.offsetWidth;
     at(60,()=>L.classList.add('s1')); at(1420,()=>L.classList.add('s2')); at(1700,()=>L.classList.add('s3')); at(2200,()=>L.classList.add('s4'));
+    if(quick){ L.classList.add('s1','s2','s3','s4','s5','s6','s7'); wf.forEach(x=>x.classList.add('done')); lb.forEach((x,i)=>onCase(i,()=>x.classList.add('ok'))); at(END,()=>exit(700)); }
+    else{
     at(2650,()=>L.classList.add('s5')); at(3150,()=>L.classList.add('s6')); at(3550,()=>L.classList.add('s7'));
-    lb.forEach((x,i)=>at(1500+i*700,()=>x.classList.add('ok')));
+    lb.forEach((x,i)=>at(1500+i*700,()=>onCase(i,()=>x.classList.add('ok'))));
     wf.forEach((x,i)=>at(3800+i*380,()=>{ wf.forEach(y=>{ if(y.classList.contains('on')){ y.classList.remove('on'); y.classList.add('done'); } }); x.classList.add('on'); }));
-    at(END,()=>exit(1000));
+    at(4100,()=>{ L.querySelector('.i14-tag').classList.add('on'); tagT=performance.now(); });
+    at(END,()=>exit(1000)); }
     function exit(dur){ if(done) return; done=true; T.forEach(clearTimeout); outT=performance.now();
       L.classList.add('s1','s2','s3','s4','s5','s6','s7','out'); bar.style.width='100%';
       removeEventListener('wheel',block); removeEventListener('touchmove',block); removeEventListener('keydown',skip,true); L.removeEventListener('pointerdown',skip);
@@ -1610,6 +1653,14 @@ html.calm .i14-replay{display:none}
       L.style.setProperty('--ix',cx+'px'); L.style.setProperty('--iy',cy+'px'); L.classList.add('open');
       const ed=document.createElement('i'); ed.className='i14-edge'; ed.style.left=cx+'px'; ed.style.top=cy+'px'; document.body.appendChild(ed);
       sk.remove(); readyOnce(); const s0=performance.now()+(dur>600?300:60);
+      try{ const av=document.querySelector('.nav .ava'), pic=L.querySelector('.i14-pic'), dr=L.querySelector('.i14-disc').getBoundingClientRect(), ar=av&&av.getBoundingClientRect();
+        if(ar&&ar.width>0&&dr.width>0&&L.classList.contains('s4')){
+          const fl=document.createElement('div'); fl.className='i14-fly'; fl.style.cssText=`left:${dr.left}px;top:${dr.top}px;width:${dr.width}px;height:${dr.height}px;--D:${dr.width}px`;
+          fl.appendChild(pic.cloneNode(true)); document.body.appendChild(fl); const fr=L.querySelector('.i14-frame'); fr.style.transition='none'; fr.style.opacity='0'; L.classList.add('flown');
+          const k=ar.width/dr.width, dx=(ar.left+ar.width/2)-(dr.left+dr.width/2), dy=(ar.top+ar.height/2)-(dr.top+dr.height/2);
+          const an=fl.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(${k})`,opacity:1,offset:.82},{transform:`translate(${dx}px,${dy}px) scale(${k})`,opacity:0}],{duration:dur+350,easing:'cubic-bezier(.6,0,.25,1)',fill:'forwards'});
+          an.onfinish=()=>fl.remove(); setTimeout(()=>fl.remove(),dur+900); }
+      }catch(e){}
       const op=t=>{ const k=Math.max(0,Math.min(1,(t-s0)/dur)), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2, r=R*e;
         L.style.setProperty('--r',r+'px'); ed.style.width=ed.style.height=(2*r)+'px'; ed.style.opacity=String(1-k*k);
         if(k<1) requestAnimationFrame(op); else { L.style.display='none'; L.classList.remove('open'); ed.remove(); removeEventListener('resize',lay); cancelAnimationFrame(raf); running=false; } };
@@ -1618,12 +1669,12 @@ html.calm .i14-replay{display:none}
       exit(550); }
     sk.addEventListener('click',skip); addEventListener('keydown',skip,true); L.addEventListener('pointerdown',skip);
   }
-  window.__i14=()=>{ if(reduce||calmNow()) return; scrollTo({top:0,behavior:'instant'}); intro(); };
+  window.__i14=()=>{ if(reduce||calmNow()) return; scrollTo({top:0,behavior:'instant'}); intro(true); };
   /* plays every time the site is opened or reloaded; skipped when moving inside the site (Back, or a link from another page here) */
   const nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{}, ref=document.referrer||'';
   const inside=nav.type==='back_forward'||(nav.type!=='reload'&&ref.indexOf(location.origin+'/')===0);
   if(reduce||calmNow()||(inside&&!force)){ $('loader').style.display='none'; readyOnce(); }
-  else intro();
+  else intro(false);
   /* /i14 */
 
   /* ===== Eyebrow scramble ===== */
