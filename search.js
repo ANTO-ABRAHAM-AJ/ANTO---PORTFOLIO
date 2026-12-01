@@ -75,6 +75,7 @@ q.addEventListener('keydown',e=>{const n=res.querySelectorAll('[role=option]').l
   else if(e.key==='Enter'){e.preventDefault();go(res.querySelectorAll('[role=option]')[sel])}});
 d.querySelector('#x10x').addEventListener('click',()=>d.close());
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
+d.addEventListener('close',()=>{const a=document.activeElement;if(a&&d.contains(a))a.blur();q.value=''});
 function open(){if(d.open)return;document.querySelectorAll('dialog[open]').forEach(x=>{try{x.close()}catch(_){}});d.showModal();q.value='';render();q.focus()}
 window.x10search=open;
 addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t.closest&&t.closest('input,textarea,select,[contenteditable]'))return;e.preventDefault();open()},true);
