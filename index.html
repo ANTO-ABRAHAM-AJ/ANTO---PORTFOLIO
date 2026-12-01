@@ -2328,7 +2328,7 @@ ORDER BY area_type, rank_in_type;`},
   const mobile=innerWidth<820, lowPower=mobile||softGL||(navigator.hardwareConcurrency||8)<=4, N=(mobile||softGL)?1300:(lowPower?3200:5200);
   const canvas=$('gl');
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.5:2));
+  renderer.setPixelRatio(softGL?.75:Math.min(devicePixelRatio||1,mobile?1.5:2));
   const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(50,1,.1,100); camera.position.set(0,0,7.2);
   const group=new THREE.Group(); scene.add(group);
 
@@ -2418,7 +2418,9 @@ ORDER BY area_type, rank_in_type;`},
   document.querySelector('.hero').addEventListener('click',e=>{ if(e.target.closest('a,button')) return; shockT=performance.now(); });
   const halfH=Math.tan(25*Math.PI/180)*7.2;
 
+  let softLast=0;
   function frame(now){
+    if(softGL&&now-softLast<62){ requestAnimationFrame(frame); return; } softLast=now; /* x16 soft fps */
     if(document.documentElement.classList.contains('calm')){ if(!reduce) requestAnimationFrame(frame); return; }
     const t=(now-tStart)/1000;
     if(document.body.classList.contains('ready')){ if(!window.__rdy) window.__rdy=now; intro=reduce?1:Math.min(1,(now-window.__rdy)/1600); }
@@ -2541,7 +2543,7 @@ document.querySelectorAll('main section[id]').forEach(sec=>{const h=sec.querySel
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(ok,fb);else fb();});
  h.appendChild(b);});
 })();</script>
-<div class="tour" id="tour" role="dialog" aria-modal="false" aria-labelledby="tourT" aria-hidden="true"><div class="th"><span id="tourN">Tour · 1 / 8</span><button type="button" id="tourX">Exit tour · Esc</button></div><h4 id="tourT"></h4><p id="tourD" aria-live="polite"></p><div class="tb"><i id="tourBar"></i></div><div class="tc"><button type="button" id="tourB">← Back</button><button type="button" class="nx" id="tourNx">Next →</button><span class="sp"><button type="button" id="tourP" style="all:unset;cursor:pointer">❚❚ Pause</button></span></div></div><!--/tour-->
+<div class="tour" id="tour" role="dialog" aria-modal="false" aria-labelledby="tourT" aria-hidden="true" inert><div class="th"><span id="tourN">Tour · 1 / 8</span><button type="button" id="tourX">Exit tour · Esc</button></div><h4 id="tourT"></h4><p id="tourD" aria-live="polite"></p><div class="tb"><i id="tourBar"></i></div><div class="tc"><button type="button" id="tourB">← Back</button><button type="button" class="nx" id="tourNx">Next →</button><span class="sp"><button type="button" id="tourP" style="all:unset;cursor:pointer">❚❚ Pause</button></span></div></div><!--/tour-->
 <script id="tourjs">(()=>{const $=i=>document.getElementById(i),btn=$('tourBtn');if(!btn)return;
 const S=[
  ['.hero h1','Hi, I\'m Anto.','An EEE undergraduate who takes business questions all the way to a decision. Pick the role you\'re hiring for and the site adapts.'],
@@ -2562,8 +2564,8 @@ function go(n){ if(n>=S.length){ stop(); return; } i=Math.max(0,n); const [sel,t
   $('tourN').textContent='Tour · '+(i+1)+' / '+S.length; $('tourT').textContent=t; $('tourD').textContent=d; $('tourB').disabled=i===0; $('tourB').style.opacity=i?1:.4; $('tourNx').textContent=i===S.length-1?'Finish ✓':'Next →';
   if(el){ el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}); el.closest('section,div')?.querySelectorAll('.rv').forEach(x=>x.classList.add('in')); }
   left=DUR; t0=performance.now(); $('tourBar').style.width='0'; cancelAnimationFrame(raf); raf=requestAnimationFrame(place); }
-function start(){ on=true; paused=false; $('tourP').textContent='❚❚ Pause'; tour.classList.add('on'); tour.setAttribute('aria-hidden','false'); ring.classList.add('on'); go(0); $('tourNx').focus({preventScroll:true}); }
-function stop(){ on=false; cancelAnimationFrame(raf); tour.classList.remove('on'); tour.setAttribute('aria-hidden','true'); ring.classList.remove('on'); btn.focus({preventScroll:true}); }
+function start(){ on=true; paused=false; $('tourP').textContent='❚❚ Pause'; tour.classList.add('on'); tour.setAttribute('aria-hidden','false'); tour.inert=false; ring.classList.add('on'); go(0); $('tourNx').focus({preventScroll:true}); }
+function stop(){ on=false; cancelAnimationFrame(raf); tour.classList.remove('on'); tour.setAttribute('aria-hidden','true'); tour.inert=true; ring.classList.remove('on'); btn.focus({preventScroll:true}); }
 function pause(v){ if(v===paused) return; paused=v; if(v){ left=Math.max(0,left-(performance.now()-t0)); } else { t0=performance.now(); } $('tourP').textContent=v?'▶ Resume':'❚❚ Pause'; }
 btn.addEventListener('click',start); $('tourX').onclick=stop; $('tourNx').onclick=()=>go(i+1); $('tourB').onclick=()=>go(i-1); $('tourP').onclick=()=>pause(!paused);
 tour.addEventListener('mouseenter',()=>pause(true));
