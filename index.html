@@ -811,6 +811,7 @@ h2:hover .anch,.anch:focus-visible{opacity:1}
 @media print{.mmbtn,.mmpanel{display:none!important}}
 </style>
 <style id="x17css">.x17ab{margin:14px 0 0;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.x17ab span{color:var(--muted);font-size:13px;line-height:1.5}</style>
+<style id="x17lj">#lj{transition:opacity .4s}</style>
 <style id="x11css">
 .x11prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--mantle,#2A4A9B),var(--gold));z-index:200;pointer-events:none}
 .x11art{max-width:720px}
@@ -1101,7 +1102,27 @@ html.calm #four .f4ring,html.calm #four .f4best{animation:none}
 @media (max-width:639px){#four .f4g{grid-template-columns:1fr}.f4p b{font-size:36px}}
 @media (prefers-reduced-motion:reduce){#four .f4ring,#four .f4best{animation:none}}
 @media print{.f4rail{display:none}#four .f4g{grid-template-columns:1fr 1fr}}
-</style></head>
+</style><style id="x19asked">
+#asked .rqg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px;align-items:start}
+.rq{background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;transition:border-color .3s}
+.rq[open]{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.rq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:18px 20px;border-radius:16px}
+.rq summary::-webkit-details-marker{display:none}
+.rq summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rqp{grid-column:1;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--c)}
+.rqq{grid-column:1;font-family:var(--display);font-size:22px;line-height:1.25;color:var(--ink)}
+.rq summary i{grid-column:2;grid-row:1/span 2;align-self:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .3s,border-color .3s}
+.rq summary i::before,.rq summary i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--muted);transform:translate(-50%,-50%)}
+.rq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.rq[open] summary i{border-color:var(--c)}.rq[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.rqa{padding:0 20px 18px}
+.rqa p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.65}
+.rqa p b{color:var(--ink);font-weight:600}
+.rql{all:unset;cursor:pointer;display:inline-block;margin-top:12px;font-family:var(--mono);font-size:12.5px;color:var(--c)}
+.rql:hover{text-decoration:underline}.rql:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+@media (max-width:760px){#asked .rqg{grid-template-columns:1fr}.rqq{font-size:20px}}
+@media print{.rq{break-inside:avoid}.rqa{display:block}}
+</style><style id="x19ring">.nav .brand{position:relative}.x19ring{position:absolute;pointer-events:none;overflow:visible}.x19ring circle{fill:#E6C66E;opacity:.16;transition:opacity .35s,filter .35s}.x19ring circle.on{opacity:.95;filter:drop-shadow(0 0 2px rgba(230,198,110,.9))}@media print{.x19ring{display:none}}</style><style id="x19snd">.x19snd{margin-left:6px}.x19snd[aria-pressed=true]{color:var(--gold);border-color:rgba(230,198,110,.55)}</style></head>
 <body>
 <div id="loader" class="i14" aria-hidden="true">
   <canvas class="i14-flow"></canvas>
@@ -1135,7 +1156,7 @@ html.calm #four .f4ring,html.calm #four .f4best{animation:none}
       <li class="hide"><a href="#journey">Journey</a></li>
       <li class="hide"><a href="ba.html">BA toolkit</a></li>
       <li class="hide"><a href="resume.html">Resume</a></li>
-      <li class="navx"><span class="batt" id="batt" aria-hidden="true"><span class="bcell"><i></i></span><b>charging 4%</b></span><button class="calmbtn" id="calmBtn" type="button" aria-pressed="false" title="Turn animations off for a quick, calm read">Calm mode</button></li>
+      <li class="navx"><span class="batt" id="batt" aria-hidden="true"><span class="bcell"><i></i></span><b>charging 4%</b></span><button class="calmbtn" id="calmBtn" type="button" aria-pressed="false" title="Turn animations off for a quick, calm read">Calm mode</button><button class="calmbtn x19snd" id="sndBtn" type="button" aria-pressed="false" title="Soft sound cues, off by default">♪ <span id="sndLbl">off</span></button></li>
       <li><button class="kbtn quick" id="openQuick" type="button"><i class="dot"></i><span class="lg">30-second view</span><span class="sm">30s</span></button></li>
       <li><button class="kbtn" id="openFinder" type="button"><span class="lg">Find a skill</span><span class="sm">Skills</span> <kbd>Ctrl K</kbd></button></li>
     </ul>
@@ -1282,7 +1303,7 @@ html.calm #four .f4ring,html.calm #four .f4best{animation:none}
         <div class="demo">
           <div class="bar"><i></i><i></i><i></i><span id="hgl">24 zones · before repositioning</span></div>
           <div class="hg" id="hg"></div>
-          <div class="kp"><div><b>72%</b>of lost jobs tied to where partners were</div><div><b id="lj">−0%</b>lost jobs after OR-Tools repositioning</div></div>
+          <div class="kp"><div><b>72%</b>of lost jobs tied to where partners were</div><div><b id="lj">−13%</b>lost jobs after OR-Tools repositioning</div></div>
         </div>
         <div class="legend"><span><i style="background:#7EA2FF"></i>demand in 24 zones</span><span><i style="background:#E6C66E"></i>partners on the move</span><span><i style="background:#FF7A7A"></i>jobs going unserved</span></div>
         <div class="meta"><a href="pulse.html">Read the case study →</a><a href="https://github.com/ANTO-ABRAHAM-AJ/PULSE---Predictive-Urban-Logistics-Supply-Exchange" target="_blank" rel="noopener">GitHub ↗</a></div>
@@ -1510,6 +1531,14 @@ html.calm #four .f4ring,html.calm #four .f4best{animation:none}
     </div>
   </section>
 
+  <section class="block" id="asked">
+    <div class="wrap">
+      <div class="eyebrow rv">Straight answers</div>
+      <h2 class="rv">Questions recruiters ask. <em>Answered with evidence.</em></h2>
+      <p class="lead rv">Short, honest answers taken from my projects. Each one links to the proof.</p>
+      <div class="rqg"><details class="rq rv" style="--c:#E6C66E;--i:0"><summary><span class="rqp">EFPIP</span><span class="rqq">Tell me about a time your own result was wrong.</span><i aria-hidden="true"></i></summary><div class="rqa"><p>My first fraud model caught 99.5% of frauds. That was too good, so I checked. SHAP showed it leaned on four balance features that are a quirk of the simulator, not real fraud behavior. I removed them, retrained, and reported the lower numbers: <b>85% recall, 78% precision</b>.</p><a class="rql" href="efpip.html#model">See the before and after →</a></div></details><details class="rq rv" style="--c:#7EA2FF;--i:1"><summary><span class="rqp">ORGEE</span><span class="rqq">Tell me about a time the data said no.</span><i aria-hidden="true"></i></summary><div class="rqa"><p>I tested personalized recommendations against a best-sellers list. Treatment 2.06% against control 2.16%, <b>p = 0.81</b>: no lift, and the engine had already lost the offline test. I recommended not shipping it, and sized what a fair re-test would need: about 71,000 users per group.</p><a class="rql" href="orgee.html#experiment">See the experiment →</a></div></details><details class="rq rv" style="--c:#6FD3A0;--i:0"><summary><span class="rqp">PULSE</span><span class="rqq">How do you find the root cause of a problem?</span><i aria-hidden="true"></i></summary><div class="rqa"><p>PULSE started with a contradiction: only 71.9% of rides completed while 52.8% of partner time sat idle. Breaking lost jobs down by zone and hour showed <b>72% were a timing problem</b>, partners in the wrong zones, not a shortage of partners.</p><a class="rql" href="pulse.html#diagnosis">See the diagnosis →</a></div></details><details class="rq rv" style="--c:#6FD3A0;--i:1"><summary><span class="rqp">PULSE</span><span class="rqq">How do you turn analysis into a decision?</span><i aria-hidden="true"></i></summary><div class="rqa"><p>Every project ends in a call someone can act on. In PULSE: forecast shortages weekly, reposition partners daily (<b>13% fewer lost jobs</b> in simulation, at no measurable cost), and use bonuses only for surges, at ₹43–55 per extra job.</p><a class="rql" href="pulse.html#decision">See the recommendation →</a></div></details><details class="rq rv" style="--c:#E6C66E;--i:0"><summary><span class="rqp">EFPIP</span><span class="rqq">How do you know your numbers are right?</span><i aria-hidden="true"></i></summary><div class="rqa"><p>I reconcile before I report. In EFPIP, all <b>6,362,620 rows</b> were counted from the raw file to the fact table before any analysis. On this site you can open the real SQL behind the key numbers.</p><button type="button" class="rql" data-audit>Open the SQL behind the numbers →</button></div></details><details class="rq rv" style="--c:#E6C66E;--i:1"><summary><span class="rqp">EFPIP</span><span class="rqq">How do you explain findings to non-technical people?</span><i aria-hidden="true"></i></summary><div class="rqa"><p>Same data, different views. EFPIP has <b>three dashboards for three audiences</b>: volume and fraud rate for executives, where and when fraud happens for risk analysts, and why the model flags a payment. Every case study here also has a 2-minute Manager read.</p><a class="rql" href="efpip.html#dashboards">See the three dashboards →</a></div></details></div>
+    </div>
+  </section><!--/x19asked-->
   <section class="block" id="now">
     <div class="wrap">
       <div class="now-top">
@@ -2355,7 +2384,7 @@ ORDER BY area_type, rank_in_type;`},
       const fixed=phase>3;
       cells.forEach((c,i)=>{ const isHot=hot.includes(i) && (!fixed || i%3===0) && Math.random()>.2; c.className=isHot?'hot':(fixed && hot.includes(i)?'ok':''); });
       $('hgl').textContent= fixed ? '24 zones · after OR-Tools repositioning' : '24 zones · before repositioning';
-      $('lj').textContent= fixed ? '−13%' : '−0%';
+      $('lj').style.opacity=(fixed||reduce)?1:.35; /* x17 lj */
       if(phase>8) phase=0;
     }; paint(); hgT=setInterval(paint, reduce?99999:900);
   }
@@ -2561,7 +2590,7 @@ const bt=document.getElementById('batt'),bi=bt&&bt.querySelector('i'),bl=bt&&bt.
 <dialog id="keys" aria-label="Keyboard shortcuts"><h3>Shortcuts</h3><dl id="keysList"></dl><p>Press Esc to close</p></dialog>
 <div class="glt" id="glt" role="tooltip" hidden></div>
 <script>(()=>{
-const G=[["recall", "Of all the real frauds, the share the model caught. 85% recall means it catches 85 of every 100 frauds."], ["precision", "Of all the payments the model flagged, the share that really were fraud. 78% precision means about 4 in 5 alerts are real."], ["ROC-AUC", "A score from 0.5 (guessing) to 1.0 (perfect) for how well a model separates fraud from normal payments."], ["F1", "One number that balances precision and recall."], ["leakage", "When a model accidentally sees information it wouldn't have in real life, so its results look far better than they really are."], ["SMOTE", "A technique that creates extra examples of the rare case (fraud) so the model can learn it."], ["SHAP", "A method that shows which factors pushed a model's decision up or down, for each prediction."], ["Random Forest", "A model that combines many decision trees and lets them vote."], ["XGBoost", "A powerful model that builds decision trees one after another, each fixing the last one's mistakes."], ["star schema", "A way of organizing a database: one central table of events (like payments) linked to tables that describe them (customer, time, type)."], ["A/B test", "An experiment: show version A to one random group and version B to another, then compare results."], ["p-value", "How likely a difference this big would appear by pure chance. Below 0.05 is usually treated as a real effect; 0.81 means it's very likely chance."], ["sample ratio", "A check that an experiment's random split really came out even. If it didn't, the test can't be trusted."], ["z-test", "A statistical test that checks whether two percentages (like conversion rates) are truly different."], ["95% CI", "A 95% confidence interval: the range where the true value very likely lies."], ["confidence interval", "A range where the true value very likely lies, instead of a single guess."], ["power analysis", "Working out how many users an experiment needs to reliably detect an effect of a given size."], ["funnel", "The steps customers go through (visit → view → cart → buy), and how many drop off at each step."], ["cohort", "A group of customers who started in the same period, tracked over time."], ["retention", "The share of customers who come back and buy again."], ["RFM", "Grouping customers by Recency (how recently they bought), Frequency (how often) and Monetary value (how much)."], ["CLV", "Customer lifetime value: how much revenue a customer is expected to bring over time."], ["North Star", "The one metric a team agrees best captures the value it creates."], ["KPI tree", "A diagram that breaks a top goal into the smaller measures that drive it."], ["WAPE", "Weighted absolute percentage error: how far a forecast is off overall. Lower is better."], ["OR-Tools", "Google's free optimization library, used here to decide where partners should move each hour."], ["linear program", "A maths method that finds the best plan (for example, most jobs served) within given limits."], ["MoSCoW", "A way to prioritize requirements: Must have, Should have, Could have, Won't have."], ["acceptance criteria", "The conditions a feature must meet to count as done, agreed before it's built."], ["DAX", "The formula language used in Power BI to calculate measures."], ["T-SQL", "Microsoft's version of SQL, the language for querying databases."], ["Hit Rate@5", "How often the item a customer actually bought appeared in the top 5 recommendations."], ["unit economics", "The cost and revenue of one unit, here one extra job served, to see whether a lever pays for itself."], ["hypothesis", "A belief stated so it can be tested and proven or disproven with data."]];
+const G=[["recall", "Of all the real frauds, the share the model caught. 85% recall means it catches 85 of every 100 frauds."], ["precision", "Of all the payments the model flagged, the share that really were fraud. 78% precision means about 4 in 5 alerts are real."], ["ROC-AUC", "A score from 0.5 (guessing) to 1.0 (perfect) for how well a model separates fraud from normal payments."], ["F1", "One number that balances precision and recall."], ["leakage", "When a model accidentally sees information it wouldn't have in real life, so its results look far better than they really are."], ["SMOTE", "A technique that creates extra examples of the rare case (fraud) so the model can learn it."], ["SHAP", "A method that shows which factors pushed a model's decision up or down, for each prediction."], ["Random Forest", "A model that combines many decision trees and lets them vote."], ["XGBoost", "A powerful model that builds decision trees one after another, each fixing the last one's mistakes."], ["star schema", "A way of organizing a database: one central table of events (like payments) linked to tables that describe them (customer, time, type)."], ["A/B test", "An experiment: show version A to one random group and version B to another, then compare results."], ["p-value", "How likely a difference this big would appear by pure chance. Below 0.05 is usually treated as a real effect; 0.81 means it's very likely chance."], ["sample ratio", "A check that an experiment's random split really came out even. If it didn't, the test can't be trusted."], ["z-test", "A statistical test that checks whether two percentages (like conversion rates) are truly different."], ["95% CI", "A 95% confidence interval: the range where the true value very likely lies."], ["confidence interval", "A range where the true value very likely lies, instead of a single guess."], ["power analysis", "Working out how many users an experiment needs to reliably detect an effect of a given size."], ["funnel", "The steps customers go through (visit → view → cart → buy), and how many drop off at each step."], ["cohort", "A group of customers who started in the same period, tracked over time."], ["retention", "The share of customers who come back and buy again."], ["RFM", "Grouping customers by Recency (how recently they bought), Frequency (how often) and Monetary value (how much)."], ["CLV", "Customer lifetime value: how much revenue a customer is expected to bring over time."], ["North Star", "The one metric a team agrees best captures the value it creates."], ["KPI tree", "A diagram that breaks a top goal into the smaller measures that drive it."], ["WAPE", "Weighted absolute percentage error: how far a forecast is off overall. Lower is better."], ["OR-Tools", "Google's free optimization library, used here to decide where partners should move each hour."], ["linear program", "A maths method that finds the best plan (for example, most jobs served) within given limits."], ["MoSCoW", "A way to prioritize requirements: Must have, Should have, Could have, Won't have."], ["acceptance criteria", "The conditions a feature must meet to count as done, agreed before it's built."], ["DAX", "The formula language used in Power BI to calculate measures."], ["T-SQL", "Microsoft's version of SQL, the language for querying databases."], ["Hit Rate@5", "How often the item a customer actually bought appeared in the top 5 recommendations."], ["unit economics", "The cost and revenue of one unit, here one extra job served, to see whether a lever pays for itself."], ["hypothesis", "A belief stated so it can be tested and proven or disproven with data."], ["chi-square", "A test for whether counts differ more than chance alone would explain."], ["gradient-boosting", "A forecasting model built from many small decision trees, each one correcting the last."], ["BRD", "Business Requirements Document: what the business needs and why, agreed before anything is built."]];
 /* ---- plain-English explainers: first use of each term on the page ---- */
 const root=document.querySelector('main'); if(root){
  const used=new Set(), esc=s=>s.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');
@@ -2660,6 +2689,7 @@ let h='';if(sec)h+='<h6>On this page</h6><div class="grid">'+sec+'</div><hr>';
 h+='<h6>Pages</h6>'+pages.map(([f,t,d])=>`<a href="${f==='index'?'index.html':f+'.html'}">${t}<span>${d}</span></a>`).join('');
 h+='<hr>';if(document.getElementById('openFinder'))h+='<button type="button" data-mm="finder">Find a skill<span>search</span></button>';
 if(document.getElementById('calmBtn'))h+='<button type="button" data-mm="calm">Calm mode<span id="mmcalm">off</span></button>';
+if(document.getElementById('sndBtn'))h+='<button type="button" data-mm="sound">Sound cues<span id="mmsound">off</span></button>';
 h+='<a href="mailto:anto.abraham.aj@gmail.com">Email me<span>anto.abraham.aj@gmail.com</span></a>';
 p.innerHTML=h;document.body.appendChild(p);
 const syncCalm=()=>{const s=document.getElementById('mmcalm');if(s)s.textContent=document.documentElement.classList.contains('calm')?'on':'off'};syncCalm();
@@ -2762,6 +2792,59 @@ window.__x15orb=(now,t,g,cam,ie,rw,wide)=>{const vis=wide&&document.body.classLi
   new IntersectionObserver(e=>{ vis=e[0].isIntersecting; if(vis&&!raf) raf=requestAnimationFrame(frame); },{rootMargin:'60px'}).observe(sec);
   new MutationObserver(()=>{ if(vis&&!raf&&!calm()) raf=requestAnimationFrame(frame); }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&vis&&!raf) raf=requestAnimationFrame(frame); });
+})();
+</script><script id="x19ringjs">/* x19: 12 gold stars around the nav photo fill as you read */
+(function(){
+  const img=document.querySelector('.nav .brand .ava'); if(!img) return;
+  const NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg'); svg.setAttribute('class','x19ring'); svg.setAttribute('aria-hidden','true');
+  const dots=[]; for(let k=0;k<12;k++){ const c=document.createElementNS(NS,'circle'); c.setAttribute('r','1.5'); svg.appendChild(c); dots.push(c); }
+  img.insertAdjacentElement('afterend',svg);
+  function lay(){ const w=img.offsetWidth||34, R=w/2+5, S=2*R+6; svg.setAttribute('width',S); svg.setAttribute('height',S); svg.setAttribute('viewBox',`0 0 ${S} ${S}`);
+    svg.style.left=(img.offsetLeft+w/2-S/2)+'px'; svg.style.top=(img.offsetTop+w/2-S/2)+'px';
+    dots.forEach((c,k)=>{ const a=-Math.PI/2+k*Math.PI/6; c.setAttribute('cx',(S/2+R*Math.cos(a)).toFixed(2)); c.setAttribute('cy',(S/2+R*Math.sin(a)).toFixed(2)); }); }
+  let last=-1;
+  function upd(){ const h=document.documentElement.scrollHeight-innerHeight, p=h>0?Math.min(1,Math.max(0,scrollY/h)):0, n=Math.round(p*12);
+    if(n!==last){ dots.forEach((c,k)=>c.classList.toggle('on',k<n)); last=n; } }
+  lay(); upd(); addEventListener('scroll',upd,{passive:true}); addEventListener('resize',()=>{ lay(); upd(); }); addEventListener('load',()=>{ lay(); upd(); });
+})();
+</script><script id="x19sndjs">/* x19: soft sound cues, off by default; silent in Calm mode and with reduced motion */
+(function(){
+  const btn=document.getElementById('sndBtn'); if(!btn) return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let on=false; try{ on=localStorage.getItem('aa_sound')==='1'; }catch(e){}
+  let ctx=null;
+  const ok=()=>on&&!reduce&&!document.documentElement.classList.contains('calm');
+  function ac(){ if(!ctx){ try{ ctx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } } if(ctx.state==='suspended') ctx.resume(); return ctx; }
+  function tone(f,dur,type,vol,delay){ const c=ac(); if(!c||c.state!=='running') return; const t=c.currentTime+(delay||0), o=c.createOscillator(), g=c.createGain();
+    o.type=type||'sine'; o.frequency.setValueAtTime(f,t); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol||.05,t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.02); }
+  const S={
+    chime(){ if(!ok()) return; tone(784,.9,'sine',.045); tone(1175,1.1,'sine',.03,.09); },
+    good(){ if(!ok()) return; tone(660,.25,'sine',.04); tone(990,.35,'sine',.035,.08); },
+    flat(){ if(!ok()) return; tone(330,.3,'triangle',.035); },
+    tick(){ if(!ok()) return; tone(1800,.05,'sine',.018); },
+    drop(){ if(!ok()) return; tone(520,.18,'sine',.02); }
+  };
+  window.__snd=S;
+  function sync(){ btn.setAttribute('aria-pressed',on); document.getElementById('sndLbl').textContent=on?'on':'off'; const m=document.getElementById('mmsound'); if(m) m.textContent=on?'on':'off'; }
+  function toggle(){ on=!on; try{ localStorage.setItem('aa_sound',on?'1':'0'); }catch(e){} sync(); if(on){ ac(); setTimeout(()=>S.good(),40); } }
+  btn.addEventListener('click',toggle);
+  document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-mm=sound]'); if(t){ toggle(); } },true);
+  new MutationObserver(sync).observe(document.body,{childList:true});
+  sync();
+  // intro: one chime when the monogram lands
+  const L=document.getElementById('loader');
+  if(L) new MutationObserver(()=>{ if(L.classList.contains('s2')&&!L.__c){ L.__c=1; S.chime(); } if(!L.classList.contains('s2')) L.__c=0; }).observe(L,{attributes:true,attributeFilter:['class']});
+  // A/B calculator verdict
+  const v=document.getElementById('verdict'); let vk='', vt=0;
+  if(v) new MutationObserver(()=>{ const k=v.className; if(k===vk) return; vk=k; const n=performance.now(); if(n-vt<350) return; vt=n; if(/ship\b/.test(k)&&!/noship/.test(k)) S.good(); else S.flat(); }).observe(v,{attributes:true,attributeFilter:['class']});
+  // game: a light click when you flag a payment, a chime for your result
+  const gl=document.getElementById('gList'); if(gl) gl.addEventListener('click',e=>{ if(e.target.closest('.pay')) S.tick(); });
+  const gr=document.getElementById('gRes'); if(gr) new MutationObserver(()=>{ if(!gr.hidden) S.chime(); }).observe(gr,{attributes:true,attributeFilter:['hidden']});
+  // four kinds of analytics: faint tick when the gold plan is reached (once per visit to the section)
+  const c4=document.querySelector('#four .f4c[data-k="3"]'); let c4d=false;
+  if(c4) new MutationObserver(()=>{ if(c4.classList.contains('lit')&&!c4d){ c4d=true; S.drop(); } }).observe(c4,{attributes:true,attributeFilter:['class']});
+  const f=document.getElementById('four'); if(f) new IntersectionObserver(e=>{ if(!e[0].isIntersecting) c4d=false; }).observe(f);
 })();
 </script></body>
 </html>
