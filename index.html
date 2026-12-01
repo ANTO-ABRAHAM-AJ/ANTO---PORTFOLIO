@@ -2418,7 +2418,11 @@ ORDER BY area_type, rank_in_type;`},
   document.querySelector('.hero').addEventListener('click',e=>{ if(e.target.closest('a,button')) return; shockT=performance.now(); });
   const halfH=Math.tan(25*Math.PI/180)*7.2;
 
+  let softBusy=0, softIdleDrawn=false;
+  if(softGL){ const b=()=>{ softBusy=performance.now()+1500; }; addEventListener('scroll',b,{passive:true}); addEventListener('pointermove',b,{passive:true}); addEventListener('pointerdown',b,{passive:true}); addEventListener('resize',b); addEventListener('keydown',b); }
   function frame(now){
+    if(softGL){ const busy=!document.body.classList.contains('ready')?-1:(intro<1||now<softBusy||now-roleT<4200||now-shockT<2400||Math.abs(stageFromScroll()-cur)>.003)?1:0;
+      if(busy<0||(busy===0&&softIdleDrawn)){ requestAnimationFrame(frame); return; } softIdleDrawn=busy===0; } /* x16 soft idle */
     if(document.documentElement.classList.contains('calm')){ if(!reduce) requestAnimationFrame(frame); return; }
     const t=(now-tStart)/1000;
     if(document.body.classList.contains('ready')){ if(!window.__rdy) window.__rdy=now; intro=reduce?1:Math.min(1,(now-window.__rdy)/1600); }
