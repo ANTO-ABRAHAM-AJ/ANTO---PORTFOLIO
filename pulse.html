@@ -631,6 +631,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
 .c3-fb{display:none;width:100%;height:auto}
 .x26city.nogl #c3cv,.x26city.nogl .c3-tot,.x26city.nogl .c3-leg{display:none}.x26city.nogl .c3-fb{display:block}
 .c3-note{margin:14px 0 0;font-size:13px;color:var(--muted)}
+.c3-calm{display:none;margin:12px 0 0;font-size:13px;color:var(--gold)}html.calm .c3-calm{display:block}.x26city.nogl .c3-calm{display:none!important}
 @media (max-width:700px){#c3cv{aspect-ratio:1/1.05}.c3-leg{left:14px;right:auto;flex-wrap:wrap;gap:8px 12px}.c3-tot{left:16px;top:14px}}
 @media print{#c3cv,.c3-tot,.c3-leg{display:none}.c3-fb{display:block}}
 </style></head>
@@ -829,6 +830,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
       <div class="c3-leg" aria-hidden="true"><span><i style="background:#C2362B"></i>most lost</span><span><i style="background:#3B4C82"></i>fewest</span><span><i style="background:#E6C66E"></i>improved by the policy</span></div>
       <img class="c3-fb" src="sqlp-pulse-zones.png" alt="Lost jobs by zone (SQL result)" loading="lazy">
     </div>
+    <p class="c3-calm">Calm mode is on, so the city holds still. Switch Calm off at the top to watch it change.</p>
     <p class="c3-note rv">Simulated Bengaluru marketplace (24 zones, 850 partners). Every policy is replayed on exactly the same customers. Hover or tap a block for its numbers.</p>
   </div>
 </section><!--/x26city-->
@@ -1169,14 +1171,14 @@ function setPol(p,instant){ pol=p; btns.forEach(b=>b.setAttribute('aria-pressed'
   zones.forEach(o=>{ o.from=o.cur; o.to=o.z[p]*o.hk; }); from.n=shown||(instant?tot('sq'):tot('sq')); from.to=tot(p); t0=performance.now(); TW=(instant||reduce||calm())?0:1100; kick(); }
 function paint(o){ const v=o.cur/o.hk, base=heat(v,o.max), improved=pol!=='sq'&&o.z[pol]<o.z.sq*.9; const c=o.mesh.material.color; c.setRGB(base[0],base[1],base[2]).convertSRGBToLinear(); o.mesh.material.emissive.setRGB(improved?.16:0,improved?.11:0,improved?.02:0); o.mesh.children[0].material.color.setHex(improved?0xE6C66E:0xEAEEF8); o.mesh.children[0].material.opacity=improved?.75:.18; }
 function frame(t){ raf=0; if(!vis||document.hidden||!built) return;
-  const k=TW?Math.min(1,(t-t0)/TW):1, e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+  const k=TW?Math.max(0,Math.min(1,(t-t0)/TW)):1, e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
   zones.forEach(o=>{ o.cur=o.from+(o.to-o.from)*e; o.mesh.scale.z=Math.max(.001,o.cur); paint(o); });
   shown=from.n+(from.to-from.n)*e; nEl.textContent=shown.toFixed(1); const ch=100*(shown-total0)/total0; dEl.textContent=pol==='sq'?'':(ch<0?'−':'+')+Math.abs(ch).toFixed(1)+'% vs status quo';
-  const still=reduce||calm(); if(!drag&&!still) rot+=((-.35+mx*.5+Math.sin(t/5200)*.12)-rot)*.03; tilt+=((my*.12)-tilt)*.05; G.rotation.y=rot; G.rotation.x=tilt;
+  const still=reduce||calm(); if(!drag&&!still) rot+=((-.35+mx*.5+Math.sin(t/3800)*.2)-rot)*.03; tilt+=((my*.12)-tilt)*.05; G.rotation.y=rot; G.rotation.x=tilt;
   R.render(S,C);
   if(k<1||(!still)) raf=requestAnimationFrame(frame); }
 function kick(){ if(!raf&&vis&&built) raf=requestAnimationFrame(frame); }
-btns.forEach(b=>b.addEventListener('click',()=>setPol(b.dataset.p)));
+btns.forEach(b=>b.addEventListener('click',()=>{ stopStory(); played=true; setPol(b.dataset.p); }));
 // hover / tap: zone numbers
 const ray=()=>new T.Raycaster(), v2=()=>new T.Vector2();
 function pick(e){ if(!built||!C) return; const r=cv.getBoundingClientRect(), p=v2(); p.x=((e.clientX-r.left)/r.width)*2-1; p.y=-((e.clientY-r.top)/r.height)*2+1; const rc=ray(); rc.setFromCamera(p,C); const hit=rc.intersectObjects(zones.map(o=>o.mesh),false)[0];
@@ -1192,8 +1194,14 @@ cv.addEventListener('pointerleave',()=>{ tip.hidden=true; mx=0; my=0; });
 addEventListener('resize',()=>{ size(); kick(); });
 document.addEventListener('visibilitychange',kick);
 new MutationObserver(kick).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-let started=false;
-new IntersectionObserver(async e=>{ vis=e[0].isIntersecting; if(vis&&!started){ started=true; try{ await build(); }catch(err){ sec.classList.add('nogl'); return; } setTimeout(()=>setPol('sq'),0); }
+let started=false, played=false, story=[], onStage=false; /* x27 story */
+function stopStory(){ story.forEach(clearTimeout); story=[]; }
+function play(){ if(!built||played) return; played=true; stopStory();
+  zones.forEach(o=>{ o.cur=0; o.mesh.scale.z=.001; }); shown=0; setPol('sq');
+  if(reduce||calm()) return;
+  story.push(setTimeout(()=>setPol('prof'),2300), setTimeout(()=>setPol('serv'),5200)); }
+new IntersectionObserver(async e=>{ vis=e[0].isIntersecting; if(vis&&!started){ started=true; try{ await build(); }catch(err){ sec.classList.add('nogl'); return; } if(onStage) play(); else setPol('sq',true); }
   if(vis) kick(); },{rootMargin:'250px'}).observe(sec);
+new IntersectionObserver(e=>{ const r=e[0].intersectionRatio; if(r>=.45){ onStage=true; play(); } else if(r===0){ onStage=false; stopStory(); played=false; } },{threshold:[0,.45]}).observe(sec.querySelector('.c3-wrap'));
 })();</script></body>
 </html>
