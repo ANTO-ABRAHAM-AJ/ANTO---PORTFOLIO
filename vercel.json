@@ -75,5 +75,15 @@
       "destination": "/?audit=1",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/for-:company",
+      "destination": "/"
+    },
+    {
+      "source": "/from-:place",
+      "destination": "/"
+    }
   ]
 }
