@@ -585,6 +585,7 @@ h2:hover .anch,.anch:focus-visible{opacity:1}
 @keyframes gsin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media print{.guess{display:none!important}}
 </style>
+<style id="x38css">@media (max-width:420px){.c3-tot span{font-size:10px;letter-spacing:.08em}.c3-tot b{font-size:40px}}</style>
 <style id="x11ncss">.x11nb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:16px;padding:16px 20px;margin:0 0 28px;background:var(--panel);text-decoration:none;color:var(--ink)}.x11nb span{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}.x11nb b{display:block;margin-top:6px;font:400 clamp(20px,2.2vw,26px)/1.2 var(--display)}.x11nb em{font-style:normal;color:var(--gold);font-weight:600;white-space:nowrap}.x11nb:hover,.x11nb:focus-visible{border-color:var(--gold);outline:none}</style>
 <style id="x12css">
 ::selection{background:rgba(230,198,110,.32);color:#fff}
@@ -1165,7 +1166,7 @@ async function build(){
   total0=Object.values(M.z).reduce((a,z)=>a+z.sq,0); try{ buildFlows(M,k,cx,cy); }catch(e){ fl=null; }
   size(); built=true;
 }
-function size(){ if(!R) return; const w=cv.clientWidth,h=cv.clientHeight; R.setSize(w,h,false); C.aspect=w/h; C.updateProjectionMatrix(); const far=w<700?24:18.5; C.position.set(0,far*.86,far*.5); C.lookAt(0,0,.35); }
+function size(){ if(!R) return; const w=cv.clientWidth,h=cv.clientHeight; R.setSize(w,h,false); C.aspect=w/h; C.updateProjectionMatrix(); const far=w<420?28.5:(w<700?24:18.5); C.position.set(0,far*.86,far*.5); C.lookAt(0,0,w<420?-1.25:(w<700?-.6:.35)); } /* x38 cam */
 const tot=p=>zones.reduce((a,o)=>a+o.z[p],0);
 function setPol(p,instant){ pol=p; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
   zones.forEach(o=>{ o.from=o.cur; o.to=o.z[p]*o.hk; }); from.n=shown||(instant?tot('sq'):tot('sq')); from.to=tot(p); t0=performance.now(); TW=(instant||reduce||calm())?0:1100; kick(); }
