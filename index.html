@@ -795,6 +795,42 @@ h2:hover .anch,.anch:focus-visible{opacity:1}
 <style id="x30css">.now-grid{grid-template-columns:repeat(3,minmax(0,1fr))}@media (max-width:1000px){.now-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.now-grid>.nowc:last-child:nth-child(odd){grid-column:1/-1}}@media (max-width:640px){.now-grid{grid-template-columns:1fr}.now-grid>.nowc:last-child{grid-column:auto}}.x30sel{display:block;margin-top:4px;opacity:.75;font-size:.92em}</style>
 <style id="x32css">.x32also{margin:10px 0 0;font-size:12.5px;color:var(--muted)}</style>
 <style id="x36css">.x36base{margin:0;padding:0 14px 12px;font-size:12px;line-height:1.45;color:var(--muted)}</style>
+<style id="x37css">
+#recon .x37tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 18px}
+#recon .x37tab{font:inherit;font-size:14px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+#recon .x37tab[aria-selected="true"]{color:var(--ink);border-color:var(--gold);background:rgba(230,198,110,.08)}
+#recon .x37p[hidden]{display:none}
+.x37card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+.x37ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;margin-bottom:22px}
+.x37ev figure{margin:0;min-width:0}
+.x37ev.x37stack{grid-template-columns:1fr}
+.x37ev.x37stack img[src*="sqlp-pulse"]{width:auto;max-width:100%}
+.x37ev figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);margin-bottom:8px}
+.x37ev .x37img{border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:#fff}
+.x37ev .x37img.dark{background:#0B1124}
+.x37ev img{display:block;width:100%;height:auto}
+@media (max-width:760px){.x37ev .x37img img{width:auto;max-width:none;height:auto}.x37ev .x37img img[src*="kpi1"]{width:100%;min-width:340px}.x37ev .x37pbi img[src*="pulse"]{width:760px}.x37ev .x37pbi img[src*="efpip"]{width:100%;min-width:340px}}
+.x37rows{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.x37r{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);align-items:center;gap:0}
+.x37c{border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:0}
+.x37c small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
+.x37c b{display:block;font-family:var(--mono);font-weight:500;font-size:17px;color:var(--ink);margin-top:3px;overflow-wrap:anywhere}
+.x37s{background:rgba(126,162,255,.06)}
+.x37b{background:rgba(230,198,110,.07);border-color:rgba(230,198,110,.35)}
+.x37b b{font-family:var(--body);font-weight:700}
+.x37l{position:relative;height:2px;margin:0 6px;background:rgba(230,198,110,.18)}
+.x37l::before{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .55s ease var(--d,0s)}
+.x37l::after{content:"✓";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.4);opacity:0;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#0B1124;font:700 12px/22px var(--body);text-align:center;transition:opacity .3s ease calc(var(--d,0s) + .5s),transform .3s ease calc(var(--d,0s) + .5s)}
+.x37on .x37l::before{transform:scaleX(1)}
+.x37on .x37l::after{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.x37n{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin:4px 2px 0}
+.x37foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;font-size:13.5px;color:var(--muted)}
+.x37btn{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--gold);border-radius:999px;padding:8px 16px;cursor:pointer}
+.x37btn[data-sql]::after{display:none}
+html.calm .x37l::before,html.calm .x37l::after{transition:none}
+@media (prefers-reduced-motion:reduce){.x37l::before,.x37l::after{transition:none}}
+@media (max-width:760px){.x37ev{grid-template-columns:1fr}.x37card{padding:16px}.x37r{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)}.x37c{padding:8px 10px}.x37c b{font-size:15px}.x37l{margin:0 3px}}
+</style>
 <style id="x11css">
 .x11prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--mantle,#2A4A9B),var(--gold));z-index:200;pointer-events:none}
 .x11art{max-width:720px}
@@ -1390,6 +1426,34 @@ html.calm #fit .fitp{animation:none}
       </div>
       <div class="dw-track" id="dwTrack"><button class="dw-t" type="button" data-src="dash_exec.webp" data-alt="EFPIP · Executive overview"><div class="chrome"><i></i><i></i><i></i><span>EFPIP · Executive overview</span><em>01/10</em></div><img src="960_dash_exec.webp" srcset="640_dash_exec.webp 640w, 960_dash_exec.webp 960w, dash_exec.webp 1187w" sizes="(max-width: 760px) 82vw, 620px" alt="EFPIP Power BI dashboard: Executive overview" loading="lazy" width="1187" height="872"></button><button class="dw-t" type="button" data-src="dash_fraud.webp" data-alt="EFPIP · Fraud analytics"><div class="chrome"><i></i><i></i><i></i><span>EFPIP · Fraud analytics</span><em>02/10</em></div><img src="dash_fraud.webp" srcset="640_dash_fraud.webp 640w, dash_fraud.webp 893w" sizes="(max-width: 760px) 82vw, 620px" alt="EFPIP Power BI dashboard: Fraud analytics" loading="lazy" width="893" height="796"></button><button class="dw-t" type="button" data-src="dash_xai.webp" data-alt="EFPIP · Explainable AI"><div class="chrome"><i></i><i></i><i></i><span>EFPIP · Explainable AI</span><em>03/10</em></div><img src="960_dash_xai.webp" srcset="640_dash_xai.webp 640w, 960_dash_xai.webp 960w, dash_xai.webp 1116w" sizes="(max-width: 760px) 82vw, 620px" alt="EFPIP Power BI dashboard: Explainable AI" loading="lazy" width="1116" height="797"></button><button class="dw-t" type="button" data-src="orgee-dash_exec.webp" data-alt="ORGEE · Executive overview"><div class="chrome"><i></i><i></i><i></i><span>ORGEE · Executive overview</span><em>04/10</em></div><img src="orgee-960_dash_exec.webp" srcset="orgee-640_dash_exec.webp 640w, orgee-960_dash_exec.webp 960w, orgee-dash_exec.webp 1150w" sizes="(max-width: 760px) 82vw, 620px" alt="ORGEE Power BI dashboard: Executive overview" loading="lazy" width="1150" height="791"></button><button class="dw-t" type="button" data-src="dash_customer.webp" data-alt="ORGEE · Customer · RFM & CLV"><div class="chrome"><i></i><i></i><i></i><span>ORGEE · Customer · RFM & CLV</span><em>05/10</em></div><img src="960_dash_customer.webp" srcset="640_dash_customer.webp 640w, 960_dash_customer.webp 960w, dash_customer.webp 1180w" sizes="(max-width: 760px) 82vw, 620px" alt="ORGEE Power BI dashboard: Customer · RFM & CLV" loading="lazy" width="1180" height="807"></button><button class="dw-t" type="button" data-src="dash_product.webp" data-alt="ORGEE · Product · funnel & A/B"><div class="chrome"><i></i><i></i><i></i><span>ORGEE · Product · funnel & A/B</span><em>06/10</em></div><img src="960_dash_product.webp" srcset="640_dash_product.webp 640w, 960_dash_product.webp 960w, dash_product.webp 1192w" sizes="(max-width: 760px) 82vw, 620px" alt="ORGEE Power BI dashboard: Product · funnel & A/B" loading="lazy" width="1192" height="877"></button><button class="dw-t" type="button" data-src="dash_command.webp" data-alt="PULSE · Command center"><div class="chrome"><i></i><i></i><i></i><span>PULSE · Command center</span><em>07/10</em></div><img src="960_dash_command.webp" srcset="640_dash_command.webp 640w, 960_dash_command.webp 960w, dash_command.webp 1600w" sizes="(max-width: 760px) 82vw, 620px" alt="PULSE Power BI dashboard: Command center" loading="lazy" width="1600" height="1177"></button><button class="dw-t" type="button" data-src="dash_demand.webp" data-alt="PULSE · Demand map"><div class="chrome"><i></i><i></i><i></i><span>PULSE · Demand map</span><em>08/10</em></div><img src="960_dash_demand.webp" srcset="640_dash_demand.webp 640w, 960_dash_demand.webp 960w, dash_demand.webp 1600w" sizes="(max-width: 760px) 82vw, 620px" alt="PULSE Power BI dashboard: Demand map" loading="lazy" width="1600" height="1177"></button><button class="dw-t" type="button" data-src="dash_policy.webp" data-alt="PULSE · Policy simulator"><div class="chrome"><i></i><i></i><i></i><span>PULSE · Policy simulator</span><em>09/10</em></div><img src="960_dash_policy.webp" srcset="640_dash_policy.webp 640w, 960_dash_policy.webp 960w, dash_policy.webp 1600w" sizes="(max-width: 760px) 82vw, 620px" alt="PULSE Power BI dashboard: Policy simulator" loading="lazy" width="1600" height="1057"></button><button class="dw-t" type="button" data-src="dash_playbook.webp" data-alt="PULSE · Decision playbook"><div class="chrome"><i></i><i></i><i></i><span>PULSE · Decision playbook</span><em>10/10</em></div><img src="960_dash_playbook.webp" srcset="640_dash_playbook.webp 640w, 960_dash_playbook.webp 960w, dash_playbook.webp 1600w" sizes="(max-width: 760px) 82vw, 620px" alt="PULSE Power BI dashboard: Decision playbook" loading="lazy" width="1600" height="1057"></button></div>
       <div class="wrap"><div class="dw-bar"><i id="dwBar"></i></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="recon">
+    <div class="wrap">
+      <div class="eyebrow rv">Dashboards, checked</div>
+      <h2 class="rv">The dashboard says <em>what the SQL says.</em></h2>
+      <p class="lead rv">Before I trust a dashboard tile, I check it against the query that produced it. Two examples, using the real outputs from my repos.</p>
+      <div class="x37tabs" role="tablist" aria-label="Choose a project">
+        <button class="x37tab" role="tab" id="x37t-e" aria-controls="x37p-e" aria-selected="true">EFPIP · Executive dashboard</button>
+        <button class="x37tab" role="tab" id="x37t-p" aria-controls="x37p-p" aria-selected="false" tabindex="-1">PULSE · Command Center</button>
+      </div>
+      <div class="x37p x37card" role="tabpanel" id="x37p-e" aria-labelledby="x37t-e">
+        <div class="x37ev">
+          <figure><figcaption>SQL Server output</figcaption><div class="x37img" tabindex="0" role="region" aria-label="SQL Server output, scrollable"><img src="sqlp-efpip-kpi1.png" width="403" height="52" alt="SQL Server output: TotalTransactions 6362620, FraudTransactions 8213, FraudRatePercent 0.1291" loading="lazy"></div></figure>
+          <figure class="x37pbi"><figcaption>Power BI · Executive dashboard</figcaption><div class="x37img" tabindex="0" role="region" aria-label="Power BI tiles, scrollable"><img src="recon-efpip-pbi.webp" width="488" height="138" alt="Power BI tiles: 6M total transactions, 8K fraud transactions, 0.13% fraud rate" loading="lazy"></div></figure>
+        </div>
+        <ul class="x37rows"><li class="x37r"><div class="x37c x37s"><small>SQL · TotalTransactions</small><b>6362620</b></div><i class="x37l" style="--d:0.00s" aria-hidden="true"></i><div class="x37c x37b"><small>Power BI · Total Transactions</small><b>6M</b></div><p class="x37n">Same count; Power BI rounds to millions.</p></li><li class="x37r"><div class="x37c x37s"><small>SQL · FraudTransactions</small><b>8213</b></div><i class="x37l" style="--d:0.35s" aria-hidden="true"></i><div class="x37c x37b"><small>Power BI · Fraud Transactions</small><b>8K</b></div><p class="x37n">Same count; rounded to thousands.</p></li><li class="x37r"><div class="x37c x37s"><small>SQL · FraudRatePercent</small><b>0.1291</b></div><i class="x37l" style="--d:0.70s" aria-hidden="true"></i><div class="x37c x37b"><small>Power BI · Fraud Rate %</small><b>0.13%</b></div><p class="x37n">0.1291% rounded to two decimals.</p></li></ul>
+        <div class="x37foot"><span>EFPIP · PaySim simulated payments</span><button class="x37btn" type="button" data-sql="efpip_kpi1">See the full query</button></div>
+      </div>
+      <div class="x37p x37card" role="tabpanel" id="x37p-p" aria-labelledby="x37t-p" hidden>
+        <div class="x37ev x37stack">
+          <figure><figcaption>SQL Server output</figcaption><div class="x37img" tabindex="0" role="region" aria-label="SQL Server output, scrollable"><img src="sqlp-pulse-overview.png" width="985" height="95" alt="SQL Server output: marketplace total demand per day 9811, mobility completion 71.9%, platform revenue 37766925" loading="lazy"></div></figure>
+          <figure class="x37pbi"><figcaption>Power BI · Command Center</figcaption><div class="x37img dark" tabindex="0" role="region" aria-label="Power BI tiles, scrollable"><img src="recon-pulse-pbi.webp" width="1268" height="130" alt="Power BI tiles: 9,811 demand per day, 71.9% ride completion, ₹3,37,205 revenue per day" loading="lazy"></div></figure>
+        </div>
+        <ul class="x37rows"><li class="x37r"><div class="x37c x37s"><small>SQL · Demand per day (marketplace total)</small><b>9811</b></div><i class="x37l" style="--d:0.00s" aria-hidden="true"></i><div class="x37c x37b"><small>Power BI · Demand per Day</small><b>9,811</b></div><p class="x37n">Exact match.</p></li><li class="x37r"><div class="x37c x37s"><small>SQL · Completion % (mobility)</small><b>71.9</b></div><i class="x37l" style="--d:0.35s" aria-hidden="true"></i><div class="x37c x37b"><small>Power BI · Ride Completion %</small><b>71.9%</b></div><p class="x37n">Exact match.</p></li><li class="x37r"><div class="x37c x37s"><small>SQL · Platform revenue ÷ 112 days</small><b>37766925 ÷ 112</b></div><i class="x37l" style="--d:0.70s" aria-hidden="true"></i><div class="x37c x37b"><small>Power BI · Revenue per Day</small><b>₹3,37,205</b></div><p class="x37n">37,766,925 over the 16 simulated weeks (112 days) = ₹3,37,205 a day.</p></li></ul>
+        <div class="x37foot"><span>PULSE · synthetic Bengaluru, 16 weeks</span><button class="x37btn" type="button" data-sql="pulse_overview">See the full query</button></div>
+      </div>
     </div>
   </section>
 
@@ -2792,6 +2856,18 @@ const go14=()=>{const L=document.getElementById('loader');if(L&&getComputedStyle
 <script src="sqlproof.js" defer id="x7sql"></script>
 
 
+<script id="x37js">
+(()=>{const sec=document.getElementById('recon'); if(!sec) return;
+ const tabs=[...sec.querySelectorAll('.x37tab')], pans=[...sec.querySelectorAll('.x37p')];
+ const still=()=>document.documentElement.classList.contains('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let seen=false;
+ function play(p){ p.classList.remove('x37on'); if(still()){ p.classList.add('x37on'); return; } void p.offsetWidth; p.classList.add('x37on'); }
+ function pick(i,focus){ tabs.forEach((t,k)=>{ t.setAttribute('aria-selected',k===i?'true':'false'); t.tabIndex=k===i?0:-1; }); pans.forEach((p,k)=>{ p.hidden=k!==i; }); if(focus) tabs[i].focus(); if(seen) play(pans[i]); }
+ tabs.forEach((t,i)=>{ t.addEventListener('click',()=>pick(i)); t.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); pick((i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length,true); } }); });
+ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!seen){ seen=true; play(pans.find(p=>!p.hidden)); io.disconnect(); } }),{threshold:.3});
+ io.observe(sec.querySelector('.x37card'));
+})();
+</script>
 <script id="x10js">(()=>{const r=document.getElementById('compare');if(r){const bs=r.querySelectorAll('.x10seg button');bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));const v=b.dataset.v;r.querySelectorAll('tbody tr[data-g]').forEach(tr=>tr.classList.toggle('x10off',v!=='all'&&tr.dataset.g!==v))}));
 const pt=r.querySelectorAll('.x10pt button'),tb=r.querySelector('.x10t');pt.forEach(b=>b.addEventListener('click',()=>{pt.forEach(x=>x.setAttribute('aria-pressed',x===b));tb.dataset.c=b.dataset.c}));
 const tl=r.querySelector('.x10tl');if(tl&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){tl.classList.add('anim');io.disconnect()}})},{threshold:.3});io.observe(tl)}}
