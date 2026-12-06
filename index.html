@@ -1311,9 +1311,9 @@ html.calm #fit .fitp{animation:none}
       <button type="button" class="dpbtn" id="dpBtn" hidden>▶ See me as data</button><div class="dpn" id="dpn0" aria-hidden="true"><b>16 of 8,213</b><span>EFPIP · what the old rule caught</span></div><div class="dpn" id="dpn1" aria-hidden="true"><b>p = 0.81</b><span>ORGEE · why it happened</span></div><div class="dpn" id="dpn2" aria-hidden="true"><b>−13%</b><span>PULSE · what to do<br>(simulated)</span></div><canvas id="dp3" aria-hidden="true"></canvas><div class="dhint" id="dhint">a portrait made of data · tap or hover to see it again</div>
       <canvas id="orbitFront" aria-hidden="true"></canvas>
       <div class="fchip c1" data-d="-30"><b data-rc="EFPIP · payments|PaySim simulated payments, 6,362,620 rows|Loaded into a SQL Server star schema (1 fact, 5 dimensions)|Row counts reconciled from raw file to fact table" data-sql="efpip_kpi1" tabindex="0">6.36M</b>simulated transactions analyzed</div>
-      <div class="fchip c2" data-d="40"><b data-rc="ORGEE · exp_001|Two-proportion z-test written in T-SQL|Reproduced exactly in Python (scipy)|Sample ratio check clean: 49,720 vs 49,721" data-sql="orgee_ztest" tabindex="0">p = 0.81</b>no significant lift</div>
-      <div class="fchip c3" data-d="-55"><b data-rc="EFPIP · Random Forest|Recall 84.97%, precision 78.47%|After removing 4 leaking balance features|80/20 split, SMOTE on training data only" tabindex="0">85%</b>honest recall</div>
-      <div class="fchip c4" data-d="25"><b data-rc="PULSE · OR-Tools|Lost jobs −13% vs the status quo|Replayed on exactly the same customers|Held-out weeks 13–16; profit change +0.06% (range spans zero)" data-sql="pulse_policy" tabindex="0">−13%</b>lost jobs (simulated)</div>
+      <div class="fchip c2" data-d="40"><b data-rc="ORGEE · exp_001|2,223 vs 2,188 users who reached the recommendation slot|Two-proportion z-test in T-SQL, reproduced exactly in Python (scipy)|p = 0.8126; sample ratio check clean (49,720 vs 49,721 assigned)" data-sql="orgee_ztest" tabindex="0">p = 0.81</b>no significant lift</div>
+      <div class="fchip c3" data-d="-55"><b data-rc="EFPIP · Random Forest|Held-out test set: 1,272,524 simulated payments, 1,643 frauds|Retrained without the 4 balance features that carried a PaySim artifact|Recall 84.97%, precision 78.47%; SMOTE on training data only" tabindex="0">85%</b>honest recall</div>
+      <div class="fchip c4" data-d="25"><b data-rc="PULSE · OR-Tools (profit-first)|Simulated city, held-out weeks 13–16|Profit-first repositioning replayed on exactly the same customers as the status quo|Lost jobs −13%; profit change +0.06% (range spans zero)" data-sql="pulse_policy" tabindex="0">−13%</b>lost jobs (simulated)</div>
       <div class="avail"><i></i>Open to analyst roles · 2027</div>
     </div>
     <div class="wrap meet-copy">
@@ -1342,7 +1342,7 @@ html.calm #fit .fitp{animation:none}
   <section class="honestbig" id="honest">
     <div class="wrap">
       <div class="eyebrow rv">The number I'm proudest of</div>
-      <div class="hb-num" id="hbNum" aria-label="99 percent, corrected to 85 percent"><span class="hb-old" id="hbOld">99%</span><span class="hb-arrow">→</span><span class="hb-new" id="hbNew" data-rc="EFPIP · Random Forest|Recall 84.97%, precision 78.47%|After removing 4 leaking balance features|80/20 split, SMOTE on training data only" tabindex="0">85%</span></div>
+      <div class="hb-num" id="hbNum" aria-label="99 percent, corrected to 85 percent"><span class="hb-old" id="hbOld">99%</span><span class="hb-arrow">→</span><span class="hb-new" id="hbNew" data-rc="EFPIP · Random Forest|Held-out test set: 1,272,524 simulated payments, 1,643 frauds|Retrained without the 4 balance features that carried a PaySim artifact|Recall 84.97%, precision 78.47%; SMOTE on training data only" tabindex="0">85%</span></div>
       <div class="hb-line">Reported <em>honestly.</em></div>
       <p class="lead rv">My fraud model scored 99% recall. Instead of celebrating, I asked why, found four leaking features, and reported 85%. Every project on this site follows the same rule. <a href="efpip.html#model">See how I found it →</a> <a href="efpip.html#model-explorer" class="x9lnk">What that means in alerts →</a></p>
     </div>

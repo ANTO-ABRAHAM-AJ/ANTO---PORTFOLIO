@@ -884,13 +884,13 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
     </div>
     <div class="c3-wrap rv">
       <canvas id="c3cv" role="img" aria-label="3D map of Bengaluru's 24 zones; block height shows lost jobs a day under the chosen policy."></canvas>
-      <div class="c3-tot" aria-live="polite"><span>Lost jobs a day · test weeks 13–16</span><b id="c3n">941.9</b><i id="c3d"></i></div>
+      <div class="c3-tot" aria-live="polite"><span>Lost jobs a day · test weeks 13–16</span><b id="c3n">942.0</b><i id="c3d"></i></div>
       <div class="c3-tip" id="c3tip" hidden></div>
       <div class="c3-leg" aria-hidden="true"><span><i style="background:#C2362B"></i>most lost</span><span><i style="background:#3B4C82"></i>fewest</span><span><i style="background:#E6C66E"></i>improved by the policy</span><span class="c3-mv"><i></i>partner moves</span></div>
       <img class="c3-fb" src="sqlp-pulse-zones.png" alt="Lost jobs by zone (SQL result)" loading="lazy">
     </div>
     <p class="c3-calm">Calm mode is on, so the city holds still. Switch Calm off at the top to watch it change.</p>
-    <p class="c3-note rv">Simulated Bengaluru marketplace (24 zones, 850 partners). Every policy is replayed on exactly the same customers in the held-out weeks 13–16, which average 941.9 lost jobs a day (the 16-week average elsewhere on this page is 935). Gold dots under profit repositioning trace its 15 busiest moves in the optimizer results; busier routes carry more dots (busiest: Yelahanka → Manyata Tech Park, 9 a day). Hover or tap a block for its numbers.</p>
+    <p class="c3-note rv">Simulated Bengaluru marketplace (24 zones, 850 partners). Every policy is replayed on exactly the same customers in the held-out weeks 13–16, which average 942.0 lost jobs a day (26,375 over 28 days) (the 16-week average elsewhere on this page is 935). Gold dots under profit repositioning trace its 15 busiest moves in the optimizer results; busier routes carry more dots (busiest: Yelahanka → Manyata Tech Park, 9 a day). Hover or tap a block for its numbers.</p>
   </div>
 </section><!--/x26city-->
 
@@ -1197,7 +1197,7 @@ let gl=false; try{ gl=!!document.createElement('canvas').getContext('webgl'); }c
 if(!gl){ sec.classList.add('nogl'); return; }
 const soft=(()=>{ try{ const c=document.createElement('canvas').getContext('webgl'), x=c&&c.getExtension('WEBGL_debug_renderer_info'); return !!(x&&/swiftshader|llvmpipe|software|basic render/i.test(c.getParameter(x.UNMASKED_RENDERER_WEBGL))); }catch(e){ return false; } })();
 const btns=[...sec.querySelectorAll('.c3-bar button')], nEl=document.getElementById('c3n'), dEl=document.getElementById('c3d'), tip=document.getElementById('c3tip');
-let T,R,S,C,G,zones=[],built=false,vis=false,raf=0,pol='sq',from={n:941.9,to:941.9},t0=0,TW=1100,mx=0,my=0,rot=-.35,tilt=0,drag=null,hover=null,total0=0,shown=0;
+let T,R,S,C,G,zones=[],built=false,vis=false,raf=0,pol='sq',from={n:26375/28,to:26375/28},t0=0,TW=1100,mx=0,my=0,rot=-.35,tilt=0,drag=null,hover=null,total0=0,shown=0;
 const need=()=>new Promise((res,rej)=>{ if(window.THREE) return res(); const s=document.querySelector('script[data-three]')||Object.assign(document.createElement('script'),{src:'three.min.js',async:true}); s.dataset.three=1; s.onload=()=>res(); s.onerror=rej; if(!s.isConnected) document.head.appendChild(s); });
 const waitZ=()=>new Promise((res,rej)=>{ let n=0; const f=()=>{ if(window.ZMAP) return res(window.ZMAP); if(++n>60) return rej(); setTimeout(f,200); }; f(); });
 function pts(d){ const a=[]; d.replace(/[ML]\s*(-?[\d.]+)[ ,](-?[\d.]+)/g,(m,x,y)=>{ a.push([+x,+y]); return m; }); return a; }
@@ -1222,13 +1222,13 @@ async function build(){
     const edges=new T.LineSegments(new T.EdgesGeometry(g,30),new T.LineBasicMaterial({color:0xEAEEF8,transparent:true,opacity:.18})); mesh.add(edges);
     G.add(mesh); zones.push({mesh,z,h:z.sq*HK,cur:0,from:0,to:0,hk:HK,max:HMAX});
   }
-  total0=Object.values(M.z).reduce((a,z)=>a+z.sq,0); try{ buildFlows(M,k,cx,cy); }catch(e){ fl=null; }
+  total0=EXT.sq; try{ buildFlows(M,k,cx,cy); }catch(e){ fl=null; }
   size(); built=true;
 }
 function size(){ if(!R) return; const w=cv.clientWidth,h=cv.clientHeight; R.setSize(w,h,false); C.aspect=w/h; C.updateProjectionMatrix(); const far=w<420?28.5:(w<700?24:18.5); C.position.set(0,far*.86,far*.5); C.lookAt(0,0,w<420?-1.25:(w<700?-.6:.35)); } /* x38 cam */
 const tot=p=>zones.reduce((a,o)=>a+o.z[p],0);
-function setPol(p,instant){ pol=p; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
-  zones.forEach(o=>{ o.from=o.cur; o.to=o.z[p]*o.hk; }); from.n=shown||(instant?tot('sq'):tot('sq')); from.to=tot(p); t0=performance.now(); TW=(instant||reduce||calm())?0:1100; kick(); }
+const EXT={sq:26375/28,prof:22954/28,serv:20061/28}; function setPol(p,instant){ pol=p; btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
+  zones.forEach(o=>{ o.from=o.cur; o.to=o.z[p]*o.hk; }); from.n=shown||EXT.sq; from.to=EXT[p]; t0=performance.now(); TW=(instant||reduce||calm())?0:1100; kick(); }
 function paint(o){ const v=o.cur/o.hk, base=heat(v,o.max), improved=pol!=='sq'&&o.z[pol]<o.z.sq*.9; const c=o.mesh.material.color; c.setRGB(base[0],base[1],base[2]).convertSRGBToLinear(); o.mesh.material.emissive.setRGB(improved?.16:0,improved?.11:0,improved?.02:0); o.mesh.children[0].material.color.setHex(improved?0xE6C66E:0xEAEEF8); o.mesh.children[0].material.opacity=improved?.75:.18; }
 /* x28 flows */
 const FLOWS=[['YEL','MAN',9.0],['BVG','MAJ',7.6],['SAR','ECY',7.5],['MAN','YEL',7.5],['IND','CBD',6.0],['BVG','CBD',5.3],['BGR','ECY',4.0],['JAY','BTM',3.7],['CBD','MAJ',3.5],['HEB','MLM',2.6],['BTM','HSR',2.1],['BVG','RAJ',1.9],['MLM','HEB',1.6],['JAY','CBD',1.6],['IND','KRP',1.5]];
