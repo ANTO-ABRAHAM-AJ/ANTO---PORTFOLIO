@@ -1176,6 +1176,52 @@ html.calm .stage .dpbtn{display:none}
 .nodesk #deskCv{display:none}.nodesk .dk-fb{display:block}
 @media (max-width:860px){.dk-grid{grid-template-columns:1fr}.dk-stage{order:-1;margin:0 -10px}}
 @media print{#deskCv{display:none}.dk-fb{display:block}}
+.cf-row{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cf-row span{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin-right:4px}
+.cf-row button{font:500 12.5px var(--mono);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;transition:border-color .2s,background .2s}
+.cf-row button:hover,.cf-row button:focus-visible{border-color:var(--gold);background:rgba(230,198,110,.08)}
+.cf-lab{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 11px 7px;border-radius:10px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:rgba(8,12,26,.82);backdrop-filter:blur(6px);color:var(--ink);cursor:pointer;opacity:0;transition:opacity .5s,border-color .3s,box-shadow .3s;white-space:nowrap;will-change:transform}
+.cf-lab.show{opacity:1}
+.cf-lab span{display:none}.cf-lab.on span{display:block}
+.cf-lab b{font:600 11px/1 var(--mono);letter-spacing:.1em;color:var(--c)}
+.cf-lab span{font:500 11.5px/1.2 var(--body);color:var(--muted)}
+.cf-lab.on{border-color:var(--c);box-shadow:0 0 18px -4px var(--c)}
+.cf-lab::after{content:"";position:absolute;left:50%;bottom:-7px;width:1px;height:7px;background:color-mix(in srgb,var(--c) 70%,transparent)}
+.nodesk .cf-lab{display:none}
+@media (max-width:640px){.cf-lab{display:none}}
+.cf-hint{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);font:500 12px/1 var(--mono);color:var(--gold);background:rgba(8,12,26,.78);border:1px solid rgba(230,198,110,.35);border-radius:999px;padding:8px 14px;white-space:nowrap;pointer-events:none;transition:opacity .5s}
+.cf-used .cf-hint,.nodesk .cf-hint{opacity:0}
+.cf-dlg{width:min(760px,calc(100vw - 24px));max-height:90vh;padding:0;border:1px solid rgba(230,198,110,.35);border-radius:20px;background:#0E1530;color:var(--ink);box-shadow:0 40px 120px -30px rgba(0,0,0,.9);overflow:auto}
+.cf-dlg::backdrop{background:rgba(4,7,16,.72);backdrop-filter:blur(4px)}
+.cf-x{position:absolute;top:12px;right:14px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(8,12,26,.6);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.cf-x:hover{border-color:var(--gold)}
+.cf-case{position:relative;padding:26px 28px 22px;border-top:6px solid var(--c,#E6C66E)}
+.cf-top{padding-right:48px}
+.cf-top span{font:600 11.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c,#E6C66E)}
+.cf-case h3{margin:12px 0 0;font:400 clamp(40px,6vw,58px)/1 var(--display);color:var(--ink)}
+.cf-case h3 small{display:block;margin-top:8px;font:400 14px/1.4 var(--body);color:var(--muted)}
+.cf-stamp{position:absolute;top:58px;right:34px;transform:rotate(-8deg);font:700 13px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#FF8A80;border:2.5px solid rgba(255,138,128,.85);border-radius:6px;padding:9px 12px;background:rgba(255,138,128,.06)}
+.cf-body{display:grid;grid-template-columns:200px 1fr;gap:26px;margin-top:22px}
+.cf-num b{display:block;font:400 64px/1 var(--display);color:var(--c,#E6C66E)}
+.cf-num span{display:block;margin-top:8px;font-size:13px;line-height:1.45;color:var(--muted)}
+.cf-case dl{margin:0;display:grid;gap:14px}
+.cf-case dt{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin-bottom:5px}
+.cf-case dd{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink)}
+.cf-case dd b{color:var(--c,#E6C66E);font-weight:600}
+.cf-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:22px;padding-top:16px;border-top:1px dashed var(--line);font-size:13.5px}
+.cf-act a,.cf-act .cf-sql{color:var(--sky);text-decoration:none}
+.cf-act a:hover,.cf-act .cf-sql:hover{text-decoration:underline}
+.cf-act .cf-go{color:#0B1124;background:var(--gold);padding:9px 16px;border-radius:999px;font-weight:600}
+.cf-act .cf-go:hover{text-decoration:none;filter:brightness(1.08)}
+.cf-act button{margin-left:auto;font:500 13px var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.cf-act button:hover{border-color:var(--gold)}
+.cf-in .cf-case:not([hidden]){animation:cfin .45s cubic-bezier(.2,.8,.2,1)}
+.cf-in .cf-case:not([hidden]) .cf-stamp{animation:cfstamp .5s cubic-bezier(.2,.9,.3,1.3) .35s both}
+@keyframes cfin{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes cfstamp{0%{opacity:0;transform:rotate(-8deg) scale(1.9)}70%{opacity:1;transform:rotate(-8deg) scale(.94)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+.calm .cf-in .cf-case,.calm .cf-in .cf-stamp{animation:none!important}
+@media (prefers-reduced-motion:reduce){.cf-in .cf-case,.cf-in .cf-stamp{animation:none!important}}
+@media (max-width:640px){.cf-case{padding:22px 18px 18px}.cf-body{grid-template-columns:1fr;gap:14px}.cf-num b{font-size:48px}.cf-stamp{position:static;display:inline-block;margin-top:14px}.cf-act button{margin-left:0}}
 </style><style id="x24css">
 .x24i{width:1.05em;height:1.05em;flex:none;vertical-align:-.16em;margin-right:.45em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,.8,.2,1),color .3s}
 .x24i *{stroke-dasharray:1;stroke-dashoffset:0}
@@ -1419,11 +1465,34 @@ html.calm #fit .fitp{animation:none}
       <div class="dk-txt">
         <div class="eyebrow rv">What I do</div>
         <h2 class="rv">Raw data in.<br><em>A decision out.</em></h2>
-        <p class="lead rv">Every project on this site ends on a screen like this: a Power BI page someone can act on, built on SQL I reconciled first.</p>
+        <p class="lead rv">Every project on this site ends on a screen like this: a Power BI page someone can act on, built on SQL I reconciled first. The three case files on the desk hold the decisions.</p>
         <div class="dk-now rv" role="group" aria-label="Show a dashboard on the monitor"><button type="button" class="on" aria-pressed="true" data-i="0"><i></i><b>EFPIP</b>Executive overview</button><button type="button" aria-pressed="false" data-i="1"><i></i><b>ORGEE</b>Executive overview</button><button type="button" aria-pressed="false" data-i="2"><i></i><b>PULSE</b>Command center</button></div>
+        <div class="cf-row rv" role="group" aria-label="Open a case file"><span>Case files</span><button type="button" data-cf="0">EFPIP</button><button type="button" data-cf="1">ORGEE</button><button type="button" data-cf="2">PULSE</button></div>
         <p class="dk-more rv"><a href="#dwall">See the dashboard wall ↓</a></p>
       </div>
-      <div class="dk-stage"><canvas id="deskCv" role="img" aria-label="A 3D desk. The monitor shows Anto's Power BI dashboards; the laptop shows a SQL query that reconciles 6,362,620 payment rows."></canvas><img class="dk-fb" src="960_dash_exec.webp" alt="EFPIP Power BI dashboard: Executive overview" loading="lazy" width="960" height="705"></div>
+      <div class="dk-stage"><canvas id="deskCv" role="img" aria-label="A 3D desk. The monitor shows Anto's Power BI dashboards; the laptop shows a SQL query that reconciles 6,362,620 payment rows."></canvas><img class="dk-fb" src="960_dash_exec.webp" alt="EFPIP Power BI dashboard: Executive overview" loading="lazy" width="960" height="705"><span class="cf-hint" aria-hidden="true">Click a case file on the desk</span><button type="button" class="cf-lab" data-cf="0" style="--c:#E6C66E" tabindex="-1" aria-hidden="true"><b>EFPIP</b><span>85% recall</span></button><button type="button" class="cf-lab" data-cf="1" style="--c:#7EA2FF" tabindex="-1" aria-hidden="true"><b>ORGEE</b><span>3 of 5 rejected</span></button><button type="button" class="cf-lab" data-cf="2" style="--c:#6FD3A0" tabindex="-1" aria-hidden="true"><b>PULSE</b><span>−13% lost jobs</span></button></div>
+      <dialog class="cf-dlg" id="cfDlg" aria-label="Case file"><button type="button" class="cf-x" aria-label="Close">×</button><article class="cf-case" hidden aria-labelledby="cfh0">
+          <div class="cf-top"><span>Case file 01 · FinTech · fraud</span></div>
+          <div class="cf-stamp" aria-hidden="true">Reported 85%, not 99%</div>
+          <h3 id="cfh0">EFPIP<small>Enterprise FinTech Payment Intelligence Platform</small></h3>
+          <div class="cf-body"><div class="cf-num"><b>85%</b><span>honest recall, at 78% precision</span></div>
+          <dl><div><dt>Problem</dt><dd>A fraud rule caught only <b>16 of 8,213</b> frauds in 6.36M simulated (PaySim) payments.</dd></div><div><dt>What I found</dt><dd>A Random Forest catches <b>85%</b> of fraud at 78% precision. My first model showed 99%: SHAP pointed to four balance features, and checking them showed a simulator artifact, so I rejected it.</dd></div><div><dt>Decision</dt><dd>Monitor high-value TRANSFER and CASH_OUT payments now; pilot model scoring next.</dd></div><div><dt>Honest caveat</dt><dd>Simulated data. XGBoost scored higher but has not had the same leakage check, so it is not reported.</dd></div></dl></div>
+          <div class="cf-act"><a class="cf-go" href="efpip.html">Read the full case →</a><a href="efpip_decision_memo.pdf" target="_blank" rel="noopener">Decision memo (PDF)</a><span class="cf-sql" data-sql="efpip_kpi5" role="button">16 of 8,213 in SQL</span><button type="button" data-cf-next>Next case file →</button></div>
+        </article><article class="cf-case" hidden aria-labelledby="cfh1">
+          <div class="cf-top"><span>Case file 02 · E-commerce · growth</span></div>
+          <div class="cf-stamp" aria-hidden="true">Do not ship</div>
+          <h3 id="cfh1">ORGEE<small>Omnichannel Retail Growth Experimentation Engine</small></h3>
+          <div class="cf-body"><div class="cf-num"><b>3 of 5</b><span>growth ideas rejected with evidence</span></div>
+          <dl><div><dt>Problem</dt><dd>Which of five growth ideas does the data support? 99,441 real Olist orders plus 500K synthetic sessions.</dd></div><div><dt>What I found</dt><dd><b>62.76%</b> of product-viewing sessions never reach the cart. Personalization lost to best-sellers offline (Hit Rate@5 0.07% vs 1.07%, real Olist purchases).</dd></div><div><dt>Decision</dt><dd>Fix product pages and the first month after purchase first. Do not ship personalized recommendations.</dd></div><div><dt>Honest caveat</dt><dd>The A/B test was underpowered: ~2,200 users per group reached the slot, against ~75,000 needed. Sessions are synthetic.</dd></div></dl></div>
+          <div class="cf-act"><a class="cf-go" href="orgee.html">Read the full case →</a><a href="orgee_decision_memo.pdf" target="_blank" rel="noopener">Decision memo (PDF)</a><span class="cf-sql" data-sql="orgee_ztest" role="button">p = 0.81 in T-SQL</span><button type="button" data-cf-next>Next case file →</button></div>
+        </article><article class="cf-case" hidden aria-labelledby="cfh2">
+          <div class="cf-top"><span>Case file 03 · Mobility · marketplace</span></div>
+          <div class="cf-stamp" aria-hidden="true">Reposition hourly</div>
+          <h3 id="cfh2">PULSE<small>Predictive Urban Logistics &amp; Supply Exchange</small></h3>
+          <div class="cf-body"><div class="cf-num"><b>−13%</b><span>lost jobs, profit-first (simulated)</span></div>
+          <dl><div><dt>Problem</dt><dd>Rides and food orders go unserved while partners sit idle: 71.9% ride completion, 52.8% of partner time idle.</dd></div><div><dt>What I found</dt><dd><b>72%</b> of lost jobs had spare partners elsewhere in the city: mainly a positioning problem, not a shortage.</dd></div><div><dt>Decision</dt><dd>Profit-first hourly repositioning: −13% lost jobs, no measurable change in contribution. Service-first: −24%, at about ₹19.5 per extra completed job.</dd></div><div><dt>Honest caveat</dt><dd>Simulated Bengaluru marketplace (24 zones, 850 partners); every policy replayed on the same customers.</dd></div></dl></div>
+          <div class="cf-act"><a class="cf-go" href="pulse.html">Read the full case →</a><a href="pulse_decision_memo.pdf" target="_blank" rel="noopener">Decision memo (PDF)</a><span class="cf-sql" data-sql="pulse_policy" role="button">−13% in SQL</span><button type="button" data-cf-next>Next case file →</button></div>
+        </article></dialog>
     </div>
   </section><!--/x21desk--><section class="dwall" id="dwall">
     <div class="dw-pin">
@@ -3064,6 +3133,76 @@ window.__x15orb=(now,t,g,cam,ie,rw,wide)=>{const vis=wide&&document.body.classLi
   const sec=document.getElementById('desk'), cv=document.getElementById('deskCv'); if(!sec||!cv) return;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const calm=()=>document.documentElement.classList.contains('calm');
+  /* x71: three case files on the desk. Hover: the folder lifts and the monitor shows its dashboard. Click: the cover opens, then the case brief. */
+  const CF=[
+    {k:'EFPIP',n:'01',sec:'FinTech · fraud',col:'#E6C66E',num:'85%',numl:'honest recall',stamp:'Reported 85%, not 99%'},
+    {k:'ORGEE',n:'02',sec:'E-commerce · growth',col:'#7EA2FF',num:'3 of 5',numl:'ideas rejected',stamp:'Do not ship'},
+    {k:'PULSE',n:'03',sec:'Mobility · marketplace',col:'#6FD3A0',num:'−13%',numl:'lost jobs (simulated)',stamp:'Reposition hourly'}];
+  var cf3d=false; let cfG=[], cfHover=-1, cfOpen=-1, cfT0=0, cfRay=null, cfMouse=null, cfAnim=true, cfIntro=-1;
+  function cfTex(T,w,h,draw){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h); const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; t.anisotropy=8; return t; }
+  function cfCover(x,w,h,f){
+    const g=x.createLinearGradient(0,0,w,h); g.addColorStop(0,'#2c3d7e'); g.addColorStop(1,'#1a2552'); x.fillStyle=g; x.fillRect(0,0,w,h);
+    x.strokeStyle='rgba(230,198,110,.55)'; x.lineWidth=4; x.strokeRect(14,14,w-28,h-28);
+    x.fillStyle=f.col; x.fillRect(14,14,w-28,18);
+    x.fillStyle='rgba(234,238,248,.62)'; x.font='600 26px "JetBrains Mono", monospace'; x.fillText('CASE FILE '+f.n,40,84);
+    x.fillStyle='#EAEEF8'; x.font='400 92px "Instrument Serif", Georgia, serif'; x.fillText(f.k,38,186);
+    x.fillStyle=f.col; x.font='600 24px "JetBrains Mono", monospace'; x.fillText(f.sec.toUpperCase(),40,236);
+    x.fillStyle='rgba(230,198,110,.9)'; x.font='italic 400 30px "Instrument Serif", Georgia, serif'; x.fillText('open the file →',w-250,h-46); }
+  function cfInside(x,w,h,f){
+    x.fillStyle='#F3EEE2'; x.fillRect(0,0,w,h);
+    x.strokeStyle='rgba(60,80,140,.18)'; x.lineWidth=2; for(let y=96;y<h-20;y+=34){ x.beginPath(); x.moveTo(30,y); x.lineTo(w-30,y); x.stroke(); }
+    x.fillStyle='#1d2a5a'; x.font='600 24px "JetBrains Mono", monospace'; x.fillText(f.k+' · CASE FILE '+f.n,34,62);
+    x.fillStyle='#0B1124'; x.font='400 120px "Instrument Serif", Georgia, serif'; x.fillText(f.num,34,220);
+    x.fillStyle='#3B4C82'; x.font='500 26px "JetBrains Mono", monospace'; x.fillText(f.numl,38,262);
+    x.save(); x.translate(w-150,h-90); x.rotate(-.18); x.strokeStyle='rgba(194,54,43,.85)'; x.lineWidth=5; x.strokeRect(-130,-34,260,68);
+    x.fillStyle='rgba(194,54,43,.9)'; x.font='700 22px "JetBrains Mono", monospace'; x.textAlign='center'; x.fillText(f.stamp.toUpperCase(),0,8); x.restore(); }
+  function buildFolders(){
+    const T=window.THREE; const W=.7, D=.48, POS=[[-.84,.64,-.14],[-.08,.68,0],[.68,.64,.14]];
+    const paint=(tex,f,cover)=>{ const c=tex.image, x=c.getContext('2d'); (cover?cfCover:cfInside)(x,c.width,c.height,f); tex.needsUpdate=true; };
+    CF.forEach((f,i)=>{
+      const grp=new T.Group(); grp.position.set(POS[i][0],1.535,POS[i][1]); grp.rotation.y=POS[i][2]; G.add(grp);
+      const coverTex=cfTex(T,640,456,(x,w,h)=>cfCover(x,w,h,f)), inTex=cfTex(T,640,456,(x,w,h)=>cfInside(x,w,h,f));
+      if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ paint(coverTex,f,true); paint(inTex,f,false); dirty=true; kick(); });
+      const navy=new T.MeshStandardMaterial({color:0x223170,roughness:.7,envMapIntensity:.5});
+      const back=new T.Mesh(new T.BoxGeometry(W,.012,D),navy); back.castShadow=!soft; back.receiveShadow=!soft; grp.add(back);
+      const page=new T.Mesh(new T.PlaneGeometry(W-.04,D-.04),new T.MeshStandardMaterial({map:inTex,roughness:.85})); page.rotation.x=-Math.PI/2; page.position.y=.0075; grp.add(page);
+      const tabM=new T.MeshStandardMaterial({color:new T.Color(f.col),roughness:.5,emissive:new T.Color(f.col),emissiveIntensity:.15});
+      const tab=new T.Mesh(new T.BoxGeometry(.16,.012,.06),tabM); tab.position.set(-W/2+.12+i*.12,0,-D/2-.028); grp.add(tab);
+      const hinge=new T.Group(); hinge.position.set(-W/2,.012,0); grp.add(hinge);
+      const cover=new T.Mesh(new T.BoxGeometry(W,.008,D),[navy,navy,new T.MeshStandardMaterial({map:coverTex,roughness:.6,envMapIntensity:.5}),navy,navy,navy]);
+      cover.position.set(W/2,.004,0); cover.castShadow=!soft; hinge.add(cover);
+      const glowT=cfTex(T,128,128,(x,w,h)=>{ const g=x.createRadialGradient(64,64,10,64,64,64); g.addColorStop(0,f.col); g.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=g; x.fillRect(0,0,w,h); });
+      const glow=new T.Mesh(new T.PlaneGeometry(W*1.9,D*2.2),new T.MeshBasicMaterial({map:glowT,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending})); glow.rotation.x=-Math.PI/2; glow.position.y=-.004; grp.add(glow);
+      [back,cover,page,tab].forEach(m=>m.userData.cf=i);
+      cfG.push({grp,hinge,glow,tabM,base:POS[i],lift:0,open:0,tilt:0,drop:(calm()||reduce)?1:0});
+    });
+    cfRay=new T.Raycaster(); cfMouse=new T.Vector2(); cfIntro=performance.now(); cfAnim=true; cf3d=true;
+  }
+  function cfPick(e){ if(!cf3d||!cfRay) return -1; const r=cv.getBoundingClientRect(); cfMouse.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1); cfRay.setFromCamera(cfMouse,C);
+    const hits=cfRay.intersectObjects(cfG.map(o=>o.grp),true); for(const h of hits){ if(h.object.userData.cf!==undefined) return h.object.userData.cf; } return -1; }
+  function cfAnimate(t){ if(!cfG.length) return false; const still=calm()||reduce; let moving=false;
+    cfG.forEach((o,i)=>{
+      const dropT=still?1:Math.max(0,Math.min(1,(t-cfIntro-250-i*180)/650)); const eb=dropT<1?1-Math.pow(1-dropT,3)*Math.cos(dropT*7):1;
+      const tl=(i===cfHover&&cfOpen<0)?1:0, to=(i===cfOpen)?1:0, act=(i===cur)?1:0;
+      const k=still?1:.18; o.lift+=(tl-o.lift)*k; o.open+=(to-o.open)*(still?1:.12);
+      const pres=Math.max(o.lift,o.open); const y=1.535+(1-eb)*.55+pres*.16; o.grp.position.y=y; o.grp.rotation.x=pres*.62; o.grp.position.z=o.base[1]+pres*.12;
+      o.hinge.rotation.z=o.open*2.55; o.glow.material.opacity=Math.max(o.lift*.55,act*.22,o.open*.6); o.tabM.emissiveIntensity=.15+act*.6+o.lift*.4;
+      if(Math.abs(tl-o.lift)>.003||Math.abs(to-o.open)>.003||dropT<1) moving=true; });
+    return moving; }
+  const dlg=document.getElementById('cfDlg');
+  function cfShow(i,from){ if(!dlg) return; cfOpen=i; if(cf3d){ go(i,true); kick(); }
+    const f=CF[i]; dlg.style.setProperty('--c',f.col);
+    dlg.querySelectorAll('.cf-case').forEach((c,k)=>{ c.hidden=k!==i; }); dlg.scrollTop=0;
+    const open=()=>{ if(!dlg.open) dlg.showModal(); dlg.classList.remove('cf-in'); void dlg.offsetWidth; dlg.classList.add('cf-in'); };
+    if(cf3d&&!(calm()||reduce)&&from==='desk') setTimeout(open,520); else open(); }
+  if(dlg){ dlg.addEventListener('close',()=>{ cfOpen=-1; if(cf3d) kick(); });
+    dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); const nx=e.target.closest('[data-cf-next]'); if(nx){ e.preventDefault(); cfShow((cfOpen+1)%3,'btn'); } });
+    dlg.querySelector('.cf-x').addEventListener('click',()=>dlg.close()); }
+  document.querySelectorAll('[data-cf]').forEach(b=>b.addEventListener('click',()=>cfShow(+b.dataset.cf,'btn')));
+  cv.addEventListener('pointermove',e=>{ const i=cfPick(e); cv.style.cursor=i>=0?'pointer':''; if(i!==cfHover){ cfHover=i; if(i>=0) go(i,true); if(cf3d) kick(); } });
+  cv.addEventListener('pointerleave',e=>{ if(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.cf-lab')) return; cfHover=-1; cv.style.cursor=''; if(cf3d) kick(); });
+  sec.querySelectorAll('.cf-lab').forEach(L=>{ L.addEventListener('pointerenter',()=>{ const i=+L.dataset.cf; if(i!==cfHover){ cfHover=i; if(cf3d){ go(i,true); kick(); } } }); L.addEventListener('pointerleave',e=>{ if(e.relatedTarget===cv) return; cfHover=-1; if(cf3d) kick(); }); });
+  cv.addEventListener('click',e=>{ const i=cfPick(e); if(i>=0){ sec.classList.add('cf-used'); cfShow(i,'desk'); } });
   let gl=false; try{ const t=document.createElement('canvas'); gl=!!t.getContext('webgl'); }catch(e){}
   if(!gl){ sec.classList.add('nodesk'); return; }
   const soft=(()=>{ try{ const c=document.createElement('canvas').getContext('webgl'), x=c&&c.getExtension('WEBGL_debug_renderer_info'); return !!(x&&/swiftshader|llvmpipe|software|basic render/i.test(c.getParameter(x.UNMASKED_RENDERER_WEBGL))); }catch(e){ return false; } })();
@@ -3079,7 +3218,7 @@ window.__x15orb=(now,t,g,cam,ie,rw,wide)=>{const vis=wide&&document.body.classLi
     R=new T.WebGLRenderer({canvas:cv,antialias:!soft,alpha:true,powerPreference:'high-performance'});
     R.setPixelRatio(Math.min(devicePixelRatio||1,soft?1:1.75)); R.outputEncoding=T.sRGBEncoding; R.toneMapping=T.ACESFilmicToneMapping; R.toneMappingExposure=1.05;
     R.shadowMap.enabled=!soft; R.shadowMap.type=T.PCFSoftShadowMap;
-    S=new T.Scene(); C=new T.PerspectiveCamera(32,1,.1,100); C.position.set(1.9,3.7,9.3); C.lookAt(0,1.45,0);
+    S=new T.Scene(); C=new T.PerspectiveCamera(32,1,.1,100); C.position.set(1.55,3.55,7.6); C.lookAt(0,1.72,0);
     // soft studio reflections: a dark room with three light panels, prefiltered
     const env=new T.Scene(); env.add(new T.Mesh(new T.BoxGeometry(30,30,30),new T.MeshBasicMaterial({color:0x0b1024,side:T.BackSide})));
     [[0,12,0,14,1,14,0xffffff,2.2],[-12,5,4,1,8,10,0xffd59a,1.4],[12,4,-2,1,8,12,0x9db4ff,1.2]].forEach(([x,y,z,w,h,d,c,k])=>{ const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k)})); m.position.set(x,y,z); env.add(m); });
@@ -3116,9 +3255,9 @@ window.__x15orb=(now,t,g,cam,ie,rw,wide)=>{const vis=wide&&document.body.classLi
     glowL=new T.PointLight(0x9db4ff,.9,3.8,2); glowL.position.set(.2,2.3,.25); G.add(glowL);
     // keyboard + mouse
     const keys=canvasTex(512,160,(x,w,h)=>{ x.fillStyle='#2b2e35'; x.fillRect(0,0,w,h); x.fillStyle='#16181d'; for(let r=0;r<5;r++) for(let c=0;c<16;c++){ const kw=w/16-6; x.fillRect(4+c*(w/16),6+r*(h/5),kw,h/5-8); } x.fillRect(w*.25,6+4*(h/5),w*.45,h/5-8); });
-    const kb=slab(1.25,.4,.025,.03,.006,std(0xb9bec6,{metalness:.85,roughness:.3})); kb.rotation.x=-Math.PI/2; kb.position.set(.12,1.565,.28); G.add(kb);
-    const kt=new T.Mesh(new T.PlaneGeometry(1.18,.34),std(0xffffff,{map:keys,roughness:.7})); kt.rotation.x=-Math.PI/2; kt.position.set(.12,1.583,.28); G.add(kt);
-    const mouse=new T.Mesh(new T.SphereGeometry(.1,24,16),std(0x1a1c21,{roughness:.35,metalness:.3})); mouse.scale.set(.62,.32,1); mouse.position.set(1.02,1.57,.32); mouse.castShadow=!soft; G.add(mouse);
+    const kb=slab(1.25,.4,.025,.03,.006,std(0xb9bec6,{metalness:.85,roughness:.3})); kb.rotation.x=-Math.PI/2; kb.position.set(.12,1.565,.1); G.add(kb);
+    const kt=new T.Mesh(new T.PlaneGeometry(1.18,.34),std(0xffffff,{map:keys,roughness:.7})); kt.rotation.x=-Math.PI/2; kt.position.set(.12,1.583,.1); G.add(kt);
+    const mouse=new T.Mesh(new T.SphereGeometry(.1,24,16),std(0x1a1c21,{roughness:.35,metalness:.3})); mouse.scale.set(.62,.32,1); mouse.position.set(1.02,1.57,.12); mouse.castShadow=!soft; G.add(mouse);
     // laptop with a real EFPIP query
     const sql=canvasTex(640,400,(x,w,h)=>{ x.fillStyle='#0B1124'; x.fillRect(0,0,w,h); x.font='21px "JetBrains Mono", monospace';
       [['#6E7BA0','-- EFPIP · reconcile before reporting'],['#7EA2FF','SELECT'],['#EAEEF8','  COUNT(*) AS TotalTransactions,'],['#EAEEF8','  SUM(F.Amount) AS TotalTransactionValue'],['#7EA2FF','FROM'],['#EAEEF8','  dbo.Fact_PaymentTransactions F;'],['#6FD3A0','-- 6,362,620 rows  ✓ matches raw file']].forEach(([c,t],i)=>{ x.fillStyle=c; x.fillText(t,26,56+i*44); }); });
@@ -3164,19 +3303,22 @@ window.__x15orb=(now,t,g,cam,ie,rw,wide)=>{const vis=wide&&document.body.classLi
     S.add(new T.AmbientLight(0x4a5a8a,.35)); S.add(new T.HemisphereLight(0x7ea2ff,0x080c1a,.3));
     const key=new T.SpotLight(0xe8eeff,.85,22,.5,.75,1); key.position.set(1.5,9,4); key.target.position.set(0,1.4,0); key.castShadow=!soft; key.shadow.mapSize.set(2048,2048); key.shadow.bias=-.0004; key.shadow.radius=4; S.add(key); S.add(key.target);
     const rim=new T.DirectionalLight(0xE6C66E,.3); rim.position.set(-5,1.5,-5); S.add(rim);
-    size(); built=true; dirty=true;
+    size(); built=true; dirty=true; buildFolders();
   }
   function size(){ if(!R) return; const w=cv.clientWidth, h=cv.clientHeight; if(!w||!h) return; R.setSize(w,h,false); C.aspect=w/h; C.updateProjectionMatrix(); dirty=true; }
   function go(i,user){ if(!built) return; if(user) last=performance.now()+3000; if(i===cur&&fadeT<0) return; nextI=i; scrB.material.map=TX[i]; scrB.material.needsUpdate=true; btns.forEach((b,k)=>{ b.classList.toggle('on',k===i); b.setAttribute('aria-pressed',k===i); });
     if(calm()||reduce){ scrA.material.map=TX[i]; scrA.material.needsUpdate=true; cur=i; dirty=true; render(); return; } fadeT=performance.now(); kick(); }
-  function render(){ R.render(S,C); dirty=false; }
+  const cfLab=[...sec.querySelectorAll('.cf-lab')];
+  function cfLabels(){ if(!cfG.length||!cfLab.length) return; const w=cv.clientWidth,h=cv.clientHeight; cfG.forEach((o,i)=>{ const v=new THREE.Vector3(0,.05,-.05); o.grp.localToWorld(v); v.project(C); const L=cfLab[i]; L.style.transform=`translate(${(v.x*.5+.5)*w}px,${(-v.y*.5+.5)*h}px) translate(-50%,-112%)`; L.classList.toggle('on',i===cfHover||i===cur); L.classList.add('show'); }); }
+  function render(){ R.render(S,C); cfLabels(); dirty=false; }
   function frame(t){ raf=0; if(!vis||document.hidden) return;
     const still=calm()||reduce;
-    if(!still){ if(t-last>3800&&fadeT<0){ go((cur+1)%3); last=t; }
+    if(!still){ if(t-last>3800&&fadeT<0&&cfOpen<0&&cfHover<0){ go((cur+1)%3); last=t; }
       ry+=((-.12+mx*.42+Math.sin(t/4200)*.05)-ry)*.05; rx+=((my*.07)-rx)*.05; G.rotation.y=ry; G.rotation.x=rx; glowL.intensity=.85+.08*Math.sin(t/800); dirty=true; }
     if(fadeT>=0){ const k=Math.min(1,(t-fadeT)/700); scrB.material.opacity=k; dirty=true; if(k>=1){ scrA.material.map=TX[nextI]; scrA.material.needsUpdate=true; scrB.material.opacity=0; cur=nextI; fadeT=-1; } }
+    const cfm=cfAnimate(t); dirty=true;
     if(dirty) render();
-    if(!still||fadeT>=0) raf=requestAnimationFrame(frame); }
+    if(!still||fadeT>=0||cfm) raf=requestAnimationFrame(frame); }
   function kick(){ if(!raf&&vis) raf=requestAnimationFrame(frame); }
   btns.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i,true)));
   cv.addEventListener('pointermove',e=>{ const r=cv.getBoundingClientRect(); mx=(e.clientX-r.left)/r.width-.5; my=(e.clientY-r.top)/r.height-.5; });
