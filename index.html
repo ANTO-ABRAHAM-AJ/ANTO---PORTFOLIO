@@ -2528,7 +2528,7 @@ ORDER BY area_type, rank_in_type;`},
     ['p','>>> rf.fit(X_train, y_train)'],
     ['r','recall = 0.99        # too good to be true?'],
     ['p','>>> leak_check(features)'],
-    ['y','4 features use balances known only after the transaction'],
+    ['y','4 balance features carry a PaySim artifact: fraud zeroes the balance'],
     ['p','>>> rf.fit(X_train.drop(leaky), y_train)'],
     ['g','recall = 0.85   precision = 0.78   ✓ honest'],
   ];

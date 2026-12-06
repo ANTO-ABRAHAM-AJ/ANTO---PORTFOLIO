@@ -800,7 +800,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
       <div class="honest" id="honest">
         <div class="rv">
           <p class="lead" style="margin-top:0">I trained three models (Logistic Regression, Random Forest, XGBoost) on an 80/20 split with SMOTE balancing on the training set. The first Random Forest caught 99.45% of frauds with 95.72% precision (99% in round numbers).</p>
-          <p style="color:var(--muted)">SHAP showed it leaned on four balance features. In PaySim, a fraudulent account's balance is often reset to zero whatever the amount: a quirk of the simulator, not real fraud behavior. The model was reading the answer, not learning fraud.</p>
+          <p style="color:var(--muted)">SHAP showed it leaned on four balance features. In PaySim, a fraudulent account's balance is often reset to zero whatever the amount: a quirk of the simulator, not real fraud behavior. The model was reading the answer, not learning fraud. That is the leakage: the features gave away the label through a simulator artifact, so the 99% would not hold on real payments.</p>
           <div class="feat"><span>OriginBalanceChange</span><span>AmountToOriginBalanceRatio</span><span>NewBalanceOrig</span><span>BalanceGap</span></div>
           <p class="story-line">I removed them, retrained, and reported the lower numbers.</p>
         </div>

@@ -1258,7 +1258,7 @@ function drawFlows(t){ if(!fl) return; const still=reduce||calm(), tgt=pol==='pr
 function frame(t){ raf=0; if(!vis||document.hidden||!built) return;
   const k=TW?Math.max(0,Math.min(1,(t-t0)/TW)):1, e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
   zones.forEach(o=>{ o.cur=o.from+(o.to-o.from)*e; o.mesh.scale.z=Math.max(.001,o.cur); paint(o); });
-  shown=from.n+(from.to-from.n)*e; nEl.textContent=shown.toFixed(1); const ch=100*(shown-total0)/total0; dEl.textContent=pol==='sq'?'':(ch<0?'−':'+')+Math.abs(ch).toFixed(1)+'% vs status quo';
+  shown=from.n+(from.to-from.n)*e; nEl.textContent=shown.toFixed(1); const ch=100*(from.to-total0)/total0; dEl.textContent=pol==='sq'?'':(ch<0?'−':'+')+Math.abs(ch).toFixed(1)+'% vs status quo';
   const still=reduce||calm(); if(!drag&&!still) rot+=((-.35+mx*.5+Math.sin(t/3800)*.2)-rot)*.03; tilt+=((my*.12)-tilt)*.05; G.rotation.y=rot; G.rotation.x=tilt; drawFlows(t);
   R.render(S,C);
   if(k<1||(!still)||(flA!==(pol==='prof'?1:0))) raf=requestAnimationFrame(frame); }
