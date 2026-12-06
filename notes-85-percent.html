@@ -10,10 +10,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The number I'm proudest of is the lower one · Anto Abraham A J</title>
-<meta name="description" content="My fraud model scored 99% recall. I reported 85%. Here is why the smaller number was the right one to put my name on.">
+<meta name="description" content="My fraud model scored 99% recall (leaky). I reported 85%. Here is why the smaller number was the right one to put my name on.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="The number I&#x27;m proudest of is the lower one · Anto Abraham A J">
-<meta property="og:description" content="My fraud model scored 99% recall. I reported 85%. Here is why the smaller number was the right one to put my name on.">
+<meta property="og:description" content="My fraud model scored 99% recall (leaky). I reported 85%. Here is why the smaller number was the right one to put my name on.">
 <meta property="og:site_name" content="Anto Abraham A J">
 <meta property="og:image" content="https://anto-abraham.vercel.app/og-note-85.jpg">
 <meta name="twitter:image" content="https://anto-abraham.vercel.app/og-note-85.jpg">
@@ -563,7 +563,7 @@ h2:hover .anch,.anch:focus-visible{opacity:1}
 @media print{.x11prog,.x11pn,.x11chk{display:none}.x11art p,.x11art li{color:#111}}
 </style>
 <link rel="alternate" type="application/rss+xml" title="Notes · Anto Abraham A J" href="feed.xml">
-<script type="application/ld+json" id="x11ld">{"@context": "https://schema.org", "@type": "Article", "headline": "The number I'm proudest of is the lower one", "description": "My fraud model scored 99% recall. I reported 85%. Here is why the smaller number was the right one to put my name on.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Person", "name": "Anto Abraham A J", "url": "https://anto-abraham.vercel.app/"}, "mainEntityOfPage": "https://anto-abraham.vercel.app/notes-85-percent", "image": "https://anto-abraham.vercel.app/og-note-85.jpg"}</script>
+<script type="application/ld+json" id="x11ld">{"@context": "https://schema.org", "@type": "Article", "headline": "The number I'm proudest of is the lower one", "description": "My fraud model scored 99% recall (leaky). I reported 85%. Here is why the smaller number was the right one to put my name on.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "author": {"@type": "Person", "name": "Anto Abraham A J", "url": "https://anto-abraham.vercel.app/"}, "mainEntityOfPage": "https://anto-abraham.vercel.app/notes-85-percent", "image": "https://anto-abraham.vercel.app/og-note-85.jpg"}</script>
 <style id="x12css">
 ::selection{background:rgba(230,198,110,.32);color:#fff}
 html{scrollbar-color:#2E3A63 #070B18}
@@ -611,7 +611,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
   <header class="wrap hero">
     <div class="crumb reveal-up"><a href="index.html">Home</a> / <a href="notes.html">Notes</a> / EFPIP</div>
     <h1 class="reveal-up" style="--i:1;font-size:clamp(40px,6.4vw,84px);line-height:1.05;max-width:16ch">The number I'm proudest of is the lower one</h1>
-    <p class="q reveal-up" style="--i:2">My fraud model scored 99% recall. I reported 85%. Here is why the smaller number was the right one to put my name on.</p>
+    <p class="q reveal-up" style="--i:2">My fraud model scored 99% recall (leaky). I reported 85%. Here is why the smaller number was the right one to put my name on.</p>
     <div class="x11by reveal-up" style="--i:3"><span>Anto Abraham A J</span><span>1 Dec 2026</span><span>3 min read</span><span>From <a href="efpip.html">EFPIP</a></span></div>
     <div class="x11sh x11sh-top reveal-up" style="--i:4" aria-label="Share this note"><span class="lb">Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fanto-abraham.vercel.app%2Fnotes-85-percent" target="_blank" rel="noopener">LinkedIn</a><a href="https://wa.me/?text=The%20number%20I%27m%20proudest%20of%20is%20the%20lower%20one%20https%3A%2F%2Fanto-abraham.vercel.app%2Fnotes-85-percent" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:?subject=The%20number%20I%27m%20proudest%20of%20is%20the%20lower%20one&amp;body=https%3A%2F%2Fanto-abraham.vercel.app%2Fnotes-85-percent">Email</a><button type="button" class="x11cp" data-u="https://anto-abraham.vercel.app/notes-85-percent">Copy link</button></div>
   </header>
@@ -623,8 +623,8 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
 <h2 id="sql-before-any-model">SQL before any model<a class="x11a" href="#sql-before-any-model" aria-label="Link to this section">#</a></h2>
 <p>Before training anything, I loaded every row into a SQL Server star schema and asked simple questions in T-SQL. Three answers shaped the whole project:</p>
 <ul><li><b>All fraud sits in two transaction types.</b> TRANSFER and CASH_OUT carry 100% of it. Three other types have none.</li>
-<li><b>Fraud has no quiet hour.</b> Morning, afternoon, evening and night are almost flat, so monitoring has to run around the clock.</li>
-<li><b>Fraud is high-value.</b> The average fraud is 1.47 million (in PaySim's simulated currency units), and one payment in every 775 is fraud.</li></ul>
+<li><b>In this simulated data, fraud has no quiet hour.</b> Morning, afternoon, evening and night are almost flat, so monitoring has to run around the clock.</li>
+<li><b>Fraud is high-value here.</b> The average fraud is 1.47 million (in PaySim's simulated currency units), and one payment in every 775 is fraud.</li></ul>
 <p>That first finding is worth more on day one than any model: a team can start monitoring high-value TRANSFER and CASH_OUT payments tomorrow.</p>
 <h2 id="the-result-that-looked-perfect">The result that looked perfect<a class="x11a" href="#the-result-that-looked-perfect" aria-label="Link to this section">#</a></h2>
 <p>I trained three models (Logistic Regression, Random Forest and XGBoost) on an 80/20 split, balancing only the training set with SMOTE. The first Random Forest caught <b>99.45% of frauds with 95.72% precision</b> (99% in round numbers).</p>
@@ -635,9 +635,9 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
 <p>I removed the four features, retrained, and reported the lower numbers: <b>84.97% recall and 78.47% precision</b>. On the 1,643 frauds in the test set, that means:</p>
 <div class="x11fig"><div><b>1,396</b><span>frauds caught</span></div><div><b>247</b><span>frauds missed</span></div><div><b>383</b><span>false alarms</span></div></div>
 <p>Logistic Regression looked better on recall (97.9%), but its precision was 3.67%. In practice that's roughly 42,200 false alarms for analysts to clear. Percentages hide that cost; counts don't.</p>
-<p>XGBoost scored even higher than the original Random Forest. I didn't call it the champion, because it hasn't had the same leakage check yet. Until it has, I can't defend its number.</p>
+<p>XGBoost scored even higher (99.76% recall, against 99.45% for the original Random Forest). I didn't call it the champion, because it hasn't had the same leakage check yet. Until it has, I can't defend its number.</p>
 <h2 id="why-the-lower-number-is-the-better-one">Why the lower number is the better one<a class="x11a" href="#why-the-lower-number-is-the-better-one" aria-label="Link to this section">#</a></h2>
-<p>A 99% model built on a simulator quirk would fall apart on real payments, and a manager would have planned around a number that was never real. 85% is a number I can explain line by line, show the SQL behind, and stand next to in a review. That's the habit I want to bring to any team: <b>check the result hardest when it's the one you were hoping for.</b></p>
+<p>A 99% model built on a simulator quirk would likely fall apart on real payments, and a manager would have planned around a number that was never real. 85% is a number I can explain line by line, show the SQL behind, and stand next to in a review. That's the habit I want to bring to any team: <b>check the result hardest when it's the one you were hoping for.</b></p>
       <div class="x11ask"><div class="k">What I'd tell a manager</div><p>Monitor high-value TRANSFER and CASH_OUT payments now. Pilot model scoring with risk-tier checks next, and run the leakage check on XGBoost before trusting it.</p></div>
       <h2>Sources in the repo</h2>
       <ol class="x11src"><li><a href="https://github.com/ANTO-ABRAHAM-AJ/Enterprise_FinTech_Payment_Intelligence_Platform/blob/main/02_SQL_Analytics/03_Fraud_Analytics.sql" target="_blank" rel="noopener"><code>02_SQL_Analytics/03_Fraud_Analytics.sql</code></a><span>Fraud KPIs in T-SQL: 8,213 frauds, 16 caught by the rule</span></li><li><a href="https://github.com/ANTO-ABRAHAM-AJ/Enterprise_FinTech_Payment_Intelligence_Platform/blob/main/04_Machine_Learning/notebooks/06_Model_Evaluation_Results.md" target="_blank" rel="noopener"><code>04_Machine_Learning/notebooks/06_Model_Evaluation_Results.md</code></a><span>Model comparison: precision, recall, F1, ROC-AUC</span></li><li><a href="https://github.com/ANTO-ABRAHAM-AJ/Enterprise_FinTech_Payment_Intelligence_Platform/blob/main/04_Machine_Learning/notebooks/06B_Leakage_Sensitivity_Check.ipynb" target="_blank" rel="noopener"><code>04_Machine_Learning/notebooks/06B_Leakage_Sensitivity_Check.ipynb</code></a><span>The leakage check: retraining without the four balance features</span></li><li><a href="https://github.com/ANTO-ABRAHAM-AJ/Enterprise_FinTech_Payment_Intelligence_Platform/blob/main/04_Machine_Learning/notebooks/08_Model_Explainability_SHAP_Results.md" target="_blank" rel="noopener"><code>04_Machine_Learning/notebooks/08_Model_Explainability_SHAP_Results.md</code></a><span>SHAP results that exposed the leak</span></li></ol>
@@ -657,7 +657,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
     <div class="fx-col"><div class="fx-h">Colophon</div><p>Hand-built in HTML, CSS and JavaScript. 3D by Three.js, SQL by sql.js, type in Instrument Serif and Manrope. Key figures link to the SQL behind them.</p><p class="keyhint">Press <kbd>?</kbd> for keyboard shortcuts</p></div>
     <button class="fx-top" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="cd ~ ↑ back to top">cd ~ ↑</button>
   </div>
-  <p class="fx-note">Data note: PULSE uses a simulated city; figures are model-based estimates.</p>
+  <p class="fx-note">Data note: Results are from PaySim, a simulated dataset, not a live payment system.</p>
 </footer>
 <dialog id="lb" aria-label="Enlarged dashboard"><button type="button" id="lbx">Esc · close</button><img id="lbimg" alt=""></dialog>
 <script>

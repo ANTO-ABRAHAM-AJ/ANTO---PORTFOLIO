@@ -866,7 +866,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
           <div class="rec" id="jrec"></div>
         </div>
         <div class="pcards">
-          <div class="pc" id="pcA"><div class="tg">Profit repositioning</div><h3>−13% lost jobs</h3><p>At no measurable cost: +0.06% contribution (+₹205 a day, 95% range −₹366 to +₹775).</p></div>
+          <div class="pc" id="pcA"><div class="tg">Profit repositioning</div><h3>−13% lost jobs</h3><p>No measurable change in contribution: +0.06% (+₹205 a day, 95% range −₹366 to +₹775).</p></div>
           <div class="pc" id="pcB"><div class="tg">Service-first repositioning</div><h3>−24% lost jobs</h3><p>₹1,735 a day more than profit repositioning, for about 103 fewer lost jobs a day (≈₹17 each) and 89 more completed jobs a day (≈₹19.5 each). The 14-job gap is cancellations: more ride customers cancel when partners come from further away (8.8% → 9.1%). Completed jobs earn the revenue, so it's worth it once one is worth more than ₹19.5.</p></div>
         </div>
       </div>
@@ -898,7 +898,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
     <div class="wrap">
       <div class="eyebrow rv">05 · Should we pay partners more?</div>
       <h2 class="rv">Standing bonuses <em>don't pay. Surge bonuses can.</em></h2>
-      <p class="lead rv">Guaranteed-hour bonuses win back the most jobs, but each extra job costs ₹43–55. They only pay on rain and festival days, below about ₹25 per partner-hour: a surge tool, not a program.</p>
+      <p class="lead rv">Standing (guaranteed-hour) bonuses win back the most jobs, but each extra job costs ₹43–55. They only pay on rain and festival days, below about ₹25 per partner-hour: a surge tool, not a program.</p>
       <div class="ladder rv">
         <div class="axis"><span></span><div><span>₹0</span><span>₹30</span><span>₹60 per extra job</span></div><span></span></div>
         <div class="rung"><span>Profit repositioning<small>−13% lost jobs</small></span><div class="tr"><i class="zero" style="--w:12px;--a:0%"></i></div><b style="color:var(--green)">≈ ₹0</b></div>
@@ -940,7 +940,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
       <h2 class="rv">Five actions, <em>in order.</em></h2>
       <div class="monday">
         <div class="rv"><div><b>Forecast shortages a week ahead</b><span>The warning list flags 29% of zone-hours and catches 91% of the lost jobs.</span></div></div>
-        <div class="rv" style="--i:1"><div><b>Run profit repositioning every day</b><span>It serves more customers at no measurable cost.</span></div></div>
+        <div class="rv" style="--i:1"><div><b>Run profit repositioning every day</b><span>It serves more customers with no measurable change in contribution.</span></div></div>
         <div class="rv" style="--i:2"><div><b>Switch to service-first above ₹19.5 per completed job</b><span>That value is a business judgment, so the Policy Simulator makes it a slider.</span></div></div>
         <div class="rv" style="--i:3"><div><b>Use bonuses only as a surge tool</b><span>On rain and festival days, below the break-even bonus.</span></div></div>
         <div class="rv" style="--i:4"><div><b>Station dedicated supply where moving can't help</b><span>Starting with the airport (KIA).</span></div></div>
@@ -1054,7 +1054,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
   const js=$('js');
   function pol(){ const v=+js.value; $('jv').textContent='₹'+(v%1?v.toFixed(1):v); const svc=v>19.5;
     $('pcA').classList.toggle('on',!svc); $('pcB').classList.toggle('on',svc);
-    $('jrec').innerHTML= svc ? 'Recommended: <b>service-first</b>. At this value, paying ~₹17 to serve an extra job is worth it.' : 'Recommended: <b>profit repositioning</b>. 13% fewer lost jobs at no measurable cost.'; }
+    $('jrec').innerHTML= svc ? 'Recommended: <b>service-first</b>. At this value, paying ~₹17 to serve an extra job is worth it.' : 'Recommended: <b>profit repositioning</b>. 13% fewer lost jobs, no measurable change in contribution.'; }
   js.addEventListener('input',pol); pol();
 
 })();
