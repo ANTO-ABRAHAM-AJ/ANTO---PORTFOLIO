@@ -1381,7 +1381,7 @@ html.calm #fit .fitp{animation:none}
             <div class="row last"><span>Purchase</span><div class="tr"><i style="--i:4" data-w="9.4"></i></div><b>9%</b></div>
           </div>
           <div class="verdict"><span>Recs: lost offline; A/B underpowered</span><b>do not ship</b></div>
-          <p class="x36base">Offline Hit Rate@5 0.07% vs 1.07%. Funnel % = share of all sessions. The A/B rates (2.16%, 2.06%) = purchase share in each group (treatment saw personalized recommendations; control saw best-sellers).</p>
+          <p class="x36base">Offline Hit Rate@5 0.07% vs 1.07%. Funnel % = share of all sessions. The A/B rates (control 2.16%, treatment 2.06%) = purchase share in each group (treatment saw personalized recommendations; control saw best-sellers).</p>
         </div>
         <div class="legend"><span><i style="background:#7EA2FF"></i>sessions</span><span><i style="background:#FF7A7A"></i>leaking before cart</span><span><i style="background:#6FD3A0"></i>purchases</span></div>
         <div class="meta"><a href="orgee.html">Read the case study →</a><a href="https://github.com/ANTO-ABRAHAM-AJ/Omnichannel-Retail-Growth-Experimentation-Engine-ORGEE" target="_blank" rel="noopener">GitHub ↗</a></div>
@@ -1497,7 +1497,7 @@ html.calm #fit .fitp{animation:none}
 <div class="fit-r"><div class="fit-k">The problem you have</div><p class="fit-q">Shoppers drop out before the cart, and every growth idea sounds good until it is tested.</p><div class="fit-k">What I did about it</div><ul><li>3 of 5 growth ideas rejected with evidence.</li><li>The personalization A/B test showed no significant lift (p&nbsp;=&nbsp;0.81), so I recommended not shipping it.</li></ul>
 <div class="fit-meta"><span>SQL Server · Python · A/B testing · Power BI</span><span class="fit-ex">Companies in this space: Flipkart · Amazon · Meesho · Myntra</span></div><a class="fit-go" href="orgee.html">Read the ORGEE case →</a></div></div><div class="fitp" role="tabpanel" id="fit-p-pay" aria-labelledby="fit-t-pay" style="--c:#E6C66E" hidden>
 <div class="fit-l"><div class="fit-k">Proof · EFPIP</div><div class="fit-n">16 of 8,213</div><p>frauds were caught by the existing rule. My model catches 85% at 78% precision.</p></div>
-<div class="fit-r"><div class="fit-k">The problem you have</div><p class="fit-q">Fraud hides inside millions of normal payments, and simple rules miss most of it.</p><div class="fit-k">What I did about it</div><ul><li>All 6.36M payments reconciled in SQL Server before any analysis.</li><li>Found four leaking features that faked 99% recall, and reported the honest number.</li></ul>
+<div class="fit-r"><div class="fit-k">The problem you have</div><p class="fit-q">Fraud hides inside millions of normal payments, and simple rules miss most of it.</p><div class="fit-k">What I did about it</div><ul><li>All 6.36M simulated (PaySim) payments reconciled in SQL Server before any analysis.</li><li>Found four leaking features that faked 99% recall, and reported the honest number.</li></ul>
 <div class="fit-meta"><span>SQL Server · Python · SHAP · Power BI</span><span class="fit-ex">Companies in this space: PhonePe · Paytm · Razorpay</span></div><a class="fit-go" href="efpip.html">Read the EFPIP case →</a></div></div></div>
       <p class="fit-note rv">Company names show the type of business only, not a relationship or endorsement. Data: PaySim simulated payments (EFPIP), real Olist orders with labeled synthetic behavior (ORGEE), a simulated Bengaluru marketplace (PULSE).</p>
     </div>
@@ -1523,7 +1523,7 @@ html.calm #fit .fitp{animation:none}
 <text x="213" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9AA4C0">frauds</text><text x="265" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9AA4C0">caught</text>
 <text x="49" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9AA4C0">6.36M rows</text>
 </svg>
-<p class="f4p"><b>16 <small>of 8,213</small></b><span>frauds the existing rule caught, across 6.36M payments I loaded and reconciled in SQL Server.</span></p>
+<p class="f4p"><b>16 <small>of 8,213</small></b><span>frauds the existing rule caught, across 6.36M simulated payments I loaded and reconciled in SQL Server.</span></p>
 <a class="f4l" href="efpip.html#problem">EFPIP · FinTech fraud →</a>
 </article><article class="f4c rv" data-k="1" style="--c:#7EA2FF;--i:1">
 <div class="f4h"><span class="f4n">2</span><span class="f4t">Diagnostic</span><span class="f4q">Why did it happen?</span></div>
