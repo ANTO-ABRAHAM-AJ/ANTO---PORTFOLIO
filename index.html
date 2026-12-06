@@ -1222,6 +1222,19 @@ html.calm .stage .dpbtn{display:none}
 .calm .cf-in .cf-case,.calm .cf-in .cf-stamp{animation:none!important}
 @media (prefers-reduced-motion:reduce){.cf-in .cf-case,.cf-in .cf-stamp{animation:none!important}}
 @media (max-width:640px){.cf-case{padding:22px 18px 18px}.cf-body{grid-template-columns:1fr;gap:14px}.cf-num b{font-size:48px}.cf-stamp{position:static;display:inline-block;margin-top:14px}.cf-act button{margin-left:0}}
+
+.cf-case{transition:opacity .3s}
+.cf-dlg.cf-swap .cf-case{opacity:0}
+.cf-dlg::backdrop{background:linear-gradient(90deg,rgba(4,7,16,.86) 0%,rgba(4,7,16,.55) 52%,rgba(4,7,16,.12) 100%);backdrop-filter:none}
+@media (min-width:1100px){.cf-dlg{margin:auto auto auto max(24px,calc(50vw - 640px));width:min(620px,46vw)}}
+.cf-in .cf-case:not([hidden]) dl>div{animation:cfrow .5s cubic-bezier(.2,.8,.2,1) both}
+.cf-in .cf-case:not([hidden]) dl>div:nth-child(2){animation-delay:.08s}.cf-in .cf-case:not([hidden]) dl>div:nth-child(3){animation-delay:.16s}.cf-in .cf-case:not([hidden]) dl>div:nth-child(4){animation-delay:.24s}
+@keyframes cfrow{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.x21desk .dk-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 60% 55%,transparent 30%,rgba(4,7,16,.75) 100%);opacity:0;transition:opacity .8s}
+.x21desk.cf-focus .dk-stage::after{opacity:1}
+.x21desk.cf-focus .cf-lab,.x21desk.cf-focus .cf-hint{opacity:0!important;pointer-events:none}
+.calm .cf-in .cf-case dl>div{animation:none!important}
+@media (prefers-reduced-motion:reduce){.cf-in .cf-case dl>div{animation:none!important}}
 </style><style id="x24css">
 .x24i{width:1.05em;height:1.05em;flex:none;vertical-align:-.16em;margin-right:.45em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.2,.8,.2,1),color .3s}
 .x24i *{stroke-dasharray:1;stroke-dashoffset:0}
@@ -3138,7 +3151,7 @@ window.__x15orb=(now,t,g,cam,ie,rw,wide)=>{const vis=wide&&document.body.classLi
     {k:'EFPIP',n:'01',sec:'FinTech · fraud',col:'#E6C66E',num:'85%',numl:'honest recall',stamp:'Reported 85%, not 99%'},
     {k:'ORGEE',n:'02',sec:'E-commerce · growth',col:'#7EA2FF',num:'3 of 5',numl:'ideas rejected',stamp:'Do not ship'},
     {k:'PULSE',n:'03',sec:'Mobility · marketplace',col:'#6FD3A0',num:'−13%',numl:'lost jobs (simulated)',stamp:'Reposition hourly'}];
-  var cf3d=false; let cfG=[], cfHover=-1, cfOpen=-1, cfT0=0, cfRay=null, cfMouse=null, cfAnim=true, cfIntro=-1;
+  var cf3d=false; let LT={}, camK=0, camF=0, cfFocus=null; let cfG=[], cfHover=-1, cfOpen=-1, cfT0=0, cfRay=null, cfMouse=null, cfAnim=true, cfIntro=-1;
   function cfTex(T,w,h,draw){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'),w,h); const t=new T.CanvasTexture(c); t.encoding=T.sRGBEncoding; t.anisotropy=8; return t; }
   function cfCover(x,w,h,f){
     const g=x.createLinearGradient(0,0,w,h); g.addColorStop(0,'#2c3d7e'); g.addColorStop(1,'#1a2552'); x.fillStyle=g; x.fillRect(0,0,w,h);
@@ -3156,6 +3169,20 @@ window.__x15orb=(now,t,g,cam,ie,rw,wide)=>{const vis=wide&&document.body.classLi
     x.fillStyle='#3B4C82'; x.font='500 26px "JetBrains Mono", monospace'; x.fillText(f.numl,38,262);
     x.save(); x.translate(w-150,h-90); x.rotate(-.18); x.strokeStyle='rgba(194,54,43,.85)'; x.lineWidth=5; x.strokeRect(-130,-34,260,68);
     x.fillStyle='rgba(194,54,43,.9)'; x.font='700 22px "JetBrains Mono", monospace'; x.textAlign='center'; x.fillText(f.stamp.toUpperCase(),0,8); x.restore(); }
+  function cfReceipt(x,w,h,f,key){
+    x.fillStyle='#F7F3EA'; x.fillRect(0,0,w,h);
+    x.fillStyle='#0B1124'; x.font='700 22px "JetBrains Mono", monospace'; x.fillText('SQL RECEIPT',28,46);
+    x.fillStyle=f.col==='#E6C66E'?'#9a7a20':f.col; x.fillText(f.k,w-28-x.measureText(f.k).width,46);
+    x.strokeStyle='rgba(11,17,36,.35)'; x.setLineDash([6,5]); x.beginPath(); x.moveTo(24,64); x.lineTo(w-24,64); x.stroke(); x.setLineDash([]);
+    const P=(window.SQLP||{})[key]; let L=[];
+    if(P&&P.blocks&&P.blocks[0]){ const ls=P.blocks[0].lines; const k0=ls.findIndex(l=>/^\s*SELECT/i.test(l)); L=ls.slice(k0<0?0:k0).filter(l=>l.trim()&&!/^GO$/.test(l.trim())).slice(0,13); }
+    x.font='500 16px "JetBrains Mono", monospace';
+    L.forEach((l,j)=>{ x.fillStyle=/^\s*(SELECT|FROM|WHERE|GROUP|ORDER|INNER|JOIN|WITH|AS)\b/i.test(l)?'#2a4a9b':'#2b2f3a'; x.fillText(l.slice(0,44),28,96+j*24); });
+    const yy=Math.max(140,108+L.length*24);
+    x.strokeStyle='rgba(11,17,36,.35)'; x.setLineDash([6,5]); x.beginPath(); x.moveTo(24,yy); x.lineTo(w-24,yy); x.stroke(); x.setLineDash([]);
+    x.fillStyle='#1f7a4d'; x.font='700 19px "JetBrains Mono", monospace'; const out='✓ '+((P&&P.num)||f.num); 
+    const words=out.split(' '); let line='', ly=yy+34; words.forEach(wd=>{ if(x.measureText(line+wd).width>w-56){ x.fillText(line,28,ly); line=''; ly+=26; } line+=wd+' '; }); x.fillText(line,28,ly);
+    x.fillStyle='#F7F3EA'; for(let k=0;k<w;k+=16){ x.beginPath(); x.arc(k+8,h,7,0,7); x.fill(); } }
   function buildFolders(){
     const T=window.THREE; const W=.7, D=.48, POS=[[-.84,.64,-.14],[-.08,.68,0],[.68,.64,.14]];
     const paint=(tex,f,cover)=>{ const c=tex.image, x=c.getContext('2d'); (cover?cfCover:cfInside)(x,c.width,c.height,f); tex.needsUpdate=true; };
@@ -3173,10 +3200,16 @@ window.__x15orb=(now,t,g,cam,ie,rw,wide)=>{const vis=wide&&document.body.classLi
       cover.position.set(W/2,.004,0); cover.castShadow=!soft; hinge.add(cover);
       const glowT=cfTex(T,128,128,(x,w,h)=>{ const g=x.createRadialGradient(64,64,10,64,64,64); g.addColorStop(0,f.col); g.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=g; x.fillRect(0,0,w,h); });
       const glow=new T.Mesh(new T.PlaneGeometry(W*1.9,D*2.2),new T.MeshBasicMaterial({map:glowT,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending})); glow.rotation.x=-Math.PI/2; glow.position.y=-.004; grp.add(glow);
+      const SQLK=['efpip_kpi5','orgee_ztest','pulse_policy'][i];
+      const rcTex=cfTex(T,512,640,(x,w,h)=>cfReceipt(x,w,h,f,SQLK));
+      setTimeout(()=>{ cfReceipt(rcTex.image.getContext('2d'),512,640,f,SQLK); rcTex.needsUpdate=true; dirty=true; },2500);
+      const shM=(map)=>new T.MeshStandardMaterial({map,roughness:.8,side:T.DoubleSide});
+      const sheetD=new T.Mesh(new T.PlaneGeometry(W-.06,(W-.06)*.73),shM(TX[i])); sheetD.rotation.x=-Math.PI/2; sheetD.position.y=.006; sheetD.visible=false; grp.add(sheetD);
+      const sheetR=new T.Mesh(new T.PlaneGeometry(.34,.425),shM(rcTex)); sheetR.rotation.x=-Math.PI/2; sheetR.position.y=.005; sheetR.visible=false; grp.add(sheetR);
       [back,cover,page,tab].forEach(m=>m.userData.cf=i);
-      cfG.push({grp,hinge,glow,tabM,base:POS[i],lift:0,open:0,tilt:0,drop:(calm()||reduce)?1:0});
+      cfG.push({grp,hinge,glow,tabM,sheetD,sheetR,base:POS[i],lift:0,open:0,fan:0,tilt:0,drop:(calm()||reduce)?1:0});
     });
-    cfRay=new T.Raycaster(); cfMouse=new T.Vector2(); cfIntro=performance.now(); cfAnim=true; cf3d=true;
+    LT.focus=new T.SpotLight(0xfff1d6,0,6,.38,.6,1.2); LT.focus.position.set(0,4.2,2); S.add(LT.focus); S.add(LT.focus.target); cfRay=new T.Raycaster(); cfMouse=new T.Vector2(); cfIntro=performance.now(); cfAnim=true; cf3d=true;
   }
   function cfPick(e){ if(!cf3d||!cfRay) return -1; const r=cv.getBoundingClientRect(); cfMouse.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1); cfRay.setFromCamera(cfMouse,C);
     const hits=cfRay.intersectObjects(cfG.map(o=>o.grp),true); for(const h of hits){ if(h.object.userData.cf!==undefined) return h.object.userData.cf; } return -1; }
@@ -3185,18 +3218,32 @@ window.__x15orb=(now,t,g,cam,ie,rw,wide)=>{const vis=wide&&document.body.classLi
       const dropT=still?1:Math.max(0,Math.min(1,(t-cfIntro-250-i*180)/650)); const eb=dropT<1?1-Math.pow(1-dropT,3)*Math.cos(dropT*7):1;
       const tl=(i===cfHover&&cfOpen<0)?1:0, to=(i===cfOpen)?1:0, act=(i===cur)?1:0;
       const k=still?1:.18; o.lift+=(tl-o.lift)*k; o.open+=(to-o.open)*(still?1:.12);
-      const pres=Math.max(o.lift,o.open); const y=1.535+(1-eb)*.55+pres*.16; o.grp.position.y=y; o.grp.rotation.x=pres*.62; o.grp.position.z=o.base[1]+pres*.12;
+      const pres=Math.max(o.lift,o.open); const y=1.535+(1-eb)*.55+pres*.16+o.open*.34; o.grp.position.y=y; o.grp.rotation.x=pres*.62+o.open*.38; o.grp.position.z=o.base[1]+pres*.12+o.open*.32;
+      const fz=(i===cfOpen)?1:0; o.fan+=(fz-o.fan)*(still?1:.06); const fe=o.fan<.5?2*o.fan*o.fan:1-Math.pow(-2*o.fan+2,2)/2;
+      o.sheetD.visible=o.sheetR.visible=o.fan>.02; o.sheetD.position.set(fe*.62,.009+fe*.004,-fe*.04); o.sheetD.rotation.z=fe*.08;
+      o.sheetR.position.set(fe*1.12,.012+fe*.006,fe*.06); o.sheetR.rotation.z=-fe*.1; if(Math.abs(fz-o.fan)>.003) moving=true;
       o.hinge.rotation.z=o.open*2.55; o.glow.material.opacity=Math.max(o.lift*.55,act*.22,o.open*.6); o.tabM.emissiveIntensity=.15+act*.6+o.lift*.4;
       if(Math.abs(tl-o.lift)>.003||Math.abs(to-o.open)>.003||dropT<1) moving=true; });
+    const ct=(cfOpen>=0)?1:0; camK+=(ct-camK)*(still?1:.055); if(Math.abs(ct-camK)>.002) moving=true;
+    if(cfOpen>=0) camF=cfOpen; const ce=camK<.5?2*camK*camK:1-Math.pow(-2*camK+2,2)/2;
+    const fo=cfG[camF]; if(fo){ const fp=new THREE.Vector3(); fo.grp.getWorldPosition(fp);
+      const wide=innerWidth>=1100?1:0; C.position.set(1.55+(fp.x+.5-1.55)*ce, 3.55+(fp.y+1.3-3.55)*ce, 7.6+(fp.z+2.9-7.6)*ce);
+      C.lookAt(0+(fp.x+(wide?.12:.55)-0)*ce, 1.72+(fp.y+.08-1.72)*ce, 0+(fp.z-.1)*ce);
+      if(LT.focus){ LT.focus.intensity=2.2*ce; LT.focus.position.set(fp.x+.4,fp.y+2.4,fp.z+1.2); LT.focus.target.position.copy(fp); } }
+    if(LT.key){ LT.key.intensity=.85*(1-.6*ce); LT.amb.intensity=.35*(1-.5*ce); LT.hemi.intensity=.3*(1-.5*ce); LT.lamp.intensity=1.5*(1-.7*ce); }
+    sec.classList.toggle('cf-focus',ce>.05);
     return moving; }
   const dlg=document.getElementById('cfDlg');
-  function cfShow(i,from){ if(!dlg) return; cfOpen=i; if(cf3d){ go(i,true); kick(); }
-    const f=CF[i]; dlg.style.setProperty('--c',f.col);
-    dlg.querySelectorAll('.cf-case').forEach((c,k)=>{ c.hidden=k!==i; }); dlg.scrollTop=0;
-    const open=()=>{ if(!dlg.open) dlg.showModal(); dlg.classList.remove('cf-in'); void dlg.offsetWidth; dlg.classList.add('cf-in'); };
-    if(cf3d&&!(calm()||reduce)&&from==='desk') setTimeout(open,520); else open(); }
+  function cfShow(i,from){ if(!dlg) return; const swap=dlg.open&&from==='next'; cfOpen=i; if(cf3d){ go(i,true); kick(); }
+    const fill=()=>{ const f=CF[i]; dlg.style.setProperty('--c',f.col); dlg.querySelectorAll('.cf-case').forEach((c,k)=>{ c.hidden=k!==i; }); dlg.scrollTop=0;
+      const b=dlg.querySelectorAll('.cf-case')[i].querySelector('.cf-num b'); if(b&&!(calm()||reduce)){ const fin=b.dataset.v||(b.dataset.v=b.textContent); const m=fin.match(/^([−-]?)(\d+)(.*)$/); if(m){ const n=+m[2]; let t0=null; const st=t=>{ if(!t0) t0=t; const k=Math.min(1,(t-t0)/900); b.textContent=m[1]+Math.round(n*(1-Math.pow(1-k,3)))+m[3]; if(k<1) requestAnimationFrame(st); }; requestAnimationFrame(st); } } };
+    const reveal=()=>{ dlg.classList.remove('cf-in','cf-swap'); void dlg.offsetWidth; dlg.classList.add('cf-in'); };
+    const cine=cf3d&&!(calm()||reduce);
+    if(swap){ if(cine){ dlg.classList.add('cf-swap'); setTimeout(()=>{ fill(); reveal(); },650); } else { fill(); reveal(); } return; }
+    const open=()=>{ fill(); if(!dlg.open) dlg.showModal(); reveal(); };
+    if(cine){ const d=sec.getBoundingClientRect(); if(d.top<-80||d.bottom>innerHeight+80) sec.scrollIntoView({block:'center',behavior:'smooth'}); setTimeout(open,1350); } else open(); }
   if(dlg){ dlg.addEventListener('close',()=>{ cfOpen=-1; if(cf3d) kick(); });
-    dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); const nx=e.target.closest('[data-cf-next]'); if(nx){ e.preventDefault(); cfShow((cfOpen+1)%3,'btn'); } });
+    dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); const nx=e.target.closest('[data-cf-next]'); if(nx){ e.preventDefault(); cfShow((cfOpen+1)%3,'next'); } });
     dlg.querySelector('.cf-x').addEventListener('click',()=>dlg.close()); }
   document.querySelectorAll('[data-cf]').forEach(b=>b.addEventListener('click',()=>cfShow(+b.dataset.cf,'btn')));
   cv.addEventListener('pointermove',e=>{ const i=cfPick(e); cv.style.cursor=i>=0?'pointer':''; if(i!==cfHover){ cfHover=i; if(i>=0) go(i,true); if(cf3d) kick(); } });
@@ -3278,7 +3325,7 @@ window.__x15orb=(now,t,g,cam,ie,rw,wide)=>{const vis=wide&&document.body.classLi
     const head=new T.Group(); head.position.y=.55; head.rotation.z=-(.25+2.25)+.35; a2.add(head);
     const shade=new T.Mesh(new T.ConeGeometry(.17,.26,32,1,true),std(0x111317,{metalness:.7,roughness:.35,side:T.DoubleSide})); head.add(shade);
     const bulb=new T.Mesh(new T.CircleGeometry(.15,24),new T.MeshBasicMaterial({color:0xffe2b0})); bulb.rotation.x=Math.PI/2; bulb.position.y=-.12; head.add(bulb);
-    G.updateMatrixWorld(true); const hp=new T.Vector3(); bulb.getWorldPosition(hp); const lampL=new T.SpotLight(0xffd59a,1.5,5,.8,.85,1.6); lampL.position.copy(hp); lampL.target.position.set(hp.x-.55,1.5,hp.z+.35); lampL.castShadow=!soft; lampL.shadow.mapSize.set(1024,1024); lampL.shadow.bias=-.0006; G.add(lampL); G.add(lampL.target);
+    G.updateMatrixWorld(true); const hp=new T.Vector3(); bulb.getWorldPosition(hp); const lampL=new T.SpotLight(0xffd59a,1.5,5,.8,.85,1.6); LT.lamp=lampL; lampL.position.copy(hp); lampL.target.position.set(hp.x-.55,1.5,hp.z+.35); lampL.castShadow=!soft; lampL.shadow.mapSize.set(1024,1024); lampL.shadow.bias=-.0006; G.add(lampL); G.add(lampL.target);
     // mug, notebook + pen, plant
     const mugP=[]; for(let i=0;i<=10;i++){ const t=i/10; mugP.push(new T.Vector2(.105+.012*t,t*.24)); } mugP.push(new T.Vector2(.095,.24),new T.Vector2(.095,.02));
     const mug=new T.Mesh(new T.LatheGeometry(mugP,40),std(0xe9e4da,{roughness:.55,side:T.DoubleSide})); mug.position.set(1.2,1.535,.6); mug.castShadow=!soft; G.add(mug);
@@ -3300,8 +3347,8 @@ window.__x15orb=(now,t,g,cam,ie,rw,wide)=>{const vis=wide&&document.body.classLi
       const cs=new T.Mesh(new T.SphereGeometry(.045,12,10),steel); cs.position.set(Math.sin(a)*.5,.05,Math.cos(a)*.5); chair.add(cs); }
     [-.5,.5].forEach(x=>{ const ar=new T.Mesh(new T.BoxGeometry(.06,.04,.5),steel); ar.position.set(x,1.25,.05); chair.add(ar); const ap=new T.Mesh(new T.BoxGeometry(.04,.27,.04),steel); ap.position.set(x,1.12,.2); chair.add(ap); });
     // lights
-    S.add(new T.AmbientLight(0x4a5a8a,.35)); S.add(new T.HemisphereLight(0x7ea2ff,0x080c1a,.3));
-    const key=new T.SpotLight(0xe8eeff,.85,22,.5,.75,1); key.position.set(1.5,9,4); key.target.position.set(0,1.4,0); key.castShadow=!soft; key.shadow.mapSize.set(2048,2048); key.shadow.bias=-.0004; key.shadow.radius=4; S.add(key); S.add(key.target);
+    LT.amb=new T.AmbientLight(0x4a5a8a,.35); S.add(LT.amb); LT.hemi=new T.HemisphereLight(0x7ea2ff,0x080c1a,.3); S.add(LT.hemi);
+    const key=new T.SpotLight(0xe8eeff,.85,22,.5,.75,1); LT.key=key; key.position.set(1.5,9,4); key.target.position.set(0,1.4,0); key.castShadow=!soft; key.shadow.mapSize.set(2048,2048); key.shadow.bias=-.0004; key.shadow.radius=4; S.add(key); S.add(key.target);
     const rim=new T.DirectionalLight(0xE6C66E,.3); rim.position.set(-5,1.5,-5); S.add(rim);
     size(); built=true; dirty=true; buildFolders();
   }
@@ -3314,7 +3361,7 @@ window.__x15orb=(now,t,g,cam,ie,rw,wide)=>{const vis=wide&&document.body.classLi
   function frame(t){ raf=0; if(!vis||document.hidden) return;
     const still=calm()||reduce;
     if(!still){ if(t-last>3800&&fadeT<0&&cfOpen<0&&cfHover<0){ go((cur+1)%3); last=t; }
-      ry+=((-.12+mx*.42+Math.sin(t/4200)*.05)-ry)*.05; rx+=((my*.07)-rx)*.05; G.rotation.y=ry; G.rotation.x=rx; glowL.intensity=.85+.08*Math.sin(t/800); dirty=true; }
+      ry+=((-.12+(mx*.42+Math.sin(t/4200)*.05)*(1-camK))-ry)*.05; rx+=((my*.07*(1-camK))-rx)*.05; G.rotation.y=ry; G.rotation.x=rx; glowL.intensity=.85+.08*Math.sin(t/800); dirty=true; }
     if(fadeT>=0){ const k=Math.min(1,(t-fadeT)/700); scrB.material.opacity=k; dirty=true; if(k>=1){ scrA.material.map=TX[nextI]; scrA.material.needsUpdate=true; scrB.material.opacity=0; cur=nextI; fadeT=-1; } }
     const cfm=cfAnimate(t); dirty=true;
     if(dirty) render();
