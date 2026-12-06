@@ -1238,7 +1238,7 @@ html.calm #fit .fitp{animation:none}
 <div id="cur" aria-hidden="true"></div><div id="cur2" aria-hidden="true"></div>
 <div id="hud" aria-hidden="true"><b id="hudn">01</b><div><div id="hudt">EFPIP</div><div class="bar"><i id="hudb"></i></div></div></div>
 <canvas id="gl" aria-hidden="true"></canvas>
-<div id="x15orb" aria-label="Key results"><a class="x15c" href="efpip.html#honest" data-k="0"><b>6.36M</b><span>transactions checked · EFPIP</span></a><a class="x15c" href="orgee.html#experiment" data-k="1"><b>p = 0.81</b><span>no significant lift · ORGEE</span></a><a class="x15c" href="pulse.html#optimize" data-k="2"><b>−13%</b><span>lost jobs · PULSE (simulated)</span></a></div><!--/x15orb-->
+<div id="x15orb" aria-label="Key results"><a class="x15c" href="efpip.html#honest" data-k="0"><b>6.36M</b><span>simulated transactions checked · EFPIP</span></a><a class="x15c" href="orgee.html#experiment" data-k="1"><b>p = 0.81</b><span>no significant lift · ORGEE</span></a><a class="x15c" href="pulse.html#optimize" data-k="2"><b>−13%</b><span>lost jobs · PULSE (simulated)</span></a></div><!--/x15orb-->
 <div class="vignette" aria-hidden="true"></div>
 
 <header class="nav">
@@ -1288,7 +1288,7 @@ html.calm #fit .fitp{animation:none}
   <div class="wrap">
     <div class="proof">
       <div class="stat rv" style="--i:0"><b data-count="3" data-rc="Projects|EFPIP · ORGEE · PULSE, Jul–Nov 2026|Each one: SQL warehouse → analysis → dashboard → decision memo|All code public on GitHub" tabindex="0">3</b><span>end-to-end projects in three industries</span></div>
-      <div class="stat rv" style="--i:1"><b data-count="6.36" data-dec="2" data-suffix="M" data-rc="EFPIP · payments|PaySim simulated payments, 6,362,620 rows|Loaded into a SQL Server star schema (1 fact, 5 dimensions)|Row counts reconciled from raw file to fact table" data-sql="efpip_kpi1" tabindex="0">6.36<small>M</small></b><span>payment transactions analyzed</span></div>
+      <div class="stat rv" style="--i:1"><b data-count="6.36" data-dec="2" data-suffix="M" data-rc="EFPIP · payments|PaySim simulated payments, 6,362,620 rows|Loaded into a SQL Server star schema (1 fact, 5 dimensions)|Row counts reconciled from raw file to fact table" data-sql="efpip_kpi1" tabindex="0">6.36<small>M</small></b><span>simulated payment transactions analyzed (PaySim)</span></div>
       <div class="stat rv" style="--i:2"><b data-count="117" data-rc="PULSE · tests|Automated pytest suite on the PULSE pipeline|From a hand-checked toy city to stress scenarios|All 117 passing" tabindex="0">117</b><span>automated tests: data checks, forecast accuracy, optimizer constraints</span></div>
       <div class="stat rv" style="--i:3"><b data-rc="ORGEE · hypotheses|Five growth ideas tested on real orders plus synthetic sessions|Rejected: the rec engine, its lift, channel differences|A/B p = 0.8126; offline Hit Rate@5 0.07% vs 1.07%" tabindex="0">3<small> of </small>5</b><span>growth ideas rejected, and reported honestly</span></div>
     </div>
@@ -1303,7 +1303,7 @@ html.calm #fit .fitp{animation:none}
       <canvas class="me" id="meData" aria-hidden="true" width="900" height="939"></canvas>
       <button type="button" class="dpbtn" id="dpBtn" hidden>▶ See me as data</button><div class="dpn" id="dpn0" aria-hidden="true"><b>16 of 8,213</b><span>EFPIP · what happened</span></div><div class="dpn" id="dpn1" aria-hidden="true"><b>p = 0.81</b><span>ORGEE · why it happened</span></div><div class="dpn" id="dpn2" aria-hidden="true"><b>−13%</b><span>PULSE · what to do<br>(simulated)</span></div><canvas id="dp3" aria-hidden="true"></canvas><div class="dhint" id="dhint">a portrait made of data · tap or hover to see it again</div>
       <canvas id="orbitFront" aria-hidden="true"></canvas>
-      <div class="fchip c1" data-d="-30"><b data-rc="EFPIP · payments|PaySim simulated payments, 6,362,620 rows|Loaded into a SQL Server star schema (1 fact, 5 dimensions)|Row counts reconciled from raw file to fact table" data-sql="efpip_kpi1" tabindex="0">6.36M</b>transactions analyzed</div>
+      <div class="fchip c1" data-d="-30"><b data-rc="EFPIP · payments|PaySim simulated payments, 6,362,620 rows|Loaded into a SQL Server star schema (1 fact, 5 dimensions)|Row counts reconciled from raw file to fact table" data-sql="efpip_kpi1" tabindex="0">6.36M</b>simulated transactions analyzed</div>
       <div class="fchip c2" data-d="40"><b data-rc="ORGEE · exp_001|Two-proportion z-test written in T-SQL|Reproduced exactly in Python (scipy)|Sample ratio check clean: 49,720 vs 49,721" data-sql="orgee_ztest" tabindex="0">p = 0.81</b>no significant lift</div>
       <div class="fchip c3" data-d="-55"><b data-rc="EFPIP · Random Forest|Recall 84.97%, precision 78.47%|After removing 4 leaking balance features|80/20 split, SMOTE on training data only" tabindex="0">85%</b>honest recall</div>
       <div class="fchip c4" data-d="25"><b data-rc="PULSE · OR-Tools|Lost jobs −13% vs the status quo|Replayed on exactly the same customers|Held-out weeks 13–16; profit change +0.06% (range spans zero)" data-sql="pulse_policy" tabindex="0">−13%</b>lost jobs (simulated)</div>
@@ -1359,7 +1359,7 @@ html.calm #fit .fitp{animation:none}
           <pre class="nb" id="nb"></pre>
           <div class="meter"><span>recall</span><div class="tr"><i id="mt"></i></div><b id="mv">85%</b></div>
         </div>
-        <div class="legend"><span><i style="background:#7EA2FF"></i>6.36M transactions</span><span><i style="background:#E6C66E"></i>fraud: the rule caught 16 of 8,213</span></div>
+        <div class="legend"><span><i style="background:#7EA2FF"></i>6.36M simulated (PaySim) transactions</span><span><i style="background:#E6C66E"></i>fraud: the rule caught 16 of 8,213</span></div>
         <div class="meta"><a href="efpip.html">Read the case study →</a><a href="https://github.com/ANTO-ABRAHAM-AJ/Enterprise_FinTech_Payment_Intelligence_Platform" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
     </div></div>
@@ -1381,7 +1381,7 @@ html.calm #fit .fitp{animation:none}
             <div class="row last"><span>Purchase</span><div class="tr"><i style="--i:4" data-w="9.4"></i></div><b>9%</b></div>
           </div>
           <div class="verdict"><span>Recs: lost offline; A/B underpowered</span><b>do not ship</b></div>
-          <p class="x36base">Funnel % = share of all sessions. The A/B rates (2.16%, 2.06%) = share of users shown recommendations.</p>
+          <p class="x36base">Offline Hit Rate@5 0.07% vs 1.07%. Funnel % = share of all sessions. The A/B rates (2.16%, 2.06%) = purchase share in each group (treatment saw personalized recommendations; control saw best-sellers).</p>
         </div>
         <div class="legend"><span><i style="background:#7EA2FF"></i>sessions</span><span><i style="background:#FF7A7A"></i>leaking before cart</span><span><i style="background:#6FD3A0"></i>purchases</span></div>
         <div class="meta"><a href="orgee.html">Read the case study →</a><a href="https://github.com/ANTO-ABRAHAM-AJ/Omnichannel-Retail-Growth-Experimentation-Engine-ORGEE" target="_blank" rel="noopener">GitHub ↗</a></div>
@@ -1505,7 +1505,7 @@ html.calm #fit .fitp{animation:none}
   <section class="block" id="four">
     <div class="wrap">
       <div class="eyebrow rv">Four kinds of analytics</div>
-      <h2 class="rv">Four questions every analyst gets. <em>Answered with real projects.</em></h2>
+      <h2 class="rv">Four questions every analyst gets. <em>Answered with my projects.</em></h2>
       <p class="lead rv">Descriptive, diagnostic, predictive, prescriptive: from what happened to what to do. Each card shows where I did it and the number that proves it.</p>
       <div class="f4rail rv" aria-hidden="true"><i class="f4line"></i><i class="f4fill"></i><i class="f4dot"></i><span>What happened?</span><span>Why?</span><span>What next?</span><span>What to do?</span></div>
       <div class="f4g"><article class="f4c rv" data-k="0" style="--c:#E6C66E;--i:0">
@@ -1656,7 +1656,7 @@ html.calm #fit .fitp{animation:none}
       <div class="eyebrow rv">How I think as an analyst</div>
       <h2 class="words" id="wh">Five principles, <em>each learned the hard way.</em></h2>
       <div class="principles">
-        <div class="pr rv" style="--i:0"><div class="n">01</div><h3>Business before tools</h3><p>Understand the decision before choosing the method.</p><div class="ex">PULSE asked "why are jobs lost?", and the answer was mainly positioning, not more drivers.</div></div>
+        <div class="pr rv" style="--i:0"><div class="n">01</div><h3>Business before tools</h3><p>Understand the decision before choosing the method.</p><div class="ex">PULSE asked "why are jobs lost?", and the answer was mainly a positioning problem (22% of lost jobs were a true shortage).</div></div>
         <div class="pr rv" style="--i:1"><div class="n">02</div><h3>Evidence before conclusions</h3><p>A result that looks too good is a bug until proven otherwise.</p><div class="ex">EFPIP's 99% came from a simulator quirk. The honest number was 85%.</div></div>
         <div class="pr rv" style="--i:2"><div class="n">03</div><h3>A failed test is still a finding</h3><p>Negative results deserve the same clarity as wins.</p><div class="ex">ORGEE's personalization lost offline (Hit Rate@5 0.07% vs 1.07%), and the A/B test was underpowered. Verdict: do not ship.</div></div>
         <div class="pr rv" style="--i:3"><div class="n">04</div><h3>Decisions over dashboards</h3><p>Every analysis should end in an action.</p><div class="ex">Partner bonuses cost ₹43–55 per extra job, so use them only for surges.</div></div>
@@ -1789,9 +1789,9 @@ html.calm #fit .fitp{animation:none}
     <div class="timer"><i id="qtimer"></i></div>
     <div class="timer-l"><span>Everything you need, in 30 seconds</span><span id="qsec">30s</span></div>
     <div class="qv-grid">
-      <div class="qv-p"><div class="tg">FinTech · fraud</div><h4>EFPIP</h4><div class="big">85% recall</div><p>Fraud model on 6.36M transactions. Caught leakage that inflated recall to 99% and reported the honest number.</p></div>
-      <div class="qv-p"><div class="tg">E-commerce · growth</div><h4>ORGEE</h4><div class="big">3 of 5 rejected</div><p>Tested five growth ideas on 99,441 real Olist orders plus synthetic sessions. Personalization lost offline and showed no A/B lift, so it was not shipped.</p></div>
-      <div class="qv-p"><div class="tg">Mobility · marketplace</div><h4>PULSE</h4><div class="big">−13% lost jobs</div><p>72% of lost jobs traced to partner positioning. OR-Tools repositioning plus a forecast with 31% lower error. Simulated city; contribution unchanged (+0.06%, 95% range spans zero).</p></div>
+      <div class="qv-p"><div class="tg">FinTech · fraud</div><h4>EFPIP</h4><div class="big">85% recall</div><p>Fraud model on 6.36M simulated (PaySim) transactions. Caught leakage that inflated recall to 99% and reported the honest number.</p></div>
+      <div class="qv-p"><div class="tg">E-commerce · growth</div><h4>ORGEE</h4><div class="big">3 of 5 rejected</div><p>Tested five growth ideas on 99,441 real Olist orders plus synthetic sessions. Personalization not shipped: offline Hit Rate@5 0.07% vs 1.07%; A/B underpowered.</p></div>
+      <div class="qv-p"><div class="tg">Mobility · marketplace</div><h4>PULSE</h4><div class="big">−13% lost jobs</div><p>72% of lost jobs traced to partner positioning. OR-Tools repositioning plus a forecast with 31% lower error. Simulated city; no measurable change in contribution (+0.06%, 95% range spans zero).</p></div>
     </div>
     <div class="qv-row">
       <div><h5>Skills I can show you proof of</h5><div class="chips"><span>SQL Server · T-SQL</span><span>Power BI · DAX</span><span>Python · pandas</span><span>A/B testing</span><span>Hypothesis testing</span><span>KPI trees</span><span>Funnels &amp; cohorts</span><span>RFM / CLV</span><span>Forecasting</span><span>OR-Tools</span><span>SHAP</span><span>Excel</span><span>Requirements · user stories</span></div><p class="x32also">Also trained in: Tableau (no public project yet)</p></div>
@@ -2440,7 +2440,7 @@ ORDER BY area_type, rank_in_type;`},
         <div class="r"><span>Existing rule</span><div class="tr"><i style="background:var(--red)" data-w="0.2"></i></div><b>0.2%</b></div>
         <div class="r"><span>You</span><div class="tr"><i style="background:linear-gradient(90deg,var(--mantle),var(--sky))" data-w="${pct.toFixed(1)}"></i></div><b>${pct.toFixed(0)}%</b></div>
         <div class="r"><span>Random Forest</span><div class="tr"><i style="background:var(--gold)" data-w="85"></i></div><b>85%</b></div></div>
-        <p class="gmeta">You caught ${caught} of ${fr.length} frauds, with ${fa} false alarm${fa===1?'':'s'}${flagged?` (precision ${prec.toFixed(0)}%)`:''}. The model does this on 6.36M payments, every second, and explains each decision with SHAP.</p>
+        <p class="gmeta">You caught ${caught} of ${fr.length} frauds, with ${fa} false alarm${fa===1?'':'s'}${flagged?` (precision ${prec.toFixed(0)}%)`:''}. My model, tested on 1.27M held-out simulated payments, catches 85% at 78% precision and explains its decisions with SHAP.</p>
         <button class="btn primary" type="button" id="gAgain">Play again</button> <a class="btn ghost" href="efpip.html">See how the model works →</a>`;
       requestAnimationFrame(()=>res.querySelectorAll('.tr i').forEach(i=>i.style.width=Math.max(.6,+i.dataset.w)+'%'));
       $('gAgain').onclick=startGame; }
