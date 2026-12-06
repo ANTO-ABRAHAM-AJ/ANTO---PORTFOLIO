@@ -806,7 +806,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
       <h2 class="rv">A plan fixed before looking. <em>A result I didn't want.</em></h2>
       <p class="lead rv">Test exp_001 compared a best-sellers list (control) with personalized recommendations (treatment). The steps and the decision rule were written down before reading a single result.</p>
       <div class="steps">
-        <div class="step rv"><div class="n">Step 1</div><h3>Sample ratio check</h3><p>A chi-square test on the 49,720 / 49,721 assigned users confirmed the split was clean before any result was read.</p><div class="big" style="color:var(--green)">✓ clean</div></div>
+        <div class="step rv"><div class="n">Step 1</div><h3>Sample ratio check</h3><p>A chi-square test on the 49,720 / 49,721 assigned customer IDs (Olist issues one per order, so the 99,441 total equals the order count) confirmed the split was clean before any result was read.</p><div class="big" style="color:var(--green)">✓ clean</div></div>
         <div class="step rv" style="--i:1"><div class="n">Step 2</div><h3>Significance test</h3><p>A two-proportion z-test written by hand in T-SQL, then reproduced exactly in Python with scipy.</p><div class="big">p = 0.8126</div></div>
         <div class="step rv" style="--i:2"><div class="n">Step 3</div><h3>Decision</h3><p>No significant difference; treatment was slightly below control. Offline, on 14,490 customers, the engine's Hit Rate@5 was 0.07% vs 1.07% for best-sellers.</p><div class="big" style="color:var(--red)">Do not ship</div></div>
       </div>
