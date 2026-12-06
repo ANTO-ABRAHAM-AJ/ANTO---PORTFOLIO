@@ -556,6 +556,44 @@ body.ready .socials .x24i *{animation:x24draw 1s cubic-bezier(.4,0,.2,1) both;an
 html.calm .x24i *,html.calm .socials a::after{animation:none!important}
 @media (prefers-reduced-motion:reduce){.x24i *,.socials a::after{animation:none!important}.x24i{transition:none}}
 </style><style id="x50css">@media (min-width:981px){.gallery{grid-template-columns:1fr 1fr}}.gallery .shot.big{grid-column:1/-1;grid-row:auto}.gallery .shot:not(.big) img{aspect-ratio:16/11;object-fit:cover;object-position:top}</style>
+<style id="x58css">
+#wherefraud .wf-card{margin-top:28px;background:var(--panel,#0E1530);border:1px solid var(--line,rgba(126,162,255,.18));border-radius:22px;padding:26px 26px 18px}
+.wf-svg{display:block;width:100%;height:auto;overflow:visible}
+.wf-narrow{display:none}
+.wf-hd{font:600 12px var(--mono,ui-monospace,monospace);letter-spacing:.06em;fill:var(--sky,#7EA2FF);text-anchor:middle}
+.wf-hd.red{fill:#FF9A9A}
+.wf-seg{fill:#5F7BC8}.wf-seg.hot{fill:#9DB6FF}.wf-seg.red{fill:#FF7A7A}
+.wf-rb{transition:opacity .35s ease}
+.wf-mid{fill:none;stroke:none}
+.wf-lab{font:500 13px var(--body,system-ui);fill:var(--ink,#EAEEF8);text-anchor:end;transition:opacity .35s ease}
+.wf-lab.r{text-anchor:start}.wf-lab.z{fill:var(--muted,#9AA4C0);font-size:12px}
+.wf-k{font-family:var(--mono,ui-monospace,monospace);font-size:.92em;fill:var(--muted,#9AA4C0)}
+.wf-zero{fill:none;stroke:var(--muted,#9AA4C0);stroke-width:1.4}
+.wf-dots circle{fill:#FF9A9A}
+.wf-svg.focus .wf-rb:not(.on),.wf-svg.focus .wf-lab:not(.on):not(.z){opacity:.18}
+.wf-svg.focus .wf-rb.zero.on{opacity:1;fill:rgba(126,162,255,.45)}
+.wf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.wf-chip{font:500 12.5px var(--mono,ui-monospace,monospace);color:var(--ink);background:transparent;border:1px solid var(--line,rgba(126,162,255,.25));border-radius:999px;padding:6px 12px;cursor:pointer}
+.wf-chip.hot{border-color:rgba(255,122,122,.55)}
+.wf-chip[aria-pressed="true"]{background:rgba(230,198,110,.12);border-color:var(--gold)}
+.wf-info{margin:12px 0 0;min-height:1.6em;color:var(--ink);font-size:14.5px}
+.wf-info b{color:var(--gold);font-weight:600}
+.wf-sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.wf-take{margin:14px 0 10px;color:var(--muted);font-size:15px;line-height:1.6}.wf-take b{color:var(--ink)}
+.wf-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted);line-height:1.5}
+.wf-foot a{color:var(--sky,#7EA2FF)}
+.wf-again{font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line,rgba(126,162,255,.25));border-radius:999px;padding:6px 14px;cursor:pointer}
+.wf-again:hover,.wf-chip:hover{border-color:var(--gold)}
+@media (max-width:760px){.wf-wide{display:none}.wf-narrow{display:block}#wherefraud .wf-card{padding:18px 14px 14px}.wf-lab{font-size:11.5px}.wf-hd{font-size:11px}}
+.wf-clip{transform-box:fill-box;transform-origin:0 50%}
+.wf-arm .wf-clip{transform:scaleX(0)}
+.wf-arm .wf-seg{transform:scaleY(0);opacity:0}
+.wf-run .wf-clip{transition:transform 1.6s cubic-bezier(.4,0,.2,1) .7s;transform:none}
+.wf-run .wf-seg{transition:transform .6s ease calc(var(--i,0)*.1s),opacity .4s ease calc(var(--i,0)*.1s);transform:none;opacity:1}
+.wf-arm .wf-seg.red,.wf-arm .wf-lab.r,.wf-arm .wf-zero{opacity:0}
+.wf-run .wf-seg.red,.wf-run .wf-lab.r,.wf-run .wf-zero{transition:opacity .5s ease 2.2s;opacity:1}
+.wf-seg{transform-box:fill-box;transform-origin:center}
+</style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -670,6 +708,87 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
         </div>
       </div>
       <div class="callout rv"><span style="font-size:22px">◆</span><div><b>Finding 3: fraud is high-value.</b> The average fraud is 1.47 million and the largest reach 10 million each (simulated currency units), which is why the first recommendation is to monitor high-value TRANSFER and CASH_OUT payments.</div></div>
+    </div>
+  </section>
+
+  <section id="wherefraud">
+    <div class="wrap">
+      <div class="eyebrow rv">02b · Where the fraud lives</div>
+      <h2 class="rv">8% of payments. <em>Half of all fraud.</em></h2>
+      <p class="lead rv">Each band carries one transaction type from its share of all payments (left) to its share of all frauds (right). Three types carry no fraud at all, and TRANSFER, a small type, carries half of it.</p>
+      <div class="wf-card rv" id="wfCard">
+        <div class="wf-wide"><svg class="wf-svg" viewBox="0 0 1000 470" role="img" aria-labelledby="wf-t wf-d">
+<title id="wf-t">Where the fraud lives: payments by type versus frauds by type</title>
+<desc id="wf-d">Left: all 6,362,620 payments split by type. Right: all 8,213 frauds split by type. CASH_OUT is 35.2% of payments and 50.1% of fraud. TRANSFER is 8.4% of payments and 49.9% of fraud. PAYMENT (33.8%), CASH_IN (22.0%) and DEBIT (0.7%) have no fraud.</desc>
+<defs><linearGradient id="wfg" x1="0" x2="1"><stop offset="0" stop-color="#7EA2FF" stop-opacity=".55"/><stop offset="1" stop-color="#FF7A7A" stop-opacity=".8"/></linearGradient><linearGradient id="wfz" x1="0" x2="1"><stop offset="0" stop-color="#7EA2FF" stop-opacity=".32"/><stop offset=".85" stop-color="#7EA2FF" stop-opacity="0"/></linearGradient><clipPath id="wfc"><rect class="wf-clip" x="0" y="0" width="1000" height="470"/></clipPath></defs>
+<text class="wf-hd" x="198.0" y="40">All payments · 6,362,620</text>
+<text class="wf-hd red" x="738.0" y="40">All frauds · 8,213</text>
+<g clip-path="url(#wfc)">
+<path class="wf-rb hot" data-k="CASH_OUT" d="M206 56.0 C468.0 56.0 468.0 56.0 730 56.0 L730 191.0 C468.0 191.0 468.0 179.1 206 179.1 Z" fill="url(#wfg)"/>
+<path class="wf-mid" id="wfm0" d="M206 117.5 C468.0 117.5 468.0 123.5 730 123.5"/>
+<path class="wf-rb hot" data-k="TRANSFER" d="M206 185.1 C468.0 185.1 468.0 197.0 730 197.0 L730 331.3 C468.0 331.3 468.0 214.4 206 214.4 Z" fill="url(#wfg)"/>
+<path class="wf-mid" id="wfm1" d="M206 199.7 C468.0 199.7 468.0 264.1 730 264.1"/>
+<path class="wf-rb zero" data-k="PAYMENT" d="M206 220.4 C468.0 220.4 468.0 357.3 730 357.3 L730 357.3 C468.0 357.3 468.0 338.7 206 338.7 Z" fill="url(#wfz)"/>
+<path class="wf-rb zero" data-k="CASH_IN" d="M206 344.7 C468.0 344.7 468.0 357.3 730 357.3 L730 357.3 C468.0 357.3 468.0 421.7 206 421.7 Z" fill="url(#wfz)"/>
+<path class="wf-rb zero" data-k="DEBIT" d="M206 427.7 C468.0 427.7 468.0 357.3 730 357.3 L730 357.3 C468.0 357.3 468.0 430.0 206 430.0 Z" fill="url(#wfz)"/>
+</g>
+<rect class="wf-seg hot" data-k="CASH_OUT" style="--i:0" x="190" y="56.0" width="16" height="123.1" rx="3"/>
+<text class="wf-lab" data-k="CASH_OUT" x="180" y="122.2"><tspan class="wf-k">CASH_OUT</tspan> 35.2%</text>
+<rect class="wf-seg hot" data-k="TRANSFER" style="--i:1" x="190" y="185.1" width="16" height="29.3" rx="3"/>
+<text class="wf-lab" data-k="TRANSFER" x="180" y="204.4"><tspan class="wf-k">TRANSFER</tspan> 8.4%</text>
+<rect class="wf-seg" data-k="PAYMENT" style="--i:2" x="190" y="220.4" width="16" height="118.4" rx="3"/>
+<text class="wf-lab" data-k="PAYMENT" x="180" y="284.3"><tspan class="wf-k">PAYMENT</tspan> 33.8%</text>
+<rect class="wf-seg" data-k="CASH_IN" style="--i:3" x="190" y="344.7" width="16" height="77.0" rx="3"/>
+<text class="wf-lab" data-k="CASH_IN" x="180" y="387.9"><tspan class="wf-k">CASH_IN</tspan> 22.0%</text>
+<rect class="wf-seg" data-k="DEBIT" style="--i:4" x="190" y="427.7" width="16" height="2.3" rx="3"/>
+<text class="wf-lab" data-k="DEBIT" x="180" y="441.7"><tspan class="wf-k">DEBIT</tspan> 0.7%</text>
+<rect class="wf-seg red" data-k="CASH_OUT" x="730" y="56.0" width="16" height="135.0" rx="3"/>
+<text class="wf-lab r" data-k="CASH_OUT" x="756" y="128.2"><tspan class="wf-k">CASH_OUT</tspan> 50.1%</text>
+<rect class="wf-seg red" data-k="TRANSFER" x="730" y="197.0" width="16" height="134.3" rx="3"/>
+<text class="wf-lab r" data-k="TRANSFER" x="756" y="268.8"><tspan class="wf-k">TRANSFER</tspan> 49.9%</text>
+<circle class="wf-zero" cx="738.0" cy="357.28" r="3.5"/>
+<text class="wf-lab r z" x="756" y="362.0">PAYMENT, CASH_IN, DEBIT: 0 frauds</text>
+<g class="wf-dots"></g>
+</svg></div>
+        <div class="wf-narrow"><svg class="wf-svg" viewBox="0 0 360 540" role="img" aria-labelledby="wf-tn wf-dn">
+<title id="wf-tn">Where the fraud lives: payments by type versus frauds by type</title>
+<desc id="wf-dn">Left: all 6,362,620 payments split by type. Right: all 8,213 frauds split by type. CASH_OUT is 35.2% of payments and 50.1% of fraud. TRANSFER is 8.4% of payments and 49.9% of fraud. PAYMENT (33.8%), CASH_IN (22.0%) and DEBIT (0.7%) have no fraud.</desc>
+<defs><linearGradient id="wfgn" x1="0" x2="1"><stop offset="0" stop-color="#7EA2FF" stop-opacity=".55"/><stop offset="1" stop-color="#FF7A7A" stop-opacity=".8"/></linearGradient><linearGradient id="wfzn" x1="0" x2="1"><stop offset="0" stop-color="#7EA2FF" stop-opacity=".32"/><stop offset=".85" stop-color="#7EA2FF" stop-opacity="0"/></linearGradient><clipPath id="wfcn"><rect class="wf-clip" x="0" y="0" width="360" height="540"/></clipPath></defs>
+<text class="wf-hd" x="110.0" y="32">Payments<tspan x="110.0" dy="14">6,362,620</tspan></text>
+<text class="wf-hd red" x="234.0" y="32">Frauds<tspan x="234.0" dy="14">8,213</tspan></text>
+<g clip-path="url(#wfcn)">
+<path class="wf-rb hot" data-k="CASH_OUT" d="M116 62.0 C172.0 62.0 172.0 62.0 228 62.0 L228 220.0 C172.0 220.0 172.0 207.6 116 207.6 Z" fill="url(#wfgn)"/>
+<path class="wf-mid" id="wfmn0" d="M116 134.8 C172.0 134.8 172.0 141.0 228 141.0"/>
+<path class="wf-rb hot" data-k="TRANSFER" d="M116 213.6 C172.0 213.6 172.0 226.0 228 226.0 L228 383.4 C172.0 383.4 172.0 248.3 116 248.3 Z" fill="url(#wfgn)"/>
+<path class="wf-mid" id="wfmn1" d="M116 230.9 C172.0 230.9 172.0 304.7 228 304.7"/>
+<path class="wf-rb zero" data-k="PAYMENT" d="M116 254.3 C172.0 254.3 172.0 409.4 228 409.4 L228 409.4 C172.0 409.4 172.0 394.3 116 394.3 Z" fill="url(#wfzn)"/>
+<path class="wf-rb zero" data-k="CASH_IN" d="M116 400.3 C172.0 400.3 172.0 409.4 228 409.4 L228 409.4 C172.0 409.4 172.0 491.3 116 491.3 Z" fill="url(#wfzn)"/>
+<path class="wf-rb zero" data-k="DEBIT" d="M116 497.3 C172.0 497.3 172.0 409.4 228 409.4 L228 409.4 C172.0 409.4 172.0 500.0 116 500.0 Z" fill="url(#wfzn)"/>
+</g>
+<rect class="wf-seg hot" data-k="CASH_OUT" style="--i:0" x="104" y="62.0" width="12" height="145.6" rx="3"/>
+<text class="wf-lab" data-k="CASH_OUT" x="94" y="138.9"><tspan class="wf-k">CASH_OUT</tspan> 35.2%</text>
+<rect class="wf-seg hot" data-k="TRANSFER" style="--i:1" x="104" y="213.6" width="12" height="34.7" rx="3"/>
+<text class="wf-lab" data-k="TRANSFER" x="94" y="235.1"><tspan class="wf-k">TRANSFER</tspan> 8.4%</text>
+<rect class="wf-seg" data-k="PAYMENT" style="--i:2" x="104" y="254.3" width="12" height="140.0" rx="3"/>
+<text class="wf-lab" data-k="PAYMENT" x="94" y="328.4"><tspan class="wf-k">PAYMENT</tspan> 33.8%</text>
+<rect class="wf-seg" data-k="CASH_IN" style="--i:3" x="104" y="400.3" width="12" height="91.0" rx="3"/>
+<text class="wf-lab" data-k="CASH_IN" x="94" y="449.9"><tspan class="wf-k">CASH_IN</tspan> 22.0%</text>
+<rect class="wf-seg" data-k="DEBIT" style="--i:4" x="104" y="497.3" width="12" height="2.7" rx="3"/>
+<text class="wf-lab" data-k="DEBIT" x="94" y="510.3"><tspan class="wf-k">DEBIT</tspan> 0.7%</text>
+<rect class="wf-seg red" data-k="CASH_OUT" x="228" y="62.0" width="12" height="158.0" rx="3"/>
+<text class="wf-lab r" data-k="CASH_OUT" x="250" y="145.2"><tspan class="wf-k">CASH_OUT</tspan> 50.1%</text>
+<rect class="wf-seg red" data-k="TRANSFER" x="228" y="226.0" width="12" height="157.3" rx="3"/>
+<text class="wf-lab r" data-k="TRANSFER" x="250" y="308.8"><tspan class="wf-k">TRANSFER</tspan> 49.9%</text>
+<circle class="wf-zero" cx="234.0" cy="409.36" r="3.5"/>
+<text class="wf-lab r z" x="250" y="413.5">others: 0</text>
+<g class="wf-dots"></g>
+</svg></div>
+        <div class="wf-chips" role="group" aria-label="Highlight a transaction type"><button type="button" class="wf-chip hot" data-k="CASH_OUT" aria-pressed="false">CASH_OUT</button><button type="button" class="wf-chip hot" data-k="TRANSFER" aria-pressed="false">TRANSFER</button><button type="button" class="wf-chip" data-k="PAYMENT" aria-pressed="false">PAYMENT</button><button type="button" class="wf-chip" data-k="CASH_IN" aria-pressed="false">CASH_IN</button><button type="button" class="wf-chip" data-k="DEBIT" aria-pressed="false">DEBIT</button></div>
+        <p class="wf-info" id="wfInfo" aria-live="polite">Pick a type to see its numbers.</p>
+        <table class="wf-sr"><caption>Payments and frauds by transaction type (PaySim, simulated)</caption><thead><tr><th scope="col">Type</th><th scope="col">Payments</th><th scope="col">Share of payments</th><th scope="col">Frauds</th><th scope="col">Share of fraud</th></tr></thead><tbody><tr><th scope="row">CASH_OUT</th><td>2,237,500</td><td>35.2%</td><td>4,116</td><td>50.1%</td></tr><tr><th scope="row">TRANSFER</th><td>532,909</td><td>8.4%</td><td>4,097</td><td>49.9%</td></tr><tr><th scope="row">PAYMENT</th><td>2,151,495</td><td>33.8%</td><td>0</td><td>0.0%</td></tr><tr><th scope="row">CASH_IN</th><td>1,399,284</td><td>22.0%</td><td>0</td><td>0.0%</td></tr><tr><th scope="row">DEBIT</th><td>41,432</td><td>0.7%</td><td>0</td><td>0.0%</td></tr></tbody></table>
+        <p class="wf-take"><b>So the model starts narrow.</b> About 1 in 130 transfers is fraud (0.77%), against 1 in 544 cash-outs (0.18%). Payments, cash-ins and debits: none. That is why monitoring starts with TRANSFER and CASH_OUT.</p>
+        <div class="wf-foot"><button type="button" class="wf-again" id="wfAgain">↻ Play it again</button><span>PaySim simulated payments. Counts from my exploratory analysis (pandas). <a href="https://github.com/ANTO-ABRAHAM-AJ/Enterprise_FinTech_Payment_Intelligence_Platform/blob/main/04_Machine_Learning/notebooks/02_Exploratory_Data_Analysis.ipynb" target="_blank" rel="noopener">Source: EFPIP data exploration notebook ↗</a></span></div>
+      </div>
     </div>
   </section>
 
@@ -1080,5 +1199,59 @@ root.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>show
     if(n!==last){ dots.forEach((c,k)=>c.classList.toggle('on',k<n)); last=n; } }
   lay(); upd(); addEventListener('scroll',upd,{passive:true}); addEventListener('resize',()=>{ lay(); upd(); }); addEventListener('load',()=>{ lay(); upd(); });
 })();
-</script><script id="x24js">(()=>{const S={"card": "<rect pathLength=\"1\" x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2.5\"/><circle pathLength=\"1\" cx=\"9\" cy=\"11\" r=\"2\"/><path pathLength=\"1\" d=\"M6.3 16c.6-1.3 1.6-2 2.7-2s2.1.7 2.7 2M14 10h4M14 13.5h4\"/>", "audit": "<circle pathLength=\"1\" cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path pathLength=\"1\" d=\"m15 15 5.5 5.5M8 10.6l1.8 1.8 3.2-3.3\"/>"};const add=()=>{document.querySelectorAll("footer a,footer button,#contact .actions a,#contact .actions button").forEach(el=>{if(el.querySelector(".x24i"))return;const t=el.textContent.trim();const k=/^audit-my-numbers/.test(t)?"audit":/^Save my contact/.test(t)?"card":null;if(!k)return;el.insertAdjacentHTML("afterbegin",'<svg class="x24i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+S[k]+'</svg>');});};addEventListener("load",()=>{add();setTimeout(add,1500);});})();</script></body>
+</script><script id="x24js">(()=>{const S={"card": "<rect pathLength=\"1\" x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2.5\"/><circle pathLength=\"1\" cx=\"9\" cy=\"11\" r=\"2\"/><path pathLength=\"1\" d=\"M6.3 16c.6-1.3 1.6-2 2.7-2s2.1.7 2.7 2M14 10h4M14 13.5h4\"/>", "audit": "<circle pathLength=\"1\" cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path pathLength=\"1\" d=\"m15 15 5.5 5.5M8 10.6l1.8 1.8 3.2-3.3\"/>"};const add=()=>{document.querySelectorAll("footer a,footer button,#contact .actions a,#contact .actions button").forEach(el=>{if(el.querySelector(".x24i"))return;const t=el.textContent.trim();const k=/^audit-my-numbers/.test(t)?"audit":/^Save my contact/.test(t)?"card":null;if(!k)return;el.insertAdjacentHTML("afterbegin",'<svg class="x24i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+S[k]+'</svg>');});};addEventListener("load",()=>{add();setTimeout(add,1500);});})();</script><script id="x58js">
+(()=>{const card=document.getElementById('wfCard'); if(!card) return;
+ const D={CASH_OUT:[2237500,4116],TRANSFER:[532909,4097],PAYMENT:[2151495,0],CASH_IN:[1399284,0],DEBIT:[41432,0]};
+ const NP=6362620, NF=8213;
+ const still=()=>document.documentElement.classList.contains('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const svgs=[...card.querySelectorAll('.wf-svg')];
+ const info=document.getElementById('wfInfo');
+ const chips=[...card.querySelectorAll('.wf-chip')];
+ const f1=n=>n.toLocaleString('en-US');
+ let cur=null;
+ function pick(k){
+   cur=(cur===k)?null:k;
+   chips.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k===cur)));
+   svgs.forEach(sv=>{ sv.classList.toggle('focus',!!cur);
+     sv.querySelectorAll('[data-k]').forEach(el=>el.classList.toggle('on',el.dataset.k===cur)); });
+   if(!cur){ info.textContent='Pick a type to see its numbers.'; return; }
+   const [n,f]=D[cur]; const ps=(n/NP*100).toFixed(1), fs=(f/NF*100).toFixed(1);
+   info.innerHTML=f?`<b>${cur}</b>: ${f1(n)} payments (${ps}% of all) · ${f1(f)} frauds (${fs}% of all fraud) · about 1 in ${Math.round(n/f)} is fraud`
+                   :`<b>${cur}</b>: ${f1(n)} payments (${ps}% of all) · 0 frauds`;
+ }
+ chips.forEach(c=>c.addEventListener('click',()=>pick(c.dataset.k)));
+ svgs.forEach(sv=>sv.querySelectorAll('.wf-rb,.wf-seg,.wf-lab[data-k]').forEach(el=>{ el.style.cursor='pointer'; el.addEventListener('click',()=>pick(el.dataset.k)); }));
+ let raf=0, t0=0;
+ function dots(){
+   cancelAnimationFrame(raf);
+   const sets=svgs.filter(sv=>sv.getBoundingClientRect().width>0).map(sv=>{
+     const g=sv.querySelector('.wf-dots'); g.innerHTML='';
+     const paths=[...sv.querySelectorAll('.wf-mid')];
+     const ds=[]; paths.forEach((pth,pi)=>{ const L=pth.getTotalLength();
+       for(let j=0;j<9;j++){ const c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('r',sv.closest('.wf-narrow')?2.2:3); g.appendChild(c);
+         ds.push({c,pth,L,off:j/9+pi*.055,sp:.13}); } });
+     return ds; });
+   t0=performance.now();
+   const step=now=>{ const t=(now-t0)/1000; const fade=t<6?1:Math.max(0,1-(t-6)/1.2);
+     sets.forEach(ds=>ds.forEach(d=>{ const u=(d.off+t*d.sp)%1; const pt=d.pth.getPointAtLength(u*d.L);
+       d.c.setAttribute('cx',pt.x); d.c.setAttribute('cy',pt.y); d.c.setAttribute('opacity',(Math.sin(u*Math.PI)*.9*fade).toFixed(2)); }));
+     if(fade>0) raf=requestAnimationFrame(step); else sets.forEach(ds=>ds.forEach(d=>d.c.remove())); };
+   raf=requestAnimationFrame(step);
+ }
+ let tm=0;
+ function play(){
+   clearTimeout(tm); cancelAnimationFrame(raf); card.querySelectorAll('.wf-dots').forEach(g=>g.innerHTML='');
+   card.classList.remove('wf-run','wf-arm');
+   if(still()) return;
+   card.classList.add('wf-arm'); void card.offsetWidth; card.classList.add('wf-run');
+   tm=setTimeout(dots,2300);
+ }
+ let seen=false;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!seen){ seen=true; play(); io.disconnect(); } }),{threshold:.35});
+ io.observe(card);
+ document.getElementById('wfAgain').addEventListener('click',play);
+ document.addEventListener('visibilitychange',()=>{ if(document.hidden) cancelAnimationFrame(raf); });
+})();
+</script>
+</body>
 </html>

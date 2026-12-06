@@ -657,6 +657,25 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
 .kt-n,.kt-f,.kt-op,.kt-leak,.kt-tag{transform-box:fill-box}
 </style>
 <style id="x50css">@media (min-width:981px){.gallery{grid-template-columns:1fr 1fr}}.gallery .shot.big{grid-column:1/-1;grid-row:auto}.gallery .shot:not(.big) img{aspect-ratio:16/11;object-fit:cover;object-position:top}</style>
+<style id="x59css">
+#testsize .ts-card{margin-top:28px;background:var(--panel,#0E1530);border:1px solid var(--line,rgba(126,162,255,.18));border-radius:22px;padding:22px 26px 18px}
+.ts-steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.ts-step{font:500 13px var(--body,system-ui);color:var(--ink);background:transparent;border:1px solid var(--line,rgba(126,162,255,.25));border-radius:999px;padding:7px 14px;cursor:pointer}
+.ts-step[aria-pressed="true"]{background:rgba(230,198,110,.12);border-color:var(--gold)}
+.ts-step:hover,.ts-again:hover{border-color:var(--gold)}
+.ts-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ts-pan{margin:0}
+.ts-pan figcaption{font-size:14px;color:var(--muted);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.ts-pan figcaption b{color:var(--ink);font-weight:600}
+.ts-c{font:500 12.5px var(--mono,ui-monospace,monospace);color:var(--gold);margin-left:auto}
+.ts-cv{display:block;width:100%;aspect-ratio:1/0.9}
+.ts-say{margin:14px 0 0;min-height:1.6em;color:var(--ink);font-size:15px}
+.ts-take{margin:12px 0 10px;color:var(--muted);font-size:15px;line-height:1.6}.ts-take b{color:var(--ink)}
+.ts-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted);line-height:1.5}
+.ts-foot a{color:var(--sky,#7EA2FF)}
+.ts-again{font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line,rgba(126,162,255,.25));border-radius:999px;padding:6px 14px;cursor:pointer}
+@media (max-width:760px){.ts-grid{grid-template-columns:1fr;gap:18px}#testsize .ts-card{padding:18px 14px 14px}}
+</style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -821,6 +840,27 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
             <p style="color:var(--muted);margin:0"><b style="color:var(--ink)">The honest caveat.</b> Only about 2,200 users (Olist customer IDs) per group actually reached the recommendation slot (best-sellers for control, personalized for treatment): 2,223 of 49,720 assigned in control (4.47%) and 2,188 of 49,721 in treatment (4.40%), and outcomes were measured on them. Reach was almost identical in the two groups, so restricting to them favors neither side. So the A/B rates (control 48 of 2,223 = 2.16%, treatment 45 of 2,188 = 2.06%) are purchase conversion among those users, a different base from the funnel's 9.48%, which counts purchases across all 500,000 sessions. With that sample, this test could only reliably detect a lift of 1.23 points or more. It shows <i>no evidence that personalization helps</i>, which is not the same as proving it has no effect. Detecting a realistic 10% relative lift would need about 75,000 users per group (2.16% baseline, 80% power, α = 0.05, two-sided). With about 2,200 users per group the A/B test was underpowered, so on its own it is inconclusive. The A/B data is synthetic, and the generator used the same click and purchase rates for both groups, so there was no true difference to find: the test recovered the designed no-effect, which shows the pipeline doesn't produce false positives (sample ratio check, z-test, confidence interval), and the do-not-ship call rests on the offline result (Hit Rate@5 0.07% vs 1.07%, scored on real Olist purchases by 14,490 customers).</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testsize">
+    <div class="wrap">
+      <div class="eyebrow rv">03b · How big the test was</div>
+      <h2 class="rv">48 buyers against 45. <em>Too few to tell.</em></h2>
+      <p class="lead rv">Each dot is one user who reached the recommendation slot, and the gold ones bought. Then the view zooms out to the number of users a fair test would have needed.</p>
+      <div class="ts-card rv" id="tsCard">
+        <div class="ts-steps" role="group" aria-label="Choose a view">
+          <button type="button" class="ts-step" data-st="1" aria-pressed="true">① The test I had</button>
+          <button type="button" class="ts-step" data-st="2" aria-pressed="false">② The test it needed</button>
+        </div>
+        <div class="ts-grid">
+          <figure class="ts-pan"><figcaption><b>Control</b> · best-sellers<span class="ts-c" data-g="0">48 of 2,223 bought · 2.16%</span></figcaption><canvas class="ts-cv" data-g="0" role="img" aria-label="Control group: 2,223 users, 48 bought"></canvas></figure>
+          <figure class="ts-pan"><figcaption><b>Treatment</b> · personalized<span class="ts-c" data-g="1">45 of 2,188 bought · 2.06%</span></figcaption><canvas class="ts-cv" data-g="1" role="img" aria-label="Treatment group: 2,188 users, 45 bought"></canvas></figure>
+        </div>
+        <p class="ts-say" id="tsSay" aria-live="polite">Three purchases apart. At this size, a gap like that is well within chance.</p>
+        <p class="ts-take"><b>The test had about 3% of the users it needed</b> (about 2,200 of ~75,000 per group to detect a 10% lift). So I didn't read the A/B result as a verdict. The offline test on real Olist purchases decides: Hit Rate@5 0.07% for the engine vs 1.07% for best-sellers.</p>
+        <div class="ts-foot"><button type="button" class="ts-again" id="tsAgain">↻ Play it again</button><span>Counts from experiment exp_001 (synthetic sessions); dot positions are illustrative. Sample size: 2.16% baseline, 10% relative lift, 80% power, α = 0.05, two-sided. <a href="https://github.com/ANTO-ABRAHAM-AJ/Omnichannel-Retail-Growth-Experimentation-Engine-ORGEE/blob/main/08_Experimentation/04_Experiment_Metrics_Results.md" target="_blank" rel="noopener">Source: ORGEE Phase 8 metrics ↗</a></span></div>
       </div>
     </div>
   </section>
@@ -1119,6 +1159,74 @@ g.querySelector('.gbtn').addEventListener('click',()=>{g.classList.add('done');i
  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!seen){ seen=true; play(); io.disconnect(); } }),{threshold:.35});
  io.observe(card);
  document.getElementById('ktAgain').addEventListener('click',play);
+})();
+</script>
+<script id="x59js">
+(()=>{const card=document.getElementById('tsCard'); if(!card) return;
+ const G=[{n:2223,b:48},{n:2188,b:45}], NEED=75000, C1=50, C2=300, R2=250;
+ const still=()=>document.documentElement.classList.contains('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const cvs=[...card.querySelectorAll('.ts-cv')], say=document.getElementById('tsSay'), caps=[...card.querySelectorAll('.ts-c')];
+ const steps=[...card.querySelectorAll('.ts-step')];
+ // deterministic buyer positions (illustrative)
+ function rng(seed){ let a=seed>>>0; return ()=>{ a=(a+0x6D2B79F5)>>>0; let t=a; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
+ const buy=G.map((g,gi)=>{ const r=rng(77+gi*1009), set=new Set(); while(set.size<g.b) set.add(Math.floor(r()*g.n)); return set; });
+ let k=0, from=0, to=0, t0=0, dur=1, raf=0, bg=[];
+ function size(){ cvs.forEach((cv,gi)=>{ const w=cv.clientWidth, h=cv.clientHeight, d=Math.min(2,devicePixelRatio||1);
+   cv.width=Math.round(w*d); cv.height=Math.round(h*d); cv._d=d;
+   // background: the users the test would have needed, at zoomed-out geometry
+   const o=document.createElement('canvas'); o.width=cv.width; o.height=cv.height; const x=o.getContext('2d');
+   const s2=cv.width/C2, rows=Math.min(R2,Math.floor(cv.height/s2)); x.fillStyle='rgba(126,162,255,.22)';
+   const r1=Math.ceil(G[gi].n/C1); const dd=Math.max(1,s2*.62);
+   for(let r=0;r<rows;r++) for(let c=0;c<C2;c++){ if(c<C1&&r<r1) continue; x.fillRect(c*s2,r*s2,dd,dd); }
+   bg[gi]=o; }); }
+ function draw(z){ // z: 0 = test view, 1 = needed view
+   const e=z<.5?2*z*z:1-Math.pow(-2*z+2,2)/2;
+   cvs.forEach((cv,gi)=>{ const x=cv.getContext('2d'), W=cv.width, H=cv.height, g=G[gi];
+     x.clearRect(0,0,W,H);
+     const s1=W/C1, s2=W/C2, s=s1+(s2-s1)*e;
+     if(e>0){ x.globalAlpha=Math.min(1,e*1.4); x.drawImage(bg[gi],0,0); x.globalAlpha=1; }
+     const rad=Math.max(.6,s*.32), d=cv._d;
+     x.fillStyle='rgba(126,162,255,.62)';
+     for(let i=0;i<g.n;i++){ if(buy[gi].has(i)) continue; const c=i%C1, r=(i/C1)|0; x.fillRect(c*s+s/2-rad, r*s+s/2-rad, rad*2, rad*2); }
+     x.fillStyle='#E6C66E'; const br=Math.max(1.3*d, s*.42);
+     buy[gi].forEach(i=>{ const c=i%C1, r=(i/C1)|0; x.beginPath(); x.arc(c*s+s/2, r*s+s/2, br, 0, 7); x.fill(); });
+     if(e>.6){ const a=(e-.6)/.4, bw=C1*s, bh=Math.ceil(g.n/C1)*s;
+       x.globalAlpha=a; x.strokeStyle='#E6C66E'; x.lineWidth=1.5*d; x.strokeRect(1*d,1*d,bw,bh);
+       x.font=`600 ${12*d}px Manrope, system-ui, sans-serif`; x.fillStyle='#E6C66E'; x.textBaseline='top';
+       const lbl='the real test'; const tw=x.measureText(lbl).width;
+       const lx=bw+8*d, ly=4*d; x.fillStyle='rgba(11,17,36,.85)'; x.fillRect(lx-4*d,ly-3*d,tw+8*d,20*d); x.fillStyle='#E6C66E'; x.fillText(lbl,lx,ly);
+       x.globalAlpha=1; }
+   }); }
+ function text(st){
+   steps.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.st===st)));
+   if(st===1){ caps[0].textContent='48 of 2,223 bought · 2.16%'; caps[1].textContent='45 of 2,188 bought · 2.06%';
+     say.textContent='Three purchases apart. At this size, a gap like that is well within chance.'; }
+   else { caps[0].textContent='needed: ~75,000 users'; caps[1].textContent='needed: ~75,000 users';
+     say.textContent='To detect a 10% lift reliably, each group needed about 75,000 users. The real test is the small gold box.'; }
+ }
+ function go(st, animate){ cancelAnimationFrame(raf); from=k; to=st===2?1:0; text(st);
+   if(!animate||still()){ k=to; draw(k); return; }
+   t0=performance.now(); dur=2200;
+   const step=now=>{ const u=Math.min(1,(now-t0)/dur); k=from+(to-from)*u; draw(k); if(u<1) raf=requestAnimationFrame(step); };
+   raf=requestAnimationFrame(step); }
+ let tm=0;
+ function pop(){ // dots appear row by row, then buyers light up
+   cancelAnimationFrame(raf); clearTimeout(tm); k=0; text(1);
+   if(still()){ draw(0); return; }
+   const t1=performance.now();
+   const step=now=>{ const u=Math.min(1,(now-t1)/1400);
+     cvs.forEach((cv,gi)=>{ const x=cv.getContext('2d'), W=cv.width, g=G[gi], s=W/C1, rad=s*.32, n=Math.floor(g.n*u);
+       x.clearRect(0,0,W,cv.height); x.fillStyle='rgba(126,162,255,.62)';
+       for(let i=0;i<n;i++){ const c=i%C1, r=(i/C1)|0; x.fillRect(c*s+s/2-rad, r*s+s/2-rad, rad*2, rad*2); } });
+     if(u<1) raf=requestAnimationFrame(step); else { draw(0); tm=setTimeout(()=>go(2,true),3200); } };
+   raf=requestAnimationFrame(step); }
+ steps.forEach(b=>b.addEventListener('click',()=>{ clearTimeout(tm); go(+b.dataset.st,true); }));
+ document.getElementById('tsAgain').addEventListener('click',pop);
+ size(); draw(0);
+ let rw=0; addEventListener('resize',()=>{ clearTimeout(rw); rw=setTimeout(()=>{ size(); draw(k); },150); });
+ let seen=false;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!seen){ seen=true; size(); pop(); io.disconnect(); } }),{threshold:.35});
+ io.observe(card);
 })();
 </script>
 </body>
