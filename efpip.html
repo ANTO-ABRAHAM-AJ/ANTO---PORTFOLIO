@@ -10,7 +10,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EFPIP Case Study · Anto Abraham A J</title>
-<meta name="description" content="EFPIP case study: a fraud model on 6.36M payments, a leakage discovery that turned 99% recall into an honest 85%, and the decisions that follow.">
+<meta name="description" content="EFPIP case study: a fraud model on 6.36M simulated (PaySim) payments, a leakage discovery that turned 99% recall into an honest 85%, and the decisions that follow.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EFPIP: catching the fraud a rule missed · Anto Abraham A J">
 <meta property="og:description" content="6.36M payments. The rule caught 16 of 8,213 frauds. A Random Forest catches 85%, after a leakage check.">
@@ -455,7 +455,7 @@ h2:hover .anch,.anch:focus-visible{opacity:1}
 @media (min-width:981px) and (max-width:1100px){.nav ul kbd,.nav .batt{display:none!important}}
 @media print{.mmbtn,.mmpanel{display:none!important}}
 </style>
-<script type="application/ld+json" id="x6ld">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "EFPIP: Catch the fraud the rule misses", "description": "EFPIP case study: a fraud model on 6.36M payments, a leakage discovery that turned 99% recall into an honest 85%, and the decisions that follow.", "url": "https://anto-abraham.vercel.app/efpip", "about": "FinTech fraud analytics", "author": {"@type": "Person", "name": "Anto Abraham A J", "url": "https://anto-abraham.vercel.app/"}, "temporalCoverage": "2026-07/2026-08", "dateModified": "2026-11-30", "inLanguage": "en", "image": "https://anto-abraham.vercel.app/og-efpip.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://anto-abraham.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "EFPIP", "item": "https://anto-abraham.vercel.app/efpip"}]}]}</script>
+<script type="application/ld+json" id="x6ld">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "EFPIP: Catch the fraud the rule misses", "description": "EFPIP case study: a fraud model on 6.36M simulated (PaySim) payments, a leakage discovery that turned 99% recall into an honest 85%, and the decisions that follow.", "url": "https://anto-abraham.vercel.app/efpip", "about": "FinTech fraud analytics", "author": {"@type": "Person", "name": "Anto Abraham A J", "url": "https://anto-abraham.vercel.app/"}, "temporalCoverage": "2026-07/2026-08", "dateModified": "2026-11-30", "inLanguage": "en", "image": "https://anto-abraham.vercel.app/og-efpip.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Portfolio", "item": "https://anto-abraham.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "EFPIP", "item": "https://anto-abraham.vercel.app/efpip"}]}]}</script>
 <style id="gscss">
 .guess{margin:10px auto 0;max-width:1160px;padding:0 max(20px,env(safe-area-inset-left,0px))}
 .guess .gbox{border:1px solid rgba(230,198,110,.35);border-radius:22px;padding:26px 28px;background:linear-gradient(135deg,rgba(42,74,155,.18),rgba(230,198,110,.06))}
@@ -591,7 +591,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
       <div><dt>Stack</dt><dd>SQL Server · Python · SHAP · Power BI</dd></div>
     </dl>
     <div class="viewsw reveal-up" style="--i:5"><span>Read as</span><div class="seg" role="group" aria-label="Reading depth" id="viewsw"><button type="button" data-v="manager" aria-pressed="false">Manager · 2 min</button><button type="button" data-v="analyst" aria-pressed="true">Analyst · full detail</button></div></div>
-    <div class="mgrbox"><div class="mh">The 30-second version</div><dl><div><dt>Problem</dt><dd>The existing rule caught only 16 of 8,213 frauds in 6.36M payments.</dd></div><div><dt>Result</dt><dd>A Random Forest catches 85% of fraud with 78% precision, after I removed four leaking features that had inflated recall to 99%.</dd></div><div><dt>Decision</dt><dd>Monitor high-value TRANSFER and CASH_OUT payments now; pilot model scoring with risk-tier checks next.</dd></div></dl></div>
+    <div class="mgrbox"><div class="mh">The 30-second version</div><dl><div><dt>Problem</dt><dd>The existing rule caught only 16 of 8,213 frauds in 6.36M simulated (PaySim) payments.</dd></div><div><dt>Result</dt><dd>A Random Forest catches 85% of fraud with 78% precision, after I removed four leaking features that had inflated recall to 99%.</dd></div><div><dt>Decision</dt><dd>Monitor high-value TRANSFER and CASH_OUT payments now; pilot model scoring with risk-tier checks next.</dd></div></dl></div>
   <a class="x19ft" href="index.html#four"><span>In the four kinds of analytics:</span><b>Descriptive</b><b>Predictive</b><em>see all four →</em></a></header>
 
   <!-- PROBLEM -->

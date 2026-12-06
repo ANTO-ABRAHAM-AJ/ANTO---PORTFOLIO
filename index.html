@@ -1539,7 +1539,7 @@ html.calm #fit .fitp{animation:none}
 <text x="30" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9AA4C0">sessions</text><text x="104" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#EAEEF8">product view</text><text x="186" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9AA4C0">cart</text><text x="270" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9AA4C0">purchase</text>
 <text x="150" y="161" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#FF7A7A">62.76% lost here</text>
 </svg>
-<p class="f4p"><b>62.76%</b><span>of product-viewing sessions lost between product view and cart, the biggest leak. The fix there comes first.</span></p>
+<p class="f4p"><b>62.76%</b><span>of product-viewing sessions (synthetic) lost between product view and cart, the biggest leak. The fix there comes first.</span></p>
 <a class="f4l" href="orgee.html#funnel">ORGEE · E-commerce growth →</a>
 </article><article class="f4c rv" data-k="2" style="--c:#6FD3A0;--i:2">
 <div class="f4h"><span class="f4n">3</span><span class="f4t">Predictive</span><span class="f4q">What will happen?</span></div>
@@ -1552,7 +1552,7 @@ html.calm #fit .fitp{animation:none}
 <g class="f4dots"></g>
 <text x="176" y="17" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9AA4C0">today</text><text x="80" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9AA4C0">demand history</text><text x="234" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#6FD3A0">next week</text>
 </svg>
-<p class="f4p"><b>31%</b><span>lower forecast error a week ahead (WAPE 25.6% vs 37.2%). Warnings on 29% of zone-hours covered 91% of all lost jobs.</span></p>
+<p class="f4p"><b>31%</b><span>lower forecast error a week ahead in the simulated city (WAPE 37.2% → 25.6%). Warnings on 29% of zone-hours covered 91% of all lost jobs.</span></p>
 <a class="f4l" href="pulse.html#forecast">PULSE · Mobility marketplace →</a>
 </article><article class="f4c rv" data-k="3" style="--c:#E6C66E;--i:3">
 <div class="f4h"><span class="f4n">4</span><span class="f4t">Prescriptive</span><span class="f4q">What should we do?</span></div>
@@ -1610,7 +1610,7 @@ html.calm #fit .fitp{animation:none}
               <label>Visitors per group <b id="nv"></b><input type="range" id="n" min="1000" max="100000" step="100" value="10000"></label>
               <label>Control conversion <b id="av"></b><input type="range" id="pa" min="0.5" max="15" step="0.01" value="3.0"></label>
               <label>Variant conversion <b id="bv"></b><input type="range" id="pb" min="0.5" max="15" step="0.01" value="3.3"></label>
-              <p class="note" style="margin:0">My ORGEE test of personalized recommendations landed at <b style="color:var(--ink)">p = 0.81</b>: no significant difference.</p><p class="x17ab"><button type="button" class="btn ghost sm" id="abOrgee">Load my ORGEE test result ▸</button><span id="abOrgeeN" hidden>Control 2.16%, treatment 2.06%, about 2,200 users per group. The group size here is rounded, so p reads about 0.82; the exact test gave 0.8126.</span></p>
+              <p class="note" style="margin:0">My ORGEE test of personalized recommendations landed at <b style="color:var(--ink)">p = 0.81</b>: no significant difference (synthetic data).</p><p class="x17ab"><button type="button" class="btn ghost sm" id="abOrgee">Load my ORGEE test result ▸</button><span id="abOrgeeN" hidden>Control 2.16%, treatment 2.06%, about 2,200 users per group. The group size here is rounded, so p reads about 0.82; the exact test gave 0.8126.</span></p>
             </div>
             <div class="abr">
               <svg id="abchart" viewBox="0 0 640 230" role="img" aria-label="Sampling distributions of control and variant conversion rates"></svg>
