@@ -668,7 +668,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
       <div><dt>Stack</dt><dd>Python · SQL Server · OR-Tools · Power BI</dd></div>
     </dl>
     <div class="viewsw reveal-up" style="--i:5"><span>Read as</span><div class="seg" role="group" aria-label="Reading depth" id="viewsw"><button type="button" data-v="manager" aria-pressed="false">Manager · 2 min</button><button type="button" data-v="analyst" aria-pressed="true">Analyst · full detail</button></div></div>
-    <div class="mgrbox"><div class="mh">The 30-second version</div><dl><div><dt>Problem</dt><dd>Only 71.9% of rides completed while 52.8% of partner time sat idle.</dd></div><div><dt>Result</dt><dd>72% of lost jobs were a timing problem: partners in the wrong zones. Repositioning cut lost jobs by 13% with no measurable change in contribution (+0.06%, 95% range spans zero).</dd></div><div><dt>Decision</dt><dd>Forecast shortages weekly, run hourly repositioning every day, and use bonuses only for surges (₹43–55 per extra job).</dd></div></dl></div>
+    <div class="mgrbox"><div class="mh">The 30-second version</div><dl><div><dt>Problem</dt><dd>Only 71.9% of rides completed while 52.8% of partner time sat idle.</dd></div><div><dt>Result</dt><dd>72% of lost jobs were a timing problem: partners in the wrong zones. Repositioning cut lost jobs by 13% in simulation, with no measurable change in contribution (+0.06%, 95% range spans zero).</dd></div><div><dt>Decision</dt><dd>Forecast shortages weekly, run hourly repositioning every day, and use bonuses only for surges (₹43–55 per extra job).</dd></div></dl></div>
   <a class="x19ft" href="index.html#four"><span>In the four kinds of analytics:</span><b>Diagnostic</b><b>Predictive</b><b>Prescriptive</b><em>see all four →</em></a></header>
 <div class="guess rv" data-deep data-kind="pct" data-actual="72" data-max="100" data-init="30"><div class="gbox">
   <div class="gk">Guess first · then read on</div>
@@ -677,7 +677,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
   <div class="gres" tabindex="-1" aria-live="polite">
     <div class="gbar you"><span>Your guess</span><i><b></b></i><em></em></div>
     <div class="gbar act"><span>The data</span><i><b></b></i><em>72%</em></div>
-    <div class="gans">72% of lost jobs.</div><p class="gt">It was a timing problem, not a shortage of partners. So the fix is moving partners, not hiring more.</p><div class="gscore"></div>
+    <div class="gans">72% of lost jobs.</div><p class="gt">Mainly a timing problem: partners were elsewhere in the city. So the first fix is moving partners, not hiring more.</p><div class="gscore"></div>
   </div>
 </div></div><!--/guess-->
 
@@ -685,7 +685,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
     <div class="wrap">
       <div class="eyebrow rv">01 · The problem</div>
       <h2 class="rv">Enough partners. <em>Wrong place, wrong time.</em></h2>
-      <p class="lead rv">Every evening, customers in Bengaluru's office zones ask for rides and no partner can reach them in 20 minutes. At the same moment, more than half of all partner time is idle a few kilometers away. Partners start where they live and drift with the jobs they take, so supply follows yesterday's demand, not the next hour's.</p>
+      <p class="lead rv">In the simulation, every evening, customers in Bengaluru's office zones ask for rides and no partner can reach them in 20 minutes. At the same moment, more than half of all partner time is idle a few kilometers away. Partners start where they live and drift with the jobs they take, so supply follows yesterday's demand, not the next hour's.</p>
       <div class="nums">
         <div class="num rv" style="--i:0"><b data-rc="PULSE · jobs|Simulated rides and food orders over 16 weeks|Python simulation of 24 zones and 850 partners|Weeks 13–16 held out and run once" data-sql="pulse_jobs" tabindex="0" data-count="1.1" data-dec="1" data-suffix="M">1.1<small>M</small></b><span>rides and food orders over 16 weeks</span></div>
         <div class="num rv" style="--i:1"><b data-rc="PULSE · idle time|Share of partner online time with no job|Computed in SQL from simulated partner activity|DAX measures proved equal to SQL (30 of 30)" data-sql="pulse_idle" tabindex="0" data-count="52.8" data-dec="1" data-suffix="%">52.8<small>%</small></b><span>of partner time idle</span></div>
@@ -718,7 +718,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
   <section id="diagnosis">
     <div class="wrap">
       <div class="eyebrow rv">02 · What kind of shortage?</div>
-      <h2 class="rv">It's a timing problem, <em>not a capacity problem.</em></h2>
+      <h2 class="rv">It's mainly a timing problem, <em>not a capacity problem.</em></h2>
       <p class="lead rv">I built a Marketplace Pressure Index and classified every lost job by the lever that would fix it. That changes which fix is worth paying for.</p>
       <div class="rv">
         <div class="stack">
@@ -752,7 +752,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
         <div class="zm-top">
           <div class="zm-views" role="group" aria-label="Map view">
             <button type="button" data-v="lost" aria-pressed="true">Lost jobs a day</button>
-            <button type="button" data-v="rep" aria-pressed="false">Fixable by moving partners</button>
+            <button type="button" data-v="rep" aria-pressed="false">Spare partners elsewhere</button>
             <button type="button" data-v="rec" aria-pressed="false">OR-Tools recovery</button>
             <button type="button" data-v="flip" aria-pressed="false">Morning ↔ evening</button>
           </div>
@@ -882,7 +882,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
       <h2 class="rv">Five actions, <em>in order.</em></h2>
       <div class="monday">
         <div class="rv"><div><b>Forecast shortages a week ahead</b><span>The warning list is short and catches most of the lost demand.</span></div></div>
-        <div class="rv" style="--i:1"><div><b>Run profit repositioning every day</b><span>It serves more customers at no net cost.</span></div></div>
+        <div class="rv" style="--i:1"><div><b>Run profit repositioning every day</b><span>It serves more customers at no measurable cost.</span></div></div>
         <div class="rv" style="--i:2"><div><b>Switch to service-first above ₹19.5 per job</b><span>That value is a business judgment, so the Policy Simulator makes it a slider.</span></div></div>
         <div class="rv" style="--i:3"><div><b>Use bonuses only as a surge tool</b><span>On rain and festival days, below the break-even bonus.</span></div></div>
         <div class="rv" style="--i:4"><div><b>Station dedicated supply where moving can't help</b><span>Starting with the airport (KIA).</span></div></div>

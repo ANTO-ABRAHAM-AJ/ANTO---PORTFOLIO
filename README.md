@@ -2,18 +2,18 @@
 
 # Portfolio · Anto Abraham A J
 
-**Live:** [anto-abraham.vercel.app](https://anto-abraham.vercel.app) · Business Analyst · Product & Data Analytics
+**Live:** [anto-abraham.vercel.app](https://anto-abraham.vercel.app) · Business Analyst · Product & Growth Analytics
 
-This repo is the source of my portfolio website. It holds three case studies, three short notes, my resume, and a BA toolkit. Every number on the site traces back to SQL or a results file in the project repos.
+This repo is the source of my portfolio website. It holds three case studies, three short notes, my resume, and a BA toolkit. Every number on the site comes from the project repos, and the key ones link to the SQL behind them.
 
 ## What's inside
 
 | Page | What it shows |
 |---|---|
-| [Home](https://anto-abraham.vercel.app) | The three projects side by side, a dashboard wall, the proof matrix and a 60-second tour |
+| [Home](https://anto-abraham.vercel.app) | The three projects side by side, a dashboard wall, the proof matrix and a 30-second view |
 | [EFPIP](https://anto-abraham.vercel.app/efpip) | FinTech fraud: how I caught a data leak and reported 85% recall instead of 99% |
-| [ORGEE](https://anto-abraham.vercel.app/orgee) | E-commerce growth: five ideas tested, three rejected, an A/B test that said do not ship |
-| [PULSE](https://anto-abraham.vercel.app/pulse) | Mobility marketplace: a Bengaluru zone map and OR-Tools repositioning |
+| [ORGEE](https://anto-abraham.vercel.app/orgee) | E-commerce growth: five ideas tested, three rejected, and a recommender that lost offline and was not shipped |
+| [PULSE](https://anto-abraham.vercel.app/pulse) | Mobility marketplace (simulated): a Bengaluru zone map and OR-Tools repositioning |
 | [BA toolkit](https://anto-abraham.vercel.app/ba) | PULSE as a BA would run it: stakeholders, requirements, user stories, process maps and scope |
 | [Notes](https://anto-abraham.vercel.app/notes) | Three short write-ups on the decision behind each project |
 | [Resume](https://anto-abraham.vercel.app/resume) | One page, also as [PDF](https://anto-abraham.vercel.app/cv) |

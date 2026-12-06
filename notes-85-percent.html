@@ -619,7 +619,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
   <section id="note" style="padding-top:30px">
     <div class="wrap"><article class="x11art">
       <div class="x11tl"><h2>In 30 seconds</h2><ul><li>My first Random Forest caught 99% of frauds. It was cheating: four balance features leaked the answer.</li><li>After removing them it caught 85% of frauds at 78% precision, still far ahead of a rule that caught 16 of 8,213.</li><li>A result that looks too good is a bug until proven otherwise.</li></ul></div>
-      <p>A payments platform had a fraud rule in place. When I checked it against the data, it had flagged <b>16 of the 8,213 frauds</b> in 6.36 million payments. That's about 0.2%. Almost everything got through.</p>
+      <p>PaySim, the simulated payments data I used, comes with the platform's own fraud rule. When I checked it, it had flagged <b>16 of the 8,213 frauds</b> in 6.36 million payments. That's about 0.2%. Almost everything got through.</p>
 <h2 id="sql-before-any-model">SQL before any model<a class="x11a" href="#sql-before-any-model" aria-label="Link to this section">#</a></h2>
 <p>Before training anything, I loaded every row into a SQL Server star schema and asked simple questions in T-SQL. Three answers shaped the whole project:</p>
 <ul><li><b>All fraud sits in two transaction types.</b> TRANSFER and CASH_OUT carry 100% of it. Three other types have none.</li>
@@ -630,7 +630,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
 <p>I trained three models (Logistic Regression, Random Forest and XGBoost) on an 80/20 split, balancing only the training set with SMOTE. The first Random Forest caught <b>99.45% of frauds with 95.72% precision</b> (99% in round numbers).</p>
 <blockquote>On a fraud problem, a number like that should make you suspicious, not happy.</blockquote>
 <h2 id="what-shap-showed-me">What SHAP showed me<a class="x11a" href="#what-shap-showed-me" aria-label="Link to this section">#</a></h2>
-<p>I had added SHAP to explain the model to stakeholders. It ended up explaining the model's mistake to me. The model leaned on four balance features. In PaySim, the simulator behind this data, a fraudulent account's balance is often reset to zero whatever the amount. That's a quirk of the simulator, not how real fraud behaves. The model wasn't learning fraud. It was reading the answer.</p>
+<p>I had added SHAP to explain the model's decisions. It ended up explaining the model's mistake to me. The model leaned on four balance features. In PaySim, the simulator behind this data, a fraudulent account's balance is often reset to zero whatever the amount. That's a quirk of the simulator, not how real fraud behaves. The model wasn't learning fraud. It was reading the answer.</p>
 <h2 id="what-i-reported-instead">What I reported instead<a class="x11a" href="#what-i-reported-instead" aria-label="Link to this section">#</a></h2>
 <p>I removed the four features, retrained, and reported the lower numbers: <b>84.97% recall and 78.47% precision</b>. On the 1,643 frauds in the test set, that means:</p>
 <div class="x11fig"><div><b>1,396</b><span>frauds caught</span></div><div><b>247</b><span>frauds missed</span></div><div><b>383</b><span>false alarms</span></div></div>
