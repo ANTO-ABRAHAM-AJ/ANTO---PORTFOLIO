@@ -635,7 +635,35 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
 .c3-calm{display:none;margin:12px 0 0;font-size:13px;color:var(--gold)}html.calm .c3-calm{display:block}.x26city.nogl .c3-calm{display:none!important}
 @media (max-width:700px){#c3cv{aspect-ratio:1/1.05}.c3-leg{left:14px;right:auto;flex-wrap:wrap;gap:8px 12px}.c3-tot{left:16px;top:14px}}
 @media print{#c3cv,.c3-tot,.c3-leg{display:none}.c3-fb{display:block}}
-</style></head>
+</style><style id="x48css">
+#weekday .dy-card{margin-top:28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;background:var(--panel,#0E1530);border:1px solid var(--line,rgba(126,162,255,.18));border-radius:22px;padding:24px}
+.dy-map svg{display:block;width:100%;max-width:400px;height:auto;margin:0 auto}
+.dy-map path{stroke:#0B1124;stroke-width:1.2;transition:fill .45s ease}
+.dy-key{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;font:500 11px var(--mono,ui-monospace,monospace);color:var(--muted)}
+.dy-key i{width:110px;height:8px;border-radius:4px;background:linear-gradient(90deg,#141C38,#2E4A8F,#7EA2FF,#E6C66E)}
+.dy-key small{flex-basis:100%;text-align:center;font-size:10.5px;opacity:.85}
+.dy-clock{font:400 64px/1 var(--display,Georgia,serif);color:var(--gold)}
+.dy-ctl{display:flex;gap:14px;align-items:center;margin:14px 0 18px;flex-wrap:wrap}
+.dy-play{font:inherit;font-size:14px;color:var(--ink);background:transparent;border:1px solid var(--gold);border-radius:999px;padding:8px 16px;cursor:pointer}
+.dy-play[aria-pressed="true"]{background:rgba(230,198,110,.12)}
+#dyHour{flex:1;min-width:160px;accent-color:#E6C66E}
+.dy-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+.dy-stats div{border:1px solid var(--line,rgba(126,162,255,.18));border-radius:12px;padding:10px 14px}
+.dy-stats dt{font:500 11.5px var(--mono,ui-monospace,monospace);letter-spacing:.03em;color:var(--muted);line-height:1.35}
+.dy-stats dd{margin:4px 0 0;font:400 30px/1.1 var(--display,Georgia,serif);color:var(--ink)}
+.dy-stats .lost dd{color:#FF8C8C}
+.dy-say{margin:14px 0 0;color:var(--muted);font-size:15px;line-height:1.6;min-height:3.2em}.dy-say b{color:var(--ink)}
+.dy-strips{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.dy-sl{display:block;font:500 11.5px var(--mono,ui-monospace,monospace);color:var(--muted);margin-bottom:4px}
+.dy-strip{display:block;width:100%;height:auto}
+.dy-strip text{font:500 9px var(--mono,ui-monospace,monospace);fill:var(--muted);text-anchor:middle}
+.dy-bl{fill:rgba(255,122,122,.35)}.dy-bi{fill:rgba(126,162,255,.32)}
+.dy-bl.on{fill:#FF7A7A}.dy-bi.on{fill:#7EA2FF}
+.dy-note{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+@media (max-width:860px){#weekday .dy-card{grid-template-columns:1fr;padding:18px 16px}.dy-map svg{max-width:230px}.dy-strips{grid-template-columns:1fr}.dy-clock{font-size:52px}}
+@media (max-width:420px){.dy-stats dd{font-size:24px}.dy-stats div{padding:8px 10px}}
+</style>
+</head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 <div id="prog" aria-hidden="true"></div>
@@ -668,7 +696,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
       <div><dt>Stack</dt><dd>Python · SQL Server · OR-Tools · Power BI</dd></div>
     </dl>
     <div class="viewsw reveal-up" style="--i:5"><span>Read as</span><div class="seg" role="group" aria-label="Reading depth" id="viewsw"><button type="button" data-v="manager" aria-pressed="false">Manager · 2 min</button><button type="button" data-v="analyst" aria-pressed="true">Analyst · full detail</button></div></div>
-    <div class="mgrbox"><div class="mh">The 30-second version</div><dl><div><dt>Problem</dt><dd>Only 71.9% of rides completed while 52.8% of partner time sat idle.</dd></div><div><dt>Result</dt><dd>72% of lost jobs were a timing problem: partners in the wrong zones. Repositioning cut lost jobs by 13% in simulation, with no measurable change in contribution (+0.06%, 95% range spans zero).</dd></div><div><dt>Decision</dt><dd>Forecast shortages weekly, run hourly repositioning every day, and use bonuses only for surges (₹43–55 per extra job).</dd></div></dl></div>
+    <div class="mgrbox"><div class="mh">The 30-second version</div><dl><div><dt>Problem</dt><dd>Only 71.9% of rides completed while 52.8% of partner time sat idle.</dd></div><div><dt>Result</dt><dd>72% of lost jobs were a positioning problem: partners in the wrong zones. Repositioning cut lost jobs by 13% in simulation, with no measurable change in contribution (+0.06%, 95% range spans zero).</dd></div><div><dt>Decision</dt><dd>Forecast shortages weekly, run hourly repositioning every day, and use bonuses only for surges (₹43–55 per extra job).</dd></div></dl></div>
   <a class="x19ft" href="index.html#four"><span>In the four kinds of analytics:</span><b>Diagnostic</b><b>Predictive</b><b>Prescriptive</b><em>see all four →</em></a></header>
 <div class="guess rv" data-deep data-kind="pct" data-actual="72" data-max="100" data-init="30"><div class="gbox">
   <div class="gk">Guess first · then read on</div>
@@ -677,7 +705,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
   <div class="gres" tabindex="-1" aria-live="polite">
     <div class="gbar you"><span>Your guess</span><i><b></b></i><em></em></div>
     <div class="gbar act"><span>The data</span><i><b></b></i><em>72%</em></div>
-    <div class="gans">72% of lost jobs.</div><p class="gt">Mainly a timing problem: partners were elsewhere in the city. So the first fix is moving partners, not hiring more.</p><div class="gscore"></div>
+    <div class="gans">72% of lost jobs.</div><p class="gt">Mainly a positioning problem: partners were elsewhere in the city. So the first fix is moving partners, not hiring more.</p><div class="gscore"></div>
   </div>
 </div></div><!--/guess-->
 
@@ -718,7 +746,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
   <section id="diagnosis">
     <div class="wrap">
       <div class="eyebrow rv">02 · What kind of shortage?</div>
-      <h2 class="rv">It's mainly a timing problem, <em>not a capacity problem.</em></h2>
+      <h2 class="rv">It's mainly a positioning problem, <em>not a capacity problem.</em></h2>
       <p class="lead rv">I built a Marketplace Pressure Index and classified every lost job by the lever that would fix it. That changes which fix is worth paying for.</p>
       <div class="rv">
         <div class="stack">
@@ -764,6 +792,35 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
         </div>
         <details class="zm-table"><summary>View as table</summary><div class="zm-tw" tabindex="0" role="region" aria-label="Zone table"><table id="zmT"></table></div></details>
         <p class="zm-note">Pressure Index (Phase 8): work requested ÷ partner time available in the zone; under-supplied above 1.10, balanced 0.80–1.10, over-supplied below 0.80. Lost jobs: average day across the simulation. OR-Tools recovery: the 28 held-out days (weeks 13–16), profit policy vs status quo. Sources: PULSE repo, Phase 8 pressure and shortage types, Phase 10 optimization, Phase 6 demand profile.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="weekday">
+    <div class="wrap">
+      <div class="eyebrow rv">02c · A weekday, hour by hour</div>
+      <h2 class="rv">Jobs are lost in two rushes. <em>Idle partners are mostly out of reach.</em></h2>
+      <p class="lead rv">Play an average weekday. Zones light up with ride demand for their type of area; the counters show what the city loses each hour.</p>
+      <div class="dy-card rv" id="dyCard">
+        <div class="dy-map"><svg id="dyMap" viewBox="0 0 560 708" role="img" aria-label="Map of the 24 zones, shaded by weekday ride demand for the selected hour"></svg>
+          <div class="dy-key"><span>quiet</span><i></i><span>busy</span><small>weekday rides per zone, by area type</small></div></div>
+        <div class="dy-side">
+          <div class="dy-clock" id="dyClock">19:00</div>
+          <div class="dy-ctl"><button type="button" class="dy-play" id="dyPlay" aria-pressed="false">▶ Play the day</button>
+            <input type="range" id="dyHour" min="0" max="23" step="1" value="19" aria-label="Hour of an average weekday" aria-valuetext="19:00"></div>
+          <dl class="dy-stats">
+            <div class="lost"><dt>Jobs lost this hour</dt><dd id="dyLost">157</dd></div>
+            <div><dt>Idle partner-hours</dt><dd id="dyIdle">206</dd></div>
+            <div><dt>Idle time within reach of a losing zone</dt><dd id="dyReach">15.5%</dd></div>
+            <div><dt>Zones under-supplied</dt><dd id="dyUnder">12 of 24</dd></div>
+          </dl>
+          <p class="dy-say" id="dySay"></p>
+        </div>
+        <div class="dy-strips">
+          <div><span class="dy-sl">Jobs lost by hour · 1,183 on an average weekday</span><svg class="dy-strip" viewBox="0 0 480 62" aria-hidden="true"><rect class="dy-bl" data-h="0" x="2" y="40.79144385026738" width="16" height="3.2" rx="2"/><rect class="dy-bl" data-h="1" x="22" y="42.5" width="16" height="1.5" rx="2"/><rect class="dy-bl" data-h="2" x="42" y="42.5" width="16" height="1.5" rx="2"/><rect class="dy-bl" data-h="3" x="62" y="42.5" width="16" height="1.5" rx="2"/><rect class="dy-bl" data-h="4" x="82" y="42.5" width="16" height="1.5" rx="2"/><rect class="dy-bl" data-h="5" x="102" y="41.64705882352941" width="16" height="2.4" rx="2"/><rect class="dy-bl" data-h="6" x="122" y="42.5" width="16" height="1.5" rx="2"/><rect class="dy-bl" data-h="7" x="142" y="39.93582887700535" width="16" height="4.1" rx="2"/><rect class="dy-bl" data-h="8" x="162" y="26.459893048128343" width="16" height="17.5" rx="2"/><rect class="dy-bl" data-h="9" x="182" y="4.0" width="16" height="40.0" rx="2"/><rect class="dy-bl" data-h="10" x="202" y="14.053475935828878" width="16" height="29.9" rx="2"/><rect class="dy-bl" data-h="11" x="222" y="42.5" width="16" height="1.5" rx="2"/><rect class="dy-bl" data-h="12" x="242" y="42.07486631016043" width="16" height="1.9" rx="2"/><rect class="dy-bl" data-h="13" x="262" y="41.4331550802139" width="16" height="2.6" rx="2"/><rect class="dy-bl" data-h="14" x="282" y="41.219251336898395" width="16" height="2.8" rx="2"/><rect class="dy-bl" data-h="15" x="302" y="41.219251336898395" width="16" height="2.8" rx="2"/><rect class="dy-bl" data-h="16" x="322" y="41.00534759358289" width="16" height="3.0" rx="2"/><rect class="dy-bl" data-h="17" x="342" y="10.417112299465238" width="16" height="33.6" rx="2"/><rect class="dy-bl" data-h="18" x="362" y="18.545454545454547" width="16" height="25.5" rx="2"/><rect class="dy-bl" data-h="19" x="382" y="10.417112299465238" width="16" height="33.6" rx="2"/><rect class="dy-bl" data-h="20" x="402" y="9.347593582887697" width="16" height="34.7" rx="2"/><rect class="dy-bl" data-h="21" x="422" y="36.29946524064171" width="16" height="7.7" rx="2"/><rect class="dy-bl" data-h="22" x="442" y="41.86096256684492" width="16" height="2.1" rx="2"/><rect class="dy-bl" data-h="23" x="462" y="41.86096256684492" width="16" height="2.1" rx="2"/><text x="10" y="58">00</text><text x="130" y="58">06</text><text x="250" y="58">12</text><text x="370" y="58">18</text><text x="470" y="58">23</text></svg></div>
+          <div><span class="dy-sl">Idle partner-hours by hour</span><svg class="dy-strip" viewBox="0 0 480 62" aria-hidden="true"><rect class="dy-bi" data-h="0" x="2" y="40.666666666666664" width="16" height="3.3" rx="2"/><rect class="dy-bi" data-h="1" x="22" y="40.3768115942029" width="16" height="3.6" rx="2"/><rect class="dy-bi" data-h="2" x="42" y="39.072463768115945" width="16" height="4.9" rx="2"/><rect class="dy-bi" data-h="3" x="62" y="38.492753623188406" width="16" height="5.5" rx="2"/><rect class="dy-bi" data-h="4" x="82" y="38.63768115942029" width="16" height="5.4" rx="2"/><rect class="dy-bi" data-h="5" x="102" y="39.79710144927536" width="16" height="4.2" rx="2"/><rect class="dy-bi" data-h="6" x="122" y="27.6231884057971" width="16" height="16.4" rx="2"/><rect class="dy-bi" data-h="7" x="142" y="34.869565217391305" width="16" height="9.1" rx="2"/><rect class="dy-bi" data-h="8" x="162" y="32.84057971014493" width="16" height="11.2" rx="2"/><rect class="dy-bi" data-h="9" x="182" y="34.72463768115942" width="16" height="9.3" rx="2"/><rect class="dy-bi" data-h="10" x="202" y="31.53623188405797" width="16" height="12.5" rx="2"/><rect class="dy-bi" data-h="11" x="222" y="5.1594202898550705" width="16" height="38.8" rx="2"/><rect class="dy-bi" data-h="12" x="242" y="6.89855072463768" width="16" height="37.1" rx="2"/><rect class="dy-bi" data-h="13" x="262" y="9.072463768115945" width="16" height="34.9" rx="2"/><rect class="dy-bi" data-h="14" x="282" y="21.246376811594203" width="16" height="22.8" rx="2"/><rect class="dy-bi" data-h="15" x="302" y="18.492753623188406" width="16" height="25.5" rx="2"/><rect class="dy-bi" data-h="16" x="322" y="19.07246376811594" width="16" height="24.9" rx="2"/><rect class="dy-bi" data-h="17" x="342" y="26.608695652173914" width="16" height="17.4" rx="2"/><rect class="dy-bi" data-h="18" x="362" y="8.782608695652172" width="16" height="35.2" rx="2"/><rect class="dy-bi" data-h="19" x="382" y="14.144927536231883" width="16" height="29.9" rx="2"/><rect class="dy-bi" data-h="20" x="402" y="25.44927536231884" width="16" height="18.6" rx="2"/><rect class="dy-bi" data-h="21" x="422" y="22.115942028985508" width="16" height="21.9" rx="2"/><rect class="dy-bi" data-h="22" x="442" y="4.0" width="16" height="40.0" rx="2"/><rect class="dy-bi" data-h="23" x="462" y="19.942028985507246" width="16" height="24.1" rx="2"/><text x="10" y="58">00</text><text x="130" y="58">06</text><text x="250" y="58">12</text><text x="370" y="58">18</text><text x="470" y="58">23</text></svg></div>
+        </div>
+        <p class="dy-note">Average weekday in the simulated city. Map: weekday ride demand per zone for each area type (Phase 6), so zones of the same type share a shade. Counters and bars: Phase 7 idle supply and Phase 8 pressure, by hour. Partners count as within reach if they could get to a zone losing jobs in time.</p>
       </div>
     </div>
   </section>
@@ -888,7 +945,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
         <div class="rv" style="--i:4"><div><b>Station dedicated supply where moving can't help</b><span>Starting with the airport (KIA).</span></div></div>
       </div>
       <div class="lessons" style="margin-top:60px">
-        <div class="lesson rv"><b>Diagnose before you prescribe.</b><span>"Hire more partners" sounded obvious. Classifying shortages showed 72% needed timing, not headcount.</span></div>
+        <div class="lesson rv"><b>Diagnose before you prescribe.</b><span>"Hire more partners" sounded obvious. Classifying shortages showed 72% needed better positioning, not headcount.</span></div>
         <div class="lesson rv" style="--i:1"><b>Let the business set the trade-off.</b><span>Profit-first or service-first depends on what a job is worth, so I made it a slider instead of my opinion.</span></div>
         <div class="lesson rv" style="--i:2"><b>Ranges, not just averages.</b><span>A gain whose 95% range spans zero is reported as no measurable change.</span></div>
       </div>
@@ -1229,5 +1286,44 @@ function play(){ if(!built||played) return; played=true; stopStory();
 new IntersectionObserver(async e=>{ vis=e[0].isIntersecting; if(vis&&!started){ started=true; try{ await build(); }catch(err){ sec.classList.add('nogl'); return; } if(onStage&&!played) play(); else setPol(pol,!onStage); }
   if(vis) kick(); },{rootMargin:'250px'}).observe(sec);
 new IntersectionObserver(e=>{ const r=e[0].intersectionRatio; if(r>=.45){ onStage=true; play(); } else if(r===0){ onStage=false; stopStory(); played=false; } },{threshold:[0,.45]}).observe(sec.querySelector('.c3-wrap'));
-})();</script></body>
+})();</script><script id="x48js">
+(()=>{const card=document.getElementById('dyCard'); if(!card) return;
+ const X={"d":[[0.9,0.7,0.6,0.8,1.4],[0.4,0.4,0.3,0.4,0.8],[0.3,0.2,0.2,0.2,0.4],[0.3,0.2,0.2,0.2,0.4],[0.4,0.3,0.4,0.4,0.8],[1.6,1.5,1.4,1.3,6.0],[4.2,3.6,3.7,3.5,14.3],[4.9,11.4,7.3,7.3,27.8],[8.8,20.4,12.9,12.7,25.4],[9.9,22.6,14.3,14.2,28.3],[7.0,16.3,10.1,9.9,19.2],[8.1,7.3,7.1,7.2,14.1],[7.3,6.4,6.6,6.2,12.9],[7.3,6.5,6.4,6.4,13.4],[7.5,6.4,6.4,6.3,12.3],[8.4,7.2,7.2,7.1,14.7],[10.6,9.1,9.2,9.1,18.3],[25.1,8.1,13.9,13.8,27.1],[27.8,8.9,14.9,15.3,30.0],[23.9,7.8,13.0,12.8,25.4],[17.7,5.7,9.4,9.3,18.9],[7.3,6.3,6.5,6.6,19.1],[5.0,4.2,4.3,4.2,12.6],[2.6,2.2,2.1,2.2,6.4]],"idle":[23,25,34,38,37,29,113,63,77,64,86,268,256,241,157,176,172,120,243,206,128,151,276,166],"lost":[15,5,2,1,2,11,5,19,82,187,140,2,9,12,13,13,14,157,119,157,162,36,10,10],"reach":[4.5,0.1,0.0,0.0,0.0,0.1,0.8,10.9,40.8,15.1,5.7,0.0,2.5,1.5,0.6,0.4,3.8,18.9,11.3,15.5,10.6,6.3,0.3,0.4],"under":[12.2,6.5,3.2,2.3,3.2,8.7,7.7,10.2,12.0,14.9,14.3,3.0,5.4,4.7,5.5,5.9,7.0,11.2,9.0,11.9,13.9,9.7,4.1,6.4]};
+ const T=['office','residential','mixed','restaurant_cluster','transit_hub'];
+ const MAX=30;
+ const still=()=>document.documentElement.classList.contains('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const $=id=>document.getElementById(id);
+ const map=$('dyMap'), rng=$('dyHour'), btn=$('dyPlay');
+ const stops=[[0,[20,28,56]],[.25,[46,74,143]],[.6,[126,162,255]],[1,[230,198,110]]];
+ function col(t){ t=Math.max(0,Math.min(1,t)); for(let i=1;i<stops.length;i++){ if(t<=stops[i][0]){ const [a,ca]=stops[i-1],[b,cb]=stops[i], k=(t-a)/(b-a); return 'rgb('+ca.map((c,j)=>Math.round(c+(cb[j]-c)*k)).join(',')+')'; } } return 'rgb(230,198,110)'; }
+ let paths=[];
+ function build(){ const M=window.ZMAP; if(!M) return false; const ns='http://www.w3.org/2000/svg';
+   const city=document.createElementNS(ns,'path'); city.setAttribute('d',M.city); city.setAttribute('fill','#0B1124'); map.appendChild(city);
+   Object.entries(M.z).forEach(([k,z])=>{ const p=document.createElementNS(ns,'path'); p.setAttribute('d',z.d); p.dataset.t=T.indexOf(z.type); const ti=document.createElementNS(ns,'title'); ti.textContent=z.name; p.appendChild(ti); map.appendChild(p); paths.push(p); });
+   return true; }
+ const hh=h=>String(h).padStart(2,'0')+':00';
+ function show(h){
+   paths.forEach(p=>p.setAttribute('fill',col(Math.sqrt(X.d[h][+p.dataset.t]/MAX))));
+   $('dyClock').textContent=hh(h); rng.value=h; rng.setAttribute('aria-valuetext',hh(h));
+   $('dyLost').textContent=X.lost[h]; $('dyIdle').textContent=X.idle[h]; $('dyReach').textContent=X.reach[h].toFixed(1)+'%'; $('dyUnder').textContent=Math.round(X.under[h])+' of 24';
+   card.querySelectorAll('.dy-bl,.dy-bi').forEach(r=>r.classList.toggle('on',+r.dataset.h===h));
+   const L=X.lost[h], I=X.idle[h], R=X.reach[h];
+   $('dySay').innerHTML = L>=50
+     ? '<b>'+hh(h)+':</b> '+L+' jobs lost while '+I+' partner-hours sit idle, and '+(R<30?'only ':'')+R.toFixed(1)+'% of that idle time is within reach of a zone that is losing jobs.'
+     : '<b>'+hh(h)+':</b> a quiet hour. '+L+' jobs lost; '+I+' partner-hours idle.';
+ }
+ let timer=null, h=19;
+ function stop(){ clearInterval(timer); timer=null; btn.setAttribute('aria-pressed','false'); btn.textContent='▶ Play the day'; }
+ function play(){ if(timer){ stop(); return; } if(h>=23) h=0; btn.setAttribute('aria-pressed','true'); btn.textContent='❚❚ Pause';
+   timer=setInterval(()=>{ h++; show(h); if(h>=23){ stop(); setTimeout(()=>{ if(!timer){ h=19; show(h); } },1400); } },700); }
+ btn.addEventListener('click',()=>{ if(!timer&&!still()) { play(); } else if(timer) stop(); else { h=(h+1)%24; show(h); } });
+ rng.addEventListener('input',()=>{ stop(); h=+rng.value; show(h); });
+ function init(){ if(!build()) return false; show(h);
+   if(!still()){ let seen=false; const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!seen){ seen=true; io.disconnect(); h=0; show(0); play(); } }),{threshold:.2}); io.observe(card); }
+   else { btn.textContent='Next hour →'; }
+   return true; }
+ if(!init()){ let n=0; const t=setInterval(()=>{ if(init()||++n>40) clearInterval(t); },100); }
+})();
+</script>
+</body>
 </html>

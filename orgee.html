@@ -610,7 +610,53 @@ body.ready .socials .x24i *{animation:x24draw 1s cubic-bezier(.4,0,.2,1) both;an
 .fx nav a{display:flex;align-items:center}
 html.calm .x24i *,html.calm .socials a::after{animation:none!important}
 @media (prefers-reduced-motion:reduce){.x24i *,.socials a::after{animation:none!important}.x24i{transition:none}}
-</style></head>
+</style><style id="x47css">
+#kpitree .kt-card{margin-top:28px;background:var(--panel,#0E1530);border:1px solid var(--line,rgba(126,162,255,.18));border-radius:22px;padding:26px 26px 18px}
+.kt-svg{display:block;width:100%;height:auto;overflow:visible}
+.kt-e{fill:none;stroke:rgba(126,162,255,.45);stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:0}
+.kt-n rect{fill:rgba(14,21,48,.92);stroke:rgba(126,162,255,.35);stroke-width:1.2}
+.kt-n.gold rect{stroke:var(--gold);fill:rgba(230,198,110,.08);stroke-width:1.6}
+.kt-n.weak rect,.kt-f.leak rect{stroke:#FF7A7A}
+.kt-n.syn rect{stroke-dasharray:5 4}
+.kt-n:focus{outline:none}.kt-n:focus-visible rect{stroke:var(--gold);stroke-width:2.4}
+.kt-l{font:500 12px var(--mono,ui-monospace,monospace);letter-spacing:.04em;fill:var(--muted,#9AA4C0);text-anchor:middle}
+.kt-v{font:400 28px var(--display,Georgia,serif);fill:var(--ink,#EAEEF8);text-anchor:middle}
+.kt-n.gold .kt-v{fill:var(--gold);font-size:32px}
+.kt-n.weak .kt-v{fill:#FF9A9A}
+.kt-f rect{fill:rgba(14,21,48,.9);stroke:rgba(126,162,255,.3);stroke-dasharray:4 3}
+.kt-fl{font:500 10.5px var(--mono,ui-monospace,monospace);fill:var(--muted,#9AA4C0);text-anchor:middle}
+.kt-fv{font:600 14px var(--body,system-ui);fill:var(--ink,#EAEEF8);text-anchor:middle}
+.kt-leak text{font:600 13px var(--mono,ui-monospace,monospace);fill:#FF7A7A;text-anchor:middle}
+.kt-leak path{stroke:#FF7A7A;stroke-width:2}
+.kt-op circle{fill:#0B1124;stroke:rgba(230,198,110,.55)}.kt-op text{font:600 15px var(--body,system-ui);fill:var(--gold);text-anchor:middle}
+.kt-tag{font:500 10.5px var(--mono,ui-monospace,monospace);letter-spacing:.06em;fill:var(--sky,#7EA2FF);text-anchor:middle;opacity:.8}
+.kt-take{margin:18px 0 10px;color:var(--muted);font-size:15px;line-height:1.6}.kt-take b{color:var(--ink)}
+.kt-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted);line-height:1.5}
+.kt-foot a{color:var(--sky,#7EA2FF)}
+.kt-again{font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line,rgba(126,162,255,.25));border-radius:999px;padding:6px 14px;cursor:pointer}
+.kt-again:hover{border-color:var(--gold)}
+.kt-narrow{display:none}
+.kt-tree,.kt-tree ul{list-style:none;margin:0;padding:0}
+.kt-tree ul{margin-left:14px;padding-left:14px;border-left:1px solid rgba(126,162,255,.3)}
+.kt-tree li{padding:8px 0 0}
+.kt-tree li>span{display:block;font:500 11.5px var(--mono,ui-monospace,monospace);letter-spacing:.04em;color:var(--muted)}
+.kt-tree li>b{display:block;font:400 24px var(--display,Georgia,serif);color:var(--ink);line-height:1.2}
+.kt-tree li.gold>b{color:var(--gold);font-size:28px}.kt-tree li.weak>b{color:#FF9A9A}
+.kt-tree .kt-fun{font:600 13px var(--body,system-ui);line-height:1.5}.kt-tree .kt-fun em{font-style:normal;color:#FF9A9A}
+.kt-tree small{display:block;color:#FF7A7A;font-size:12px}
+@media (max-width:760px){.kt-wide{display:none}.kt-narrow{display:block}#kpitree .kt-card{padding:18px 16px 14px}}
+/* animation (only after JS arms it; Calm and reduced motion show the finished tree) */
+.kt-arm .kt-e{stroke-dashoffset:1}
+.kt-arm .kt-n,.kt-arm .kt-f,.kt-arm .kt-op,.kt-arm .kt-leak,.kt-arm .kt-tag{opacity:0;transform:translateY(8px)}
+.kt-arm .kt-tree li{opacity:0;transform:translateX(-6px)}
+.kt-run .kt-e{transition:stroke-dashoffset .7s ease calc(var(--d)*.45s + .15s);stroke-dashoffset:0}
+.kt-run .kt-n,.kt-run .kt-f,.kt-run .kt-op,.kt-run .kt-leak,.kt-run .kt-tag{transition:opacity .5s ease calc(var(--d)*.45s + var(--k,0)*.08s),transform .5s ease calc(var(--d)*.45s + var(--k,0)*.08s);opacity:1;transform:none}
+.kt-run .kt-tree li{transition:opacity .45s ease,transform .45s ease;opacity:1;transform:none}
+.kt-done .kt-n.weak rect,.kt-done .kt-f.leak rect{animation:ktpulse 1.6s ease 2}
+@keyframes ktpulse{0%,100%{stroke-width:1.2;filter:none}50%{stroke-width:3;filter:drop-shadow(0 0 8px rgba(255,122,122,.7))}}
+.kt-n,.kt-f,.kt-op,.kt-leak,.kt-tag{transform-box:fill-box}
+</style>
+</head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 <div id="prog" aria-hidden="true"></div>
@@ -706,6 +752,49 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
           <p>The first SQL averaged every monthly cohort equally, so a one-customer cohort with 100% retention counted as much as a cohort of 1,600. The Power BI measure weighted by cohort size and disagreed by more than ten times.</p>
           <div class="fixbox"><div class="bad"><b>Before: simple average</b>tiny cohorts inflate retention</div><div class="good"><b>After: size-weighted</b>0.48% in month one, re-checked against a separate repeat-rate calculation</div></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kpitree">
+    <div class="wrap">
+      <div class="eyebrow rv">02b · The metric tree</div>
+      <h2 class="rv">One number at the top. <em>The drivers that move it.</em></h2>
+      <p class="lead rv">Revenue per active customer is ORGEE's North Star. Breaking it down shows where it can actually move, and which two drivers are weak.</p>
+      <div class="kt-card rv" id="ktCard">
+        <div class="kt-wide"><svg class="kt-svg" viewBox="0 0 1000 550" role="img" aria-labelledby="kt-t kt-dsc">
+<title id="kt-t">ORGEE metric tree</title>
+<desc id="kt-dsc">Revenue per active customer, R$141.62, equals delivered revenue R$13.22M divided by 93,358 active customers. Customers break into new customers per month (4,059) and repeat purchase rate (3.00%, the weak driver). Revenue breaks into average order value R$137.04 and 96,478 delivered orders. New customers come through a 9.48% visit-to-purchase conversion, from a funnel of 500,000 sessions down to 47,418 purchases, with a 62.76% drop between product view and cart.</desc>
+<path class="kt-e" style="--d:1" pathLength="1" d="M500 94 C500 122.0 290 122.0 290 150"/>
+<path class="kt-e" style="--d:1" pathLength="1" d="M500 94 C500 122.0 710 122.0 710 150"/>
+<path class="kt-e" style="--d:2" pathLength="1" d="M290 210 C290 239.0 150 239.0 150 268"/>
+<path class="kt-e" style="--d:2" pathLength="1" d="M290 210 C290 239.0 400 239.0 400 268"/>
+<path class="kt-e" style="--d:2" pathLength="1" d="M710 210 C710 239.0 610 239.0 610 268"/>
+<path class="kt-e" style="--d:2" pathLength="1" d="M710 210 C710 239.0 860 239.0 860 268"/>
+<path class="kt-e" style="--d:3" pathLength="1" d="M150 328 C150 353.0 150 353.0 150 378"/>
+<g class="kt-op" style="--d:1"><circle cx="500" cy="122" r="13"/><text x="500" y="127">÷</text></g>
+<g class="kt-op" style="--d:2"><circle cx="710" cy="238" r="13"/><text x="710" y="243">×</text></g>
+<path class="kt-e" style="--d:4" pathLength="1" d="M150 438 L150 456 M24 456 L516 456"/>
+<g class="kt-n gold" style="--d:0"><title>Delivered revenue ÷ active customers</title><rect x="325.0" y="34" width="350" height="68" rx="14"/><text class="kt-l" x="500" y="55">North Star · revenue per active customer</text><text class="kt-v" x="500" y="84" data-to="141.62" data-fmt="r2">R$141.62</text></g>
+<g class="kt-n " style="--d:1"><title>Distinct customers with a delivered order</title><rect x="190.0" y="150" width="200" height="60" rx="14"/><text class="kt-l" x="290" y="171">Active customers</text><text class="kt-v" x="290" y="196" data-to="93358" data-fmt="int">93,358</text></g>
+<g class="kt-n " style="--d:1"><title>All delivered order revenue</title><rect x="610.0" y="150" width="200" height="60" rx="14"/><text class="kt-l" x="710" y="171">Delivered revenue</text><text class="kt-v" x="710" y="196" data-to="13.22" data-fmt="m2">R$13.22M</text></g>
+<g class="kt-n " style="--d:2"><title>Average customers making a first delivered purchase each month</title><rect x="55.0" y="268" width="190" height="60" rx="14"/><text class="kt-l" x="150" y="289">New customers / month</text><text class="kt-v" x="150" y="314" data-to="4059" data-fmt="int">4,059</text></g>
+<g class="kt-n weak" style="--d:2"><title>Customers with more than one delivered order</title><rect x="305.0" y="268" width="190" height="60" rx="14"/><text class="kt-l" x="400" y="289">Repeat purchase rate</text><text class="kt-v" x="400" y="314" data-to="3.0" data-fmt="p2">3.00%</text></g>
+<g class="kt-n " style="--d:2"><title>Delivered revenue ÷ delivered orders</title><rect x="515.0" y="268" width="190" height="60" rx="14"/><text class="kt-l" x="610" y="289">Average order value</text><text class="kt-v" x="610" y="314" data-to="137.04" data-fmt="r2">R$137.04</text></g>
+<g class="kt-n " style="--d:2"><title>Distinct delivered orders</title><rect x="765.0" y="268" width="190" height="60" rx="14"/><text class="kt-l" x="860" y="289">Delivered orders</text><text class="kt-v" x="860" y="314" data-to="96478" data-fmt="int">96,478</text></g>
+<g class="kt-n syn" style="--d:3"><title>Sessions with a purchase ÷ sessions started (synthetic)</title><rect x="32.0" y="378" width="236" height="60" rx="14"/><text class="kt-l" x="150" y="399">Visit → purchase conversion</text><text class="kt-v" x="150" y="424" data-to="9.48" data-fmt="p2">9.48%</text></g>
+<g class="kt-f" style="--d:4;--k:0"><rect x="24" y="470" width="92" height="48" rx="10"/><text class="kt-fl" x="70" y="487">Visit</text><text class="kt-fv" x="70" y="508">500,000</text></g>
+<g class="kt-f leak" style="--d:4;--k:1"><rect x="124" y="470" width="92" height="48" rx="10"/><text class="kt-fl" x="170" y="487">Product view</text><text class="kt-fv" x="170" y="508">405,699</text></g>
+<g class="kt-f leak" style="--d:4;--k:2"><rect x="224" y="470" width="92" height="48" rx="10"/><text class="kt-fl" x="270" y="487">Add to cart</text><text class="kt-fv" x="270" y="508">151,078</text></g>
+<g class="kt-f" style="--d:4;--k:3"><rect x="324" y="470" width="92" height="48" rx="10"/><text class="kt-fl" x="370" y="487">Checkout</text><text class="kt-fv" x="370" y="508">81,736</text></g>
+<g class="kt-f" style="--d:4;--k:4"><rect x="424" y="470" width="92" height="48" rx="10"/><text class="kt-fl" x="470" y="487">Purchase</text><text class="kt-fv" x="470" y="508">47,418</text></g>
+<g class="kt-leak" style="--d:5"><path d="M216 494 L224 494" /><text x="220" y="540">−62.76% view → cart</text></g>
+<text class="kt-tag" x="530" y="500" text-anchor="start" style="text-anchor:start">synthetic sessions</text>
+<text class="kt-tag" x="860" y="352">real Olist orders · R$</text>
+</svg></div>
+        <div class="kt-narrow"><ul class="kt-tree" role="list"><li class="gold"><span>North Star · revenue per active customer</span><b>R$141.62</b><ul><li><span>Active customers</span><b>93,358</b><ul><li><span>New customers / month</span><b>4,059</b><ul><li class="syn"><span>Visit → purchase conversion</span><b>9.48%</b><ul><li class="syn"><span>Funnel (synthetic sessions)</span><b class="kt-fun">500,000 → 405,699 → <em>151,078</em> → 81,736 → 47,418</b><small>−62.76% between product view and cart</small></li></ul></li></ul></li><li class="weak"><span>Repeat purchase rate</span><b>3.00%</b></li></ul></li><li><span>Delivered revenue</span><b>R$13.22M</b><ul><li><span>Average order value</span><b>R$137.04</b></li><li><span>Delivered orders</span><b>96,478</b></li></ul></li></ul></li></ul></div>
+        <p class="kt-take"><b>Two weak drivers:</b> almost no one comes back (3.00% repeat purchase rate), and most product viewers never reach the cart (62.76% leak). That is why the decisions start there, not with personalization.</p>
+        <div class="kt-foot"><button type="button" class="kt-again" id="ktAgain">↻ Draw it again</button><span>Revenue, customers and orders: real Olist orders (R$). Conversion and funnel: synthetic sessions. Delivered revenue ≈ order value × orders. <a href="https://github.com/ANTO-ABRAHAM-AJ/Omnichannel-Retail-Growth-Experimentation-Engine-ORGEE/blob/main/06_Customer_Product_Analytics/06_KPI_Tree_Results.md" target="_blank" rel="noopener">Source: ORGEE Phase 6 KPI tree ↗</a></span></div>
       </div>
     </div>
   </section>
@@ -1005,5 +1094,31 @@ g.querySelector('.gbtn').addEventListener('click',()=>{g.classList.add('done');i
     if(n!==last){ dots.forEach((c,k)=>c.classList.toggle('on',k<n)); last=n; } }
   lay(); upd(); addEventListener('scroll',upd,{passive:true}); addEventListener('resize',()=>{ lay(); upd(); }); addEventListener('load',()=>{ lay(); upd(); });
 })();
-</script><script id="x24js">(()=>{const S={"card": "<rect pathLength=\"1\" x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2.5\"/><circle pathLength=\"1\" cx=\"9\" cy=\"11\" r=\"2\"/><path pathLength=\"1\" d=\"M6.3 16c.6-1.3 1.6-2 2.7-2s2.1.7 2.7 2M14 10h4M14 13.5h4\"/>", "audit": "<circle pathLength=\"1\" cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path pathLength=\"1\" d=\"m15 15 5.5 5.5M8 10.6l1.8 1.8 3.2-3.3\"/>"};const add=()=>{document.querySelectorAll("footer a,footer button,#contact .actions a,#contact .actions button").forEach(el=>{if(el.querySelector(".x24i"))return;const t=el.textContent.trim();const k=/^audit-my-numbers/.test(t)?"audit":/^Save my contact/.test(t)?"card":null;if(!k)return;el.insertAdjacentHTML("afterbegin",'<svg class="x24i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+S[k]+'</svg>');});};addEventListener("load",()=>{add();setTimeout(add,1500);});})();</script></body>
+</script><script id="x24js">(()=>{const S={"card": "<rect pathLength=\"1\" x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2.5\"/><circle pathLength=\"1\" cx=\"9\" cy=\"11\" r=\"2\"/><path pathLength=\"1\" d=\"M6.3 16c.6-1.3 1.6-2 2.7-2s2.1.7 2.7 2M14 10h4M14 13.5h4\"/>", "audit": "<circle pathLength=\"1\" cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path pathLength=\"1\" d=\"m15 15 5.5 5.5M8 10.6l1.8 1.8 3.2-3.3\"/>"};const add=()=>{document.querySelectorAll("footer a,footer button,#contact .actions a,#contact .actions button").forEach(el=>{if(el.querySelector(".x24i"))return;const t=el.textContent.trim();const k=/^audit-my-numbers/.test(t)?"audit":/^Save my contact/.test(t)?"card":null;if(!k)return;el.insertAdjacentHTML("afterbegin",'<svg class="x24i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+S[k]+'</svg>');});};addEventListener("load",()=>{add();setTimeout(add,1500);});})();</script><script id="x47js">
+(()=>{const card=document.getElementById('ktCard'); if(!card) return;
+ const still=()=>document.documentElement.classList.contains('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const vals=[...card.querySelectorAll('.kt-v[data-to]')];
+ const fmt=(v,f)=>f==='int'?Math.round(v).toLocaleString('en-US'):f==='p2'?v.toFixed(2)+'%':f==='r2'?'R$'+v.toFixed(2):'R$'+v.toFixed(2)+'M';
+ const lis=[...card.querySelectorAll('.kt-tree li')];
+ let timers=[];
+ function count(el,delay){ const to=+el.dataset.to, f=el.dataset.fmt, t0=performance.now()+delay, dur=900;
+   el.textContent=fmt(0,f);
+   const step=now=>{ const k=Math.min(1,Math.max(0,(now-t0)/dur)); const e=1-Math.pow(1-k,3); el.textContent=fmt(to*e,f); if(k<1) requestAnimationFrame(step); else el.textContent=fmt(to,f); };
+   requestAnimationFrame(step); }
+ function play(){
+   timers.forEach(clearTimeout); timers=[];
+   card.classList.remove('kt-run','kt-done','kt-arm');
+   if(still()) return;
+   card.classList.add('kt-arm'); void card.offsetWidth; card.classList.add('kt-run');
+   vals.forEach(v=>{ const lv=+getComputedStyle(v.parentNode).getPropertyValue('--d')||0; count(v,lv*450+250); });
+   lis.forEach((li,i)=>{ li.style.transitionDelay=(i*.12)+'s'; });
+   timers.push(setTimeout(()=>card.classList.add('kt-done'),2900));
+ }
+ let seen=false;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!seen){ seen=true; play(); io.disconnect(); } }),{threshold:.35});
+ io.observe(card);
+ document.getElementById('ktAgain').addEventListener('click',play);
+})();
+</script>
+</body>
 </html>
