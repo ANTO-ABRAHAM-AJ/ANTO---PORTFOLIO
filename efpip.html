@@ -613,7 +613,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
       <div class="nums">
         <div class="num rv" style="--i:0"><b data-rc="EFPIP · payments|PaySim simulated payments, 6,362,620 rows|Loaded into a SQL Server star schema (1 fact, 5 dimensions)|Row counts reconciled from raw file to fact table" data-sql="efpip_kpi1" tabindex="0" data-count="6.36" data-dec="2" data-suffix="M">6.36<small>M</small></b><span>payments analyzed</span></div>
         <div class="num rv" style="--i:1"><b data-rc="EFPIP · frauds|Transactions labeled fraud in the fact table|T-SQL count grouped by the fraud label|6,362,620 ÷ 8,213 ≈ 1 fraud in every 775" data-sql="efpip_kpi1" tabindex="0" data-count="8213" data-comma="1">8,213</b><span>frauds, 1 in every 775</span></div>
-        <div class="num rv" style="--i:2"><b data-rc="EFPIP · value lost|Sum of fraudulent transaction amounts|T-SQL aggregation over the fact table|12.06B ÷ 8,213 ≈ 1.47M average per fraud" data-sql="efpip_kpi4" tabindex="0" data-count="12.06" data-dec="2" data-suffix="B">12.06<small>B</small></b><span>value lost to fraud</span></div>
+        <div class="num rv" style="--i:2"><b data-rc="EFPIP · value lost|Sum of fraudulent transaction amounts|T-SQL aggregation over the fact table|12.06B ÷ 8,213 ≈ 1.47M average per fraud" data-sql="efpip_kpi4" tabindex="0" data-count="12.06" data-dec="2" data-suffix="B">12.06<small>B</small></b><span>value lost to fraud (simulated units)</span></div>
         <div class="num alert rv" style="--i:3"><b data-rc="EFPIP · existing rule|PaySim's built-in fraud flag (the rule)|Frauds the rule flagged, counted in SQL|16 of 8,213 = 0.2% caught" data-sql="efpip_kpi5" tabindex="0" data-count="16">16</b><span>frauds the existing rule caught</span></div>
       </div>
 
@@ -770,7 +770,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
       <div class="matrix rv">
         <div></div><div class="ax top">Low effort</div><div class="ax top">Medium effort</div><div class="ax top">High effort</div>
         <div class="ax">High impact</div>
-        <div class="cell win"><div class="tag">Quick win · start here</div><div class="rec"><b>Monitor high-value payments</b><span>Start with TRANSFER and CASH_OUT, where all fraud occurs</span></div></div>
+        <div class="cell win"><div class="tag">Quick win · start here</div><div class="rec"><b>Monitor high-value payments</b><span>Start with TRANSFER and CASH_OUT, where all fraud occurs in this data</span></div></div>
         <div class="cell"><div class="rec"><b>Verify by risk level</b><span>Standard, extra monitoring, or identity check by score</span></div><div class="rec"><b>Live fraud dashboards</b><span>Trends, hotspots and high-risk patterns for operations</span></div></div>
         <div class="cell"><div class="rec"><b>Score every payment</b><span>Random Forest alongside business rules</span></div></div>
         <div class="ax">Medium impact</div>
