@@ -2380,7 +2380,7 @@ ORDER BY area_type, rank_in_type;`},
     rBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===k));
     const eye=$('scr'); eye.dataset.text=r.eye; eye.textContent=r.eye;
     const ri=$('rIntro'); ri.style.opacity=0; setTimeout(()=>{ ri.textContent=r.intro; ri.style.opacity=1; },reduce?0:200);
-    $('rStart').innerHTML='<b>Start here</b>'+r.start.map(([t,h])=>`<a href="${h}">${t} →</a>`).join('')+'<span class="rs-cases">Cases: <a href="efpip.html">EFPIP</a><i>·</i><a href="orgee.html">ORGEE</a><i>·</i><a href="pulse.html">PULSE</a></span><a href="#quick" data-q="1">30-second view →</a>';
+    $('rStart').innerHTML='<b>Start here</b>'+r.start.map(([t,h])=>`<a href="${h}">${t} →</a>`).join('')+'<a href="#quick" data-q="1">30-second view →</a>';
     const q=$('rStart').querySelector('[data-q]'); if(q) q.addEventListener('click',e=>{ e.preventDefault(); $('openQuick').click(); });
     if(save){ try{ localStorage.setItem('aa_role',k); }catch(e){} try{ const u=new URL(location.href); u.searchParams.set('role',k); history.replaceState(null,'',u); }catch(e){} }
   }
