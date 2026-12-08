@@ -831,6 +831,7 @@ html.calm .x37l::before,html.calm .x37l::after{transition:none}
 @media (prefers-reduced-motion:reduce){.x37l::before,.x37l::after{transition:none}}
 @media (max-width:760px){.x37ev{grid-template-columns:1fr}.x37card{padding:16px}.x37r{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)}.x37c{padding:8px 10px}.x37c b{font-size:15px}.x37l{margin:0 3px}}
 </style>
+<style id="x72css">.starthere .rs-cases{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}.starthere .rs-cases a{margin:0}.starthere .rs-cases i{font-style:normal;opacity:.5}</style>
 <style id="x11css">
 .x11prog{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--mantle,#2A4A9B),var(--gold));z-index:200;pointer-events:none}
 .x11art{max-width:720px}
@@ -2369,17 +2370,17 @@ ORDER BY area_type, rank_in_type;`},
   /* ===== role switcher: ?role=ba|pa|ga is shareable ===== */
   const ROLES={
     ba:{eye:'Business Analyst · Requirements to decisions',intro:"I'm Anto, an EEE undergraduate at Amrita Vishwa Vidyapeetham. I turn business questions into requirements, analysis and clear decisions, and I don't trust a number until I've checked it.",
-        start:[['BA toolkit','ba.html'],['PULSE case study','pulse.html'],['30-second view','#quick']]},
+        start:[['BA toolkit','ba.html']]},
     pa:{eye:'Product Analyst · Funnels, experiments, growth',intro:"I'm Anto, an EEE undergraduate at Amrita Vishwa Vidyapeetham. I measure how products really perform and grow, through funnels, A/B tests, retention and customer segments, and I report a \"no\" as clearly as a \"yes\".",
-        start:[['ORGEE case study','orgee.html'],['A/B calculator','#abcard'],['EFPIP case study','efpip.html']]},
+        start:[['A/B calculator','#abcard']]},
     da:{eye:'Data Analyst · SQL, Python, Power BI',intro:"I'm Anto, an EEE undergraduate at Amrita Vishwa Vidyapeetham. I turn raw data into trusted answers with SQL, Python and Power BI, and I reconcile key dashboard figures back to SQL.",
-        start:[['SQL playground','#play'],['EFPIP case study','efpip.html'],['PULSE case study','pulse.html']]}};
+        start:[['SQL playground','#play']]}};
   const rBtns=[...document.querySelectorAll('.roles button')];
   function setRole(k,save){ const r=ROLES[k]; if(!r) return;
     rBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===k));
     const eye=$('scr'); eye.dataset.text=r.eye; eye.textContent=r.eye;
     const ri=$('rIntro'); ri.style.opacity=0; setTimeout(()=>{ ri.textContent=r.intro; ri.style.opacity=1; },reduce?0:200);
-    $('rStart').innerHTML='<b>Start here</b>'+r.start.map(([t,h])=>`<a href="${h}"${h==='#quick'?' data-q="1"':''}>${t} →</a>`).join('');
+    $('rStart').innerHTML='<b>Start here</b>'+r.start.map(([t,h])=>`<a href="${h}">${t} →</a>`).join('')+'<span class="rs-cases">Cases: <a href="efpip.html">EFPIP</a><i>·</i><a href="orgee.html">ORGEE</a><i>·</i><a href="pulse.html">PULSE</a></span><a href="#quick" data-q="1">30-second view →</a>';
     const q=$('rStart').querySelector('[data-q]'); if(q) q.addEventListener('click',e=>{ e.preventDefault(); $('openQuick').click(); });
     if(save){ try{ localStorage.setItem('aa_role',k); }catch(e){} try{ const u=new URL(location.href); u.searchParams.set('role',k); history.replaceState(null,'',u); }catch(e){} }
   }
