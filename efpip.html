@@ -621,12 +621,12 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
     <h1 class="reveal-up" style="--i:1">EFPIP</h1>
     <div class="full reveal-up" style="--i:2">Enterprise FinTech Payment Intelligence Platform</div>
     <p class="q reveal-up" style="--i:3">Can a model catch the fraud an existing rule misses, and can we trust it?</p>
-    <p class="rtime reveal-up" style="--i:3"><span>5 min read</span><a href="#decisions">Jump to the recommendations →</a></p>
+    <p class="rtime reveal-up" style="--i:3"><span>5 min read</span><a href="#decisions">Jump to the recommendations →</a><a href="https://efpip-fraud-risk.streamlit.app/" target="_blank" rel="noopener">Try the live app ↗</a></p>
     <dl class="meta-row reveal-up" style="--i:4">
       <div><dt>Domain</dt><dd>FinTech · payment fraud</dd></div>
       <div><dt>Timeline</dt><dd>Jul – Aug 2026</dd></div>
       <div><dt>Data</dt><dd>PaySim · 6.36M simulated payments</dd></div>
-      <div><dt>Stack</dt><dd>SQL Server · Python · SHAP · Power BI</dd></div>
+      <div><dt>Stack</dt><dd>SQL Server · Python · SHAP · Streamlit · Power BI</dd></div>
     </dl>
     <div class="viewsw reveal-up" style="--i:5"><span>Read as</span><div class="seg" role="group" aria-label="Reading depth" id="viewsw"><button type="button" data-v="manager" aria-pressed="false">Manager · 2 min</button><button type="button" data-v="analyst" aria-pressed="true">Analyst · full detail</button></div></div>
     <div class="mgrbox"><div class="mh">The 30-second version</div><dl><div><dt>Problem</dt><dd>The existing rule caught only 16 of 8,213 frauds in 6.36M simulated (PaySim) payments.</dd></div><div><dt>Result</dt><dd>A Random Forest catches 85% of fraud with 78% precision, after I removed four leaking features that had inflated recall to 99%.</dd></div><div><dt>Decision</dt><dd>Monitor high-value TRANSFER and CASH_OUT payments now; pilot model scoring with risk-tier checks next.</dd></div></dl></div>
@@ -802,7 +802,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
           <p class="lead" style="margin-top:0">I trained three models (Logistic Regression, Random Forest, XGBoost) on an 80/20 split with SMOTE balancing on the training set. The first Random Forest caught 99.45% of frauds with 95.72% precision (99% in round numbers).</p>
           <p style="color:var(--muted)">SHAP showed it leaned on four balance features, so I checked why. In PaySim, a fraudulent account's balance is often reset to zero whatever the amount: a quirk of the simulator, not real fraud behavior. The model was reading the answer, not learning fraud. That is the leakage: the features gave away the label through a simulator artifact, so the 99% would not hold on real payments.</p>
           <div class="feat"><span>OriginBalanceChange</span><span>AmountToOriginBalanceRatio</span><span>NewBalanceOrig</span><span>BalanceGap</span></div>
-          <p class="story-line">I removed them, retrained, and reported the lower numbers.</p>
+          <p class="story-line">I removed them, retrained, and reported the lower numbers.</p> <p style="color:var(--muted)">Then I re-ran SHAP on the corrected 16-feature model: the sender's starting balance, transfer type and amount lead instead. That corrected model runs in a <a href="https://efpip-fraud-risk.streamlit.app/" target="_blank" rel="noopener">live app ↗</a> that scores one payment, gives an approve or review decision, and shows which factors raised or lowered the risk.</p>
         </div>
         <div class="card rv" style="--i:1">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
@@ -924,7 +924,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
         <div><div class="eyebrow">Next case study</div><h3>ORGEE <em style="color:var(--gold)">· growth experiments</em></h3></div>
         <div style="display:flex;gap:12px;flex-wrap:wrap">
           <a class="btn ghost mag" href="efpip_decision_memo.pdf" target="_blank" rel="noopener">One-page decision memo (PDF) ↓</a>
-          <a class="btn ghost mag" href="https://github.com/ANTO-ABRAHAM-AJ/Enterprise_FinTech_Payment_Intelligence_Platform" target="_blank" rel="noopener">EFPIP on GitHub ↗</a>
+          <a class="btn ghost mag" href="https://efpip-fraud-risk.streamlit.app/" target="_blank" rel="noopener">Live fraud-risk app ↗</a> <a class="btn ghost mag" href="https://github.com/ANTO-ABRAHAM-AJ/Enterprise_FinTech_Payment_Intelligence_Platform" target="_blank" rel="noopener">EFPIP on GitHub ↗</a>
           <a class="btn primary mag" href="orgee.html">Read ORGEE →</a>
         </div>
       </div>
