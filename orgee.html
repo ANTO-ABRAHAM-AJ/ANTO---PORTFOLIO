@@ -676,6 +676,72 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
 .ts-again{font:inherit;font-size:13px;color:var(--ink);background:transparent;border:1px solid var(--line,rgba(126,162,255,.25));border-radius:999px;padding:6px 14px;cursor:pointer}
 @media (max-width:760px){.ts-grid{grid-template-columns:1fr;gap:18px}#testsize .ts-card{padding:18px 14px 14px}}
 </style>
+<style id="x80css">
+#promise .pr-card{margin-top:28px;background:var(--panel,#0E1530);border:1px solid var(--line);border-radius:22px;padding:22px 26px 18px}
+.pr-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pr-tab{font:500 13px var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.pr-tab[aria-pressed="true"]{background:rgba(230,198,110,.12);border-color:var(--gold)}
+.pr-tab:hover,.pr-seg button:hover{border-color:var(--gold)}
+.pr-view[hidden]{display:none}
+.pr-svg{display:block;width:100%;height:auto;overflow:visible}
+.pr-svg .pr-ax{stroke:var(--line);stroke-width:1}
+.pr-svg .pr-gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+.pr-svg text{font:500 12px var(--body);fill:var(--muted)}
+.pr-svg .pr-tk{font:500 11px var(--mono)}
+.pr-svg .pr-ln{fill:none;stroke:var(--sky);stroke-width:2.5;stroke-linejoin:round}
+.pr-svg .pr-dot{fill:var(--sky);stroke:var(--panel-solid);stroke-width:2}
+.pr-svg .pr-dot.late{fill:var(--red)}
+.pr-svg .pr-pline{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4}
+.pr-svg .pr-plbl{fill:var(--gold);font-weight:600}
+.pr-svg .pr-zone{fill:rgba(255,122,122,.07)}
+.pr-svg .pr-val{font:600 11.5px var(--mono);fill:var(--ink)}
+.pr-svg .pr-val.late{fill:var(--red)}
+.pr-svg.nar text{font-size:15px}.pr-svg.nar .pr-tk{font-size:14px}.pr-svg.nar .pr-val{font-size:15px}
+.pr-svg .pr-ln{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.2s ease}
+.pr-svg.pre .pr-ln{stroke-dashoffset:1}
+.pr-svg .pr-dot,.pr-svg .pr-val{transition:opacity .5s ease;transition-delay:calc(var(--k,0)*45ms + .2s)}
+.pr-svg.pre .pr-dot,.pr-svg.pre .pr-val{opacity:0}
+.pr-say{margin:14px 0 0;color:var(--ink);font-size:15px;line-height:1.6}
+.pr-say b{color:var(--gold);font-weight:600}
+.pr-bands{display:grid;gap:14px}
+.pr-band{display:grid;grid-template-columns:92px 1fr;gap:4px 14px;align-items:center}
+.pr-band>span{font:500 12.5px var(--mono);color:var(--muted);grid-row:span 2}
+.pr-bar{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.pr-bar i{display:block;height:12px;border-radius:999px;width:var(--w);background:var(--sky);transition:width 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--k,0)*90ms)}
+.pr-bar.late i{background:var(--red)}
+.pr-bar b{font:600 13px var(--mono);color:var(--ink);white-space:nowrap}
+.pr-bar small{white-space:nowrap}
+.pr-bar.late b{color:var(--red)}
+.pr-bands.pre .pr-bar i{width:0}
+.pr-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin-bottom:14px}
+.pr-key i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--sky);margin-right:6px;vertical-align:-1px}
+.pr-key .late i{background:var(--red)}
+.pr-sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}
+.pr-ctl label,.pr-ctl .pr-lab{display:block;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.pr-seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.pr-seg button{font:500 13px var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.pr-seg button[aria-pressed="true"]{background:rgba(230,198,110,.12);border-color:var(--gold)}
+.pr-ctl input[type=range]{width:100%;accent-color:var(--gold)}
+.pr-kv{display:flex;justify-content:space-between;font:500 12px var(--mono);color:var(--muted);margin-top:4px}
+.pr-facts{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px;color:var(--muted)}
+.pr-facts b{color:var(--ink);font-family:var(--mono);font-weight:600}
+.pr-out{display:grid;gap:14px}
+.pr-pol{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center;font-size:14px}
+.pr-pol span{color:var(--muted)}
+.pr-pol.win span{color:var(--ink);font-weight:600}
+.pr-pol .tr{height:14px;border-radius:999px;background:rgba(126,162,255,.08);overflow:hidden}
+.pr-pol .tr i{display:block;height:100%;border-radius:999px;width:var(--w);background:var(--muted);transition:width .6s ease}
+.pr-pol.win .tr i{background:var(--gold)}
+.pr-pol.base .tr i{background:var(--red)}
+.pr-pol b{font:600 14px var(--mono);color:var(--ink);text-align:right}
+.pr-pol.win b{color:var(--gold)}
+.pr-verdict{margin:6px 0 0;font-size:15px;line-height:1.6;color:var(--ink)}
+.pr-verdict b{color:var(--gold)}
+.pr-take{margin:16px 0 10px;color:var(--muted);font-size:15px;line-height:1.6}.pr-take b{color:var(--ink)}
+.pr-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted);line-height:1.5}
+.pr-foot a{color:var(--sky)}
+@media (max-width:760px){.pr-bar small{display:none}#promise .pr-card{padding:18px 14px 14px}.pr-sim{grid-template-columns:1fr;gap:20px}.pr-pol{grid-template-columns:110px 1fr 56px;gap:8px;font-size:13px}.pr-band{grid-template-columns:1fr}.pr-band>span{grid-row:auto}}
+</style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -688,6 +754,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
       <li class="hide"><a href="#verdicts">Verdicts</a></li>
       <li class="hide"><a href="#funnel">Funnel</a></li>
       <li class="hide"><a href="#experiment">Experiment</a></li>
+      <li class="hide"><a href="#promise">Promise</a></li>
       <li class="hide"><a href="#decisions">Decisions</a></li>
       <li class="navx"><span class="batt" id="batt" aria-hidden="true"><span class="bcell"><i></i></span><b>charging 4%</b></span><button class="calmbtn" id="calmBtn" type="button" aria-pressed="false" title="Turn animations off for a quick, calm read">Calm mode</button></li>
       <li><a class="pill" href="index.html#work">← All work</a></li>
@@ -701,15 +768,15 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
     <h1 class="reveal-up" style="--i:1">ORGEE</h1>
     <div class="full reveal-up" style="--i:2">Omnichannel Retail &amp; Growth Experimentation Engine</div>
     <p class="q reveal-up" style="--i:3">Of five growth ideas, which ones does the data actually support?</p>
-    <p class="rtime reveal-up" style="--i:3"><span>6 min read</span><a href="#decisions">Jump to the five decisions →</a></p>
+    <p class="rtime reveal-up" style="--i:3"><span>7 min read</span><a href="#decisions">Jump to the five decisions →</a></p>
     <dl class="meta-row reveal-up" style="--i:4">
       <div><dt>Domain</dt><dd>E-commerce · growth</dd></div>
       <div><dt>Timeline</dt><dd>Aug – Sep 2026</dd></div>
-      <div><dt>Data</dt><dd>99,441 real Olist orders for revenue, retention and customer value; 500,000 synthetic shopping sessions for the funnel, campaigns and A/B test</dd></div>
+      <div><dt>Data</dt><dd>99,441 real Olist orders for revenue, retention and customer value; 500,000 synthetic shopping sessions for the funnel, campaigns and A/B test; 95,824 real delivered orders for the delivery-promise study</dd></div>
       <div><dt>Stack</dt><dd>SQL Server · Python · A/B testing · Power BI</dd></div>
     </dl>
     <div class="viewsw reveal-up" style="--i:5"><span>Read as</span><div class="seg" role="group" aria-label="Reading depth" id="viewsw"><button type="button" data-v="manager" aria-pressed="false">Manager · 2 min</button><button type="button" data-v="analyst" aria-pressed="true">Analyst · full detail</button></div></div>
-    <div class="mgrbox"><div class="mh">The 30-second version</div><dl><div><dt>Problem</dt><dd>Five popular growth ideas, including personalized recommendations. Which does the data support?</dd></div><div><dt>Result</dt><dd>Three of five were rejected. Personalized recommendations lost to a best-sellers list offline (Hit Rate@5 0.07% vs 1.07%), and the A/B test showed no significant difference (treatment 2.06% vs control 2.16%, p = 0.81). The biggest leak is product view to cart (62.76%).</dd></div><div><dt>Decision</dt><dd>Fix product pages and the first month after purchase first. Do not ship the recommendation engine.</dd></div></dl></div>
+    <div class="mgrbox"><div class="mh">The 30-second version</div><dl><div><dt>Problem</dt><dd>Five popular growth ideas, including personalized recommendations. Which does the data support?</dd></div><div><dt>Result</dt><dd>Three of five were rejected. Personalized recommendations lost to a best-sellers list offline (Hit Rate@5 0.07% vs 1.07%), and the A/B test showed no significant difference (treatment 2.06% vs control 2.16%, p = 0.81). The biggest leak in the simulated funnel is product view to cart (62.76%). On real orders, a broken delivery promise costs 1.25 stars at the same delivery time.</dd></div><div><dt>Decision</dt><dd>Fix the first month after purchase, protect delivery promises with a storm-week buffer, and check product pages on real traffic. Do not ship the recommendation engine.</dd></div></dl></div>
   <a class="x19ft" href="index.html#four"><span>In the four kinds of analytics:</span><b>Descriptive</b><b>Diagnostic</b><em>see all four →</em></a></header>
 <div class="guess rv" data-deep data-kind="count" data-actual="2" data-max="5" data-init="4"><div class="gbox">
   <div class="gk">Guess first · then read on</div>
@@ -901,16 +968,69 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
     </div>
   </section>
 
+<section id="promise">
+    <div class="wrap">
+      <div class="eyebrow rv">05b · Back to the real orders</div>
+      <h2 class="rv">Customers forgive a slow delivery. <em>Not a broken promise.</em></h2>
+      <p class="lead rv">Every Olist order shows a promised delivery date. Two customers can wait the same 20 days, one promised 25 and the other 15. If they rate the order differently, the difference comes from the promise, not the wait. I tested this on 95,824 real delivered and reviewed orders.</p>
+      <div class="nums">
+        <div class="num alert rv" style="--i:0"><b tabindex="0">−1.25<small>★</small></b><span>when the promise breaks, same route and same wait</span></div>
+        <div class="num rv" style="--i:1"><b tabindex="0">42.4<small>%</small></b><span>of broken promises fall in 8 of 83 weeks</span></div>
+        <div class="num rv" style="--i:2"><b tabindex="0">~30<small>%</small></b><span>fewer broken promises with a storm rule (2018 test)</span></div>
+        <div class="num rv" style="--i:3"><b tabindex="0">2,353</b><span>extra 1–2 star reviews caused by broken promises</span></div>
+      </div>
+      <div class="pr-card rv" id="prCard">
+        <div class="pr-tabs" role="group" aria-label="Choose a view">
+          <button type="button" class="pr-tab" data-v="1" aria-pressed="true">① The cliff</button>
+          <button type="button" class="pr-tab" data-v="2" aria-pressed="false">② Same wait, different promise</button>
+          <button type="button" class="pr-tab" data-v="3" aria-pressed="false">③ Try the storm rule</button>
+        </div>
+        <div class="pr-view" data-v="1">
+          <svg class="pr-svg pre" id="prCliff" viewBox="0 0 760 300" role="img" aria-labelledby="prCliffT prCliffD"><title id="prCliffT">Average rating by days before or after the promised date</title><desc id="prCliffD">Ratings stay near 4.1 to 4.3 stars for orders arriving 1 to 7 days early, are 4.04 on the promised day, then fall: 3.73 one day late, 3.18 two days late, 2.68 three days late, 1.81 six days late.</desc></svg>
+          <p class="pr-say">Arriving a week early earns almost no extra credit (4.26★ vs 4.16★ one day early). Arriving <b>one day late</b> costs 0.3 stars, and at <b>three days late</b> half of all reviews are 1 or 2 stars.</p>
+        </div>
+        <div class="pr-view" data-v="2" hidden>
+          <div class="pr-key"><span><i></i>Arrived by the promised date</span><span class="late"><i></i>Arrived after it</span></div>
+          <div class="pr-bands pre" id="prBands"></div>
+          <p class="pr-say">In every band, the late orders waited just as long but scored about <b>a full star lower</b>. Matched on the same route and the same exact delivery days (665 groups, 4,429 late orders), a broken promise costs <b>1.25 stars</b> and adds <b>36.88 points</b> of 1–2 star reviews.</p>
+        </div>
+        <div class="pr-view" data-v="3" hidden>
+          <div class="pr-sim">
+            <div class="pr-ctl">
+              <span class="pr-lab" id="prThrL">Call it a storm when the backlog is in the</span>
+              <div class="pr-seg" role="group" aria-labelledby="prThrL" id="prThr">
+                <button type="button" data-t="60" aria-pressed="false">Top 40%</button>
+                <button type="button" data-t="70" aria-pressed="false">Top 30%</button>
+                <button type="button" data-t="80" aria-pressed="true">Top 20%</button>
+              </div>
+              <label for="prK">Extra days on storm days</label>
+              <input type="range" id="prK" min="0" max="3" step="1" value="3" aria-valuetext="10 days">
+              <div class="pr-kv"><span>3</span><span>5</span><span>7</span><span>10</span></div>
+              <ul class="pr-facts" id="prFacts"></ul>
+            </div>
+            <div>
+              <div class="pr-out" aria-live="polite" id="prOut"></div>
+              <p class="pr-verdict" id="prVerdict"></p>
+            </div>
+          </div>
+        </div>
+        <p class="pr-take"><b>Why storms:</b> most broken promises come in a few bad weeks (late February to mid-March 2018 reached 26% late in one week). The warning sign is visible on the day of purchase: when many parcels are already in transit, new orders break their promise about 3 times as often (12.92% vs 4.10%). The rule was set on 2017 data and tested on 52,462 orders from 2018. Longer promises may cost some sales, which Olist's data can't measure, so it is a trade-off to test, not a free win.</p>
+        <div class="pr-foot"><button type="button" class="ts-again" id="prAgain">↻ Play it again</button><span>Real Olist orders, delivered and reviewed. SQL Server results, checked against Python. <a href="https://github.com/ANTO-ABRAHAM-AJ/Omnichannel-Retail-Growth-Experimentation-Engine-ORGEE/blob/main/11_Delivery_Promise_Analytics/README.md" target="_blank" rel="noopener">Phase 11 on GitHub ↗</a></span></div>
+      </div>
+    </div>
+  </section>
+
   <section id="decisions">
     <div class="wrap">
       <div class="eyebrow rv">06 · What management should do</div>
-      <h2 class="rv">Five decisions, <em>including one "no".</em></h2>
+      <h2 class="rv">Six decisions, <em>including one "no".</em></h2>
       <div class="recs">
-        <div class="reco rv"><div class="ic">🛒</div><div><b>Fix the product-view-to-cart step first</b><span>It loses 62.76% of product-viewing sessions, the largest leak in the funnel.</span></div><span class="prio">High</span></div>
+        <div class="reco rv"><div class="ic">🛒</div><div><b>Check the product-view-to-cart step first</b><span>It is the largest leak in the simulated funnel (62.76% of product-viewing sessions). Confirm it on real traffic before investing.</span></div><span class="prio">High</span></div>
         <div class="reco rv" style="--i:1"><div class="ic">🔁</div><div><b>Rebuild the first month after purchase</b><span>Only 0.48% return in month one. Second-order incentives belong here.</span></div><span class="prio">High</span></div>
         <div class="reco rv" style="--i:2"><div class="ic">💎</div><div><b>Spend retention money by segment</b><span>Champions are worth 10.07× at-risk customers; the top 10% bring 41.14% of revenue.</span></div><span class="prio">High</span></div>
         <div class="reco rv" style="--i:3"><div class="ic">🚫</div><div><b>Don't deploy the current recommendation engine</b><span>It trailed best-sellers offline (Hit Rate@5 0.07% vs 1.07%, scored on real Olist purchases by 14,490 customers) and showed no significant difference in the A/B test (p = 0.81). The A/B test was underpowered, so the offline result is the stronger evidence. Treat it as research.</span></div><span class="prio">High</span></div>
-        <div class="reco rv" style="--i:4"><div class="ic">📣</div><div><b>Test before moving marketing budget</b><span>No channel is meaningfully better in the simulated data, so test on real campaign data before shifting spend.</span></div><span class="prio med">Medium</span></div>
+        <div class="reco rv" style="--i:4"><div class="ic">📦</div><div><b>Protect the delivery promise, add buffer only in storm weeks</b><span>On real orders, a broken promise costs 1.25 stars at the same delivery time. A backlog-triggered buffer broke about 30% fewer promises in the 2018 test. Run it as an A/B test that also tracks conversion.</span></div><span class="prio">High</span></div>
+        <div class="reco rv" style="--i:5"><div class="ic">📣</div><div><b>Test before moving marketing budget</b><span>No channel is meaningfully better in the simulated data, so test on real campaign data before shifting spend.</span></div><span class="prio med">Medium</span></div>
       </div>
     </div>
   </section>
@@ -1227,6 +1347,58 @@ g.querySelector('.gbtn').addEventListener('click',()=>{g.classList.add('done');i
  let rw=0; addEventListener('resize',()=>{ clearTimeout(rw); rw=setTimeout(()=>{ size(); draw(k); },150); });
  let seen=false;
  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!seen){ seen=true; size(); pop(); io.disconnect(); } }),{threshold:.35});
+ io.observe(card);
+})();
+</script>
+<script id="x80js">
+(()=>{const card=document.getElementById('prCard'); if(!card) return;
+ const still=()=>document.documentElement.classList.contains('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const CLIFF=[[-7,4.26],[-6,4.25],[-5,4.20],[-4,4.15],[-3,4.12],[-2,4.12],[-1,4.16],[0,4.04],[1,3.73],[2,3.18],[3,2.68],[4,2.50],[5,2.19],[6,1.81],[7,1.92]];
+ const BANDS=[['10–14',4.28,24211,3.21,250],['15–19',4.17,12421,2.90,347],['20–24',4.05,5889,2.91,846],['25–29',3.88,2178,2.43,1211],['30–34',3.79,725,2.05,1061]];
+ const GRID={"60":{"3":[36.41,24.53,6.4,6.6],"5":[36.41,25.25,5.75,6.14],"7":[36.41,25.98,5.1,5.69],"10":[36.41,27.07,4.47,5.06]},"70":{"3":[28.94,24.3,6.57,6.79],"5":[28.94,24.88,6.0,6.38],"7":[28.94,25.46,5.42,6.01],"10":[28.94,26.33,4.85,5.47]},"80":{"3":[21.88,24.09,6.74,6.99],"5":[21.88,24.53,6.26,6.6],"7":[21.88,24.96,5.78,6.32],"10":[21.88,25.62,5.29,5.91]}}, KS=['3','5','7','10'], BASE={promise:23.43,broken:7.61};
+ const NS='http://www.w3.org/2000/svg', el=(t,a,p)=>{const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e;};
+ // ---- view 1: the cliff ----
+ const svg=document.getElementById('prCliff');
+ function drawCliff(){ svg.querySelectorAll(':scope > :not(title):not(desc)').forEach(n=>n.remove());
+   const nar=(svg.parentElement.clientWidth||760)<560, VW=nar?400:760, VH=nar?330:300; svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`); svg.classList.toggle('nar',nar);
+   const L=nar?40:56,R=VW-(nar?14:30),T=24,B=VH-(nar?62:50), x=d=>L+(d+7)/14*(R-L), y=v=>B-(v-1.5)/(4.5-1.5)*(B-T);
+   el('rect',{class:'pr-zone',x:x(0.5),y:T,width:R-x(0.5)+10,height:B-T},svg);
+   [2,3,4].forEach(v=>{ el('line',{class:'pr-gl',x1:L,x2:R+10,y1:y(v),y2:y(v)},svg); const t=el('text',{class:'pr-tk',x:L-10,y:y(v)+4,'text-anchor':'end'},svg); t.textContent=v+'★'; });
+   el('line',{class:'pr-ax',x1:L,x2:R+10,y1:B,y2:B},svg);
+   (nar?[-7,-3,0,3,7]:[-7,-5,-3,-1,0,1,3,5,7]).forEach(d=>{ const t=el('text',{class:'pr-tk',x:x(d),y:B+18,'text-anchor':'middle'},svg); t.textContent=d>0?'+'+d:String(d); });
+   const xl=el('text',{x:(L+R)/2,y:B+(nar?46:40),'text-anchor':'middle'},svg); xl.textContent=nar?'days vs the promised date':'days before (−) or after (+) the promised date';
+   el('line',{class:'pr-pline',x1:x(0),x2:x(0),y1:T-6,y2:B},svg);
+   const pl=el('text',{class:'pr-plbl',x:x(0)+8,y:T+6},svg); pl.textContent='promised date';
+   const late=el('text',{x:R,y:T+24,'text-anchor':'end'},svg); late.textContent='late'; late.setAttribute('style','fill:var(--red)');
+   const path=el('path',{class:'pr-ln',pathLength:'1',d:CLIFF.map((c,i)=>(i?'L':'M')+x(c[0]).toFixed(1)+' '+y(c[1]).toFixed(1)).join(' ')},svg);
+   CLIFF.forEach((c,i)=>{ const lt=c[0]>0; el('circle',{class:'pr-dot'+(lt?' late':''),cx:x(c[0]),cy:y(c[1]),r:4.5,style:'--k:'+i},svg);
+     if((nar?[-7,0,1,3,6]:[-7,-1,0,1,2,3,6]).includes(c[0])){ const side=nar&&lt, low=nar&&c[0]===6, v=el('text',{class:'pr-val'+(lt?' late':''),x:x(c[0])+(c[0]===0?-6:low?-9:side?9:0),y:y(c[1])-(c[0]===-1?-20:low?-6:side?9:12),'text-anchor':c[0]===0||low?'end':side?'start':'middle',style:'--k:'+i},svg); v.textContent=c[1].toFixed(2); } });
+ }
+ drawCliff(); let rz=0; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(drawCliff,150); });
+ // ---- view 2: same wait ----
+ const bands=document.getElementById('prBands');
+ bands.innerHTML=BANDS.map((b,i)=>`<div class="pr-band"><span>${b[0]} days</span><div class="pr-bar" style="--w:${(b[1]/5*100).toFixed(1)}%;--k:${i}"><i></i><b>${b[1].toFixed(2)}★</b><small>${b[2].toLocaleString('en-US')} orders</small></div><div class="pr-bar late" style="--w:${(b[3]/5*100).toFixed(1)}%;--k:${i}"><i></i><b>${b[3].toFixed(2)}★</b><small>${b[4].toLocaleString('en-US')} orders</small></div></div>`).join('');
+ // ---- view 3: storm rule ----
+ const thr=document.getElementById('prThr'), kIn=document.getElementById('prK'), out=document.getElementById('prOut'), facts=document.getElementById('prFacts'), verdict=document.getElementById('prVerdict');
+ let T='80';
+ function sim(){ const K=KS[+kIn.value], g=GRID[T][K], share=g[0], prom=g[1], rule=g[2], flat=g[3];
+   kIn.setAttribute('aria-valuetext',K+' days');
+   const mx=8, bar=(cls,lab,v)=>`<div class="pr-pol ${cls}"><span>${lab}</span><div class="tr"><i style="--w:${(v/mx*100).toFixed(1)}%"></i></div><b>${v.toFixed(2)}%</b></div>`;
+   out.innerHTML=bar('base','Olist today',BASE.broken)+bar('','Same extra days for every order',flat)+bar('win','Storm rule',rule);
+   facts.innerHTML=`<li>Orders that get the extra days: <b>${share.toFixed(2)}%</b></li><li>Average promise: <b>${BASE.promise.toFixed(2)}</b> → <b>${prom.toFixed(2)} days</b> (same for both policies)</li>`;
+   const fewer=Math.round((1-rule/BASE.broken)*100);
+   verdict.innerHTML=`Promises broken: <b>${BASE.broken.toFixed(2)}% → ${rule.toFixed(2)}%</b>, about ${fewer}% fewer, and ${(flat-rule).toFixed(2)} points better than padding every order by the same average.`; }
+ thr.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ T=b.dataset.t; thr.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',String(o===b))); sim(); }));
+ kIn.addEventListener('input',sim); sim();
+ // ---- tabs + play ----
+ const tabs=[...card.querySelectorAll('.pr-tab')], views=[...card.querySelectorAll('.pr-view')];
+ function show(v){ tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v))); views.forEach(x=>x.hidden=x.dataset.v!==v);
+   if(v==='1') anim(svg); if(v==='2') anim(bands); }
+ function anim(node){ if(still()){ node.classList.remove('pre'); return; } node.classList.add('pre'); void node.getBoundingClientRect(); requestAnimationFrame(()=>requestAnimationFrame(()=>node.classList.remove('pre'))); }
+ tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+ document.getElementById('prAgain').addEventListener('click',()=>show((tabs.find(b=>b.getAttribute('aria-pressed')==='true')||tabs[0]).dataset.v));
+ if(still()){ svg.classList.remove('pre'); bands.classList.remove('pre'); }
+ let seen=false; const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&!seen){ seen=true; anim(svg); io.disconnect(); } }),{threshold:.35});
  io.observe(card);
 })();
 </script>
