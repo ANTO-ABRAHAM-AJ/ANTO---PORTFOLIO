@@ -1294,6 +1294,32 @@ html.calm #story .panel h3{font-size:44px}
 html.calm .nocalm{display:none}
 @media (max-width:980px){html.calm #story{grid-template-columns:1fr;max-width:620px}}
 </style>
+<style id="x50-checks">
+#checks .x50sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:28px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.x50sum>div{background:var(--panel-solid);padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.x50sum b{font:400 40px/1 var(--display);color:var(--ink)}
+.x50sum b span{color:var(--muted);font-size:26px}
+.x50sum small{font:500 13px/1.35 var(--body);color:var(--muted)}
+.x50sum .x50sw b{color:var(--gold)}
+#checks .x50g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.x50c{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.x50c header{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.x50p{font:600 12px/1 var(--mono);letter-spacing:.14em;color:var(--gold)}
+.x50t{font:500 14px/1.2 var(--body);color:var(--muted)}
+.x50s{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.x50s b{font:400 46px/1 var(--display);color:var(--ink);letter-spacing:.01em}
+.x50s small{font:500 13px/1.3 var(--body);color:var(--muted)}
+.x50m{margin:-4px 0 2px;font:500 12px/1.4 var(--mono);color:var(--muted);letter-spacing:.02em}
+.x50c ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.x50c li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;font:400 14.5px/1.5 var(--body);color:var(--ink)}
+.x50c li i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 var(--mono);color:#0B1A12;background:var(--green);margin-top:2px}
+.x50k{display:block;font:600 10.5px/1.2 var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:2px}
+.x50warn li:first-child i{background:var(--gold);color:#241B05}
+.x50warn li:first-child .x50k{color:var(--gold)}
+.x50a{margin-top:auto;padding-top:6px;font:500 13px/1.3 var(--mono);color:var(--sky);text-decoration:none;align-self:flex-start}
+.x50a:hover,.x50a:focus-visible{color:var(--gold);text-decoration:underline}
+@media (max-width:860px){#checks .x50g{grid-template-columns:1fr}#checks .x50sum{grid-template-columns:repeat(2,minmax(0,1fr))}.x50s b{font-size:40px}.x50sum b{font-size:34px}}
+</style>
 </head>
 <body>
 <div id="loader" class="i14" aria-hidden="true">
@@ -1559,6 +1585,28 @@ html.calm .nocalm{display:none}
     </div>
   </section>
 
+  <section class="block" id="checks">
+    <div class="wrap">
+      <div class="eyebrow rv">Data, checked</div>
+      <h2 class="rv">I don't trust a number <em>until I've checked it.</em></h2>
+      <p class="lead rv">Before any analysis, each project runs a set of data-quality checks in SQL. These are the real results from my repos.</p>
+      <div class="x50sum rv" role="list" aria-label="Summary">
+        <div role="listitem"><b>52<span>/52</span></b><small>SQL checks pass</small></div>
+        <div role="listitem"><b>11.4M</b><small>warehouse rows checked</small></div>
+        <div role="listitem"><b>3</b><small>projects, checked before analysis</small></div>
+        <div role="listitem" class="x50sw"><b>1</b><small>too-good result caught and fixed</small></div>
+      </div>
+      <div class="x50g rv"><article class="x50c"><header><span class="x50p">ORGEE</span><span class="x50t">Data warehouse</span></header>
+<div class="x50s"><b>28/28</b><small>checks pass</small></div><p class="x50m">SQL Server · 16 tables · 6,246,345 rows in the checked tables</p><ul><li><i aria-hidden="true">✓</i><span><em class="x50k">Counts</em>Row counts match the source in all 14 checked tables (99,441 customers)</span></li><li><i aria-hidden="true">✓</i><span><em class="x50k">Uniqueness</em>Every order item, review, session and event is unique: no double counting</span></li><li><i aria-hidden="true">✓</i><span><em class="x50k">Integrity</em>No orphan rows: every event and identity link points to a real session</span></li><li><i aria-hidden="true">✓</i><span><em class="x50k">Logic</em>Funnel shows real drop-off, and no recommendation events leak into it</span></li><li><i aria-hidden="true">✓</i><span><em class="x50k">Validity</em>Every date falls inside the calendar table</span></li></ul>
+<a class="x50a" href="https://github.com/ANTO-ABRAHAM-AJ/Omnichannel-Retail-Growth-Experimentation-Engine-ORGEE/blob/main/03_Enterprise_SQL_Warehouse/08_validation/08_warehouse_validation.sql" target="_blank" rel="noopener">See the checks in the repo ↗</a></article><article class="x50c"><header><span class="x50p">ORGEE</span><span class="x50t">A/B experiment</span></header>
+<div class="x50s"><b>12/12</b><small>checks pass</small></div><p class="x50m">SQL Server · cross-checked in Python (scipy): exact match</p><ul><li><i aria-hidden="true">✓</i><span><em class="x50k">Assignment</em>All 99,441 customers assigned, none in both groups</span></li><li><i aria-hidden="true">✓</i><span><em class="x50k">Allocation</em>50/50 split confirmed with a sample-ratio (SRM) check</span></li><li><i aria-hidden="true">✓</i><span><em class="x50k">Statistics</em>p-value (0.8126) and 95% interval recomputed and consistent</span></li><li><i aria-hidden="true">✓</i><span><em class="x50k">Decision</em>The “do not ship” decision matches the evidence</span></li></ul>
+<a class="x50a" href="https://github.com/ANTO-ABRAHAM-AJ/Omnichannel-Retail-Growth-Experimentation-Engine-ORGEE/blob/main/08_Experimentation/08_Phase8_Validation_Results.md" target="_blank" rel="noopener">See the checks in the repo ↗</a></article><article class="x50c"><header><span class="x50p">PULSE</span><span class="x50t">Marketplace data</span></header>
+<div class="x50s"><b>12/12</b><small>checks pass</small></div><p class="x50m">SQL Server · 15 tables · 5,168,335 rows</p><ul><li><i aria-hidden="true">✓</i><span><em class="x50k">Logic</em>No rides ending before they start</span></li><li><i aria-hidden="true">✓</i><span><em class="x50k">Ordering</em>No orders with timestamps out of order</span></li><li><i aria-hidden="true">✓</i><span><em class="x50k">Consistency</em>No partner-hours busy for longer than they were online</span></li><li><i aria-hidden="true">✓</i><span><em class="x50k">Validity</em>No ride paying the partner more than the fare, no negative money</span></li></ul>
+<a class="x50a" href="https://github.com/ANTO-ABRAHAM-AJ/PULSE---Predictive-Urban-Logistics-Supply-Exchange/blob/main/04_Data_Warehouse/Load_Results.md" target="_blank" rel="noopener">See the checks in the repo ↗</a></article><article class="x50c x50warn"><header><span class="x50p">EFPIP</span><span class="x50t">Fraud model</span></header>
+<div class="x50s"><b>99% → 85%</b><small>recall, after a leakage check</small></div><p class="x50m">Python · SHAP · 6,362,620 simulated payments</p><ul><li><i aria-hidden="true">!</i><span><em class="x50k">Sanity</em>Caught it: 99.5% recall was too good to be true</span></li><li><i aria-hidden="true">✓</i><span><em class="x50k">Root cause</em>Found four balance features carrying a simulator quirk that gave the answer away</span></li><li><i aria-hidden="true">✓</i><span><em class="x50k">Fix</em>Retrained without them: 85.0% recall at 78.5% precision</span></li><li><i aria-hidden="true">✓</i><span><em class="x50k">Reporting</em>Reported the lower, honest number</span></li></ul>
+<a class="x50a" href="https://github.com/ANTO-ABRAHAM-AJ/Enterprise_FinTech_Payment_Intelligence_Platform/blob/main/04_Machine_Learning/notebooks/06_Model_Evaluation_Results.md" target="_blank" rel="noopener">See the checks in the repo ↗</a></article></div>
+    </div>
+  </section>
   <section class="block x11home" id="notes">
     <div class="wrap">
       <div class="eyebrow rv">Notes</div>
