@@ -2978,20 +2978,6 @@ document.addEventListener('click',e=>{if(p.classList.contains('on')&&!p.contains
 addEventListener('keydown',e=>{if(e.key==='Escape'&&p.classList.contains('on')){open(false);btn.focus()}});
 addEventListener('resize',()=>{if(innerWidth>980)open(false)});
 })();</script>
-<script id="x6lite">(()=>{/* adaptive lite mode: if the home page is genuinely struggling on this device, switch to Calm for this visit */
-const H=document.documentElement;let undone=null;try{undone=sessionStorage.getItem('aa_lite_undo')}catch(e){}
-if(undone||H.classList.contains('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const fr=[];let last=0,start=0;
-const tick=t=>{if(!start){start=t;last=t}else{fr.push(t-last);last=t}
- if(t-start<3200&&!document.hidden){requestAnimationFrame(tick);return}
- if(fr.length<20)return;const slow=fr.filter(d=>d>40).length/fr.length;
- if(slow<.5)return;H.classList.add('calm');const cb=document.getElementById('calmBtn');if(cb){cb.setAttribute('aria-pressed','true');cb.innerHTML='◐<span class="cl"> Calm ✓</span>'}
- const n=document.createElement('div');n.setAttribute('role','status');n.style.cssText='position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9996;background:#0E1530;color:#EAEEF8;border:1px solid rgba(230,198,110,.5);border-radius:999px;padding:10px 12px 10px 18px;font:500 13.5px/1.3 system-ui,sans-serif;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px);box-shadow:0 20px 40px -20px #000';
- n.innerHTML='<span>Switched to Calm mode for smoother scrolling on this device.</span><button type="button" style="all:unset;cursor:pointer;color:#E6C66E;font-weight:600;padding:4px 8px">Undo</button>';
- n.querySelector('button').onclick=()=>{H.classList.remove('calm');try{sessionStorage.setItem('aa_lite_undo','1')}catch(e){}if(cb){cb.setAttribute('aria-pressed','false');cb.innerHTML='◐<span class="cl"> Calm mode</span>'}n.remove()};
- document.body.appendChild(n);setTimeout(()=>n.remove(),9000);};
-const go14=()=>{const L=document.getElementById('loader');if(L&&getComputedStyle(L).display!=='none'){setTimeout(go14,400);return}setTimeout(()=>requestAnimationFrame(tick),1400)};addEventListener('load',go14);
-})();</script>
 <script src="sqlproof.js" defer id="x7sql"></script>
 
 
