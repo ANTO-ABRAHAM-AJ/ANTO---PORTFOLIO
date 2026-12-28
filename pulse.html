@@ -1338,5 +1338,6 @@ fetch('https://api.github.com/repos/ANTO-ABRAHAM-AJ/ANTO---PORTFOLIO/commits?per
  .then(r=>r.ok?r.json():null).then(j=>{const iso=j&&j[0]&&j[0].commit&&j[0].commit.committer&&j[0].commit.committer.date;if(!iso)return;
  try{sessionStorage.setItem('x6upd',iso)}catch(e){}show(iso)}).catch(()=>{});})();
 </script>
+<script src="bgnet.js" defer></script>
 </body>
 </html>
