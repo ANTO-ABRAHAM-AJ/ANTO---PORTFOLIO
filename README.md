@@ -4,7 +4,7 @@
 
 **Live:** [anto-abraham.vercel.app](https://anto-abraham.vercel.app) · Business Analyst · Product & Growth Analytics
 
-This repo is the source of my portfolio website. It holds three case studies, three short notes, a BA toolkit with a full BRD and Jira evidence, my story, and my resume with 13 certificates. Every number on the site comes from the project repos, and the key ones link to the SQL behind them.
+This repo is the source of my portfolio website. It holds three case studies, three short notes, a BA toolkit with a full BRD and Jira evidence, my story, and my resume with 15 certificates. Every number on the site comes from the project repos, and the key ones link to the SQL behind them.
 
 ## What's inside
 
@@ -17,7 +17,7 @@ This repo is the source of my portfolio website. It holds three case studies, th
 | [BA toolkit](https://anto-abraham.vercel.app/ba) | PULSE as a BA would run it: stakeholders, requirements, user stories, process maps, traceability, the full [BRD (PDF)](https://anto-abraham.vercel.app/PULSE_BRD.pdf) and the backlog in Jira |
 | [Notes](https://anto-abraham.vercel.app/notes) | Three short write-ups on the decision behind each project |
 | [My story](https://anto-abraham.vercel.app/story) | From an EEE degree to product analytics, in my own words |
-| [Resume](https://anto-abraham.vercel.app/resume) | One page, also as [PDF](https://anto-abraham.vercel.app/cv), plus 13 certificates with PDFs and Coursera verification |
+| [Resume](https://anto-abraham.vercel.app/resume) | One page, also as [PDF](https://anto-abraham.vercel.app/cv), plus 15 certificates with PDFs and Coursera verification |
 | [Changelog](https://anto-abraham.vercel.app/changelog) | How the site was built and how it is tested |
 
 ## Check my numbers

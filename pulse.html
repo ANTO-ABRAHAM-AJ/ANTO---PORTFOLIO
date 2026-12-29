@@ -714,7 +714,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
     <div class="wrap">
       <div class="eyebrow rv">01 · The problem</div>
       <h2 class="rv">Enough partners. <em>Wrong place, wrong time.</em></h2>
-      <p class="lead rv">In the simulation, every evening, customers in Bengaluru's office zones ask for rides and no partner can reach them in 20 minutes. At the same moment, more than half of all partner time is idle a few kilometers away. Partners start where they live and drift with the jobs they take, so supply follows yesterday's demand, not the next hour's.</p>
+      <p class="lead rv">In the simulation, every evening, customers in Bengaluru's office zones ask for rides and no partner can reach them in 20 minutes. Across the day, more than half of all partner time (52.8%) is idle, and even at the evening peaks a third to half sits idle a few kilometers away. Partners start where they live and drift with the jobs they take, so supply follows yesterday's demand, not the next hour's.</p>
       <div class="nums">
         <div class="num rv" style="--i:0"><b data-rc="PULSE · jobs|Simulated rides and food orders over 16 weeks|Python simulation of 24 zones and 850 partners|Weeks 13–16 held out and run once" data-sql="pulse_jobs" tabindex="0" data-count="1.1" data-dec="1" data-suffix="M">1.1<small>M</small></b><span>rides and food orders over 16 weeks</span></div>
         <div class="num rv" style="--i:1"><b data-rc="PULSE · idle time|Share of partner online time with no job|Computed in SQL from simulated partner activity|DAX measures proved equal to SQL (30 of 30)" data-sql="pulse_idle" tabindex="0" data-count="52.8" data-dec="1" data-suffix="%">52.8<small>%</small></b><span>of partner time idle</span></div>
@@ -830,7 +830,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
     <div class="wrap">
       <div class="eyebrow rv">03 · Seeing it coming</div>
       <h2 class="rv">A week ahead, <em>31% lower error.</em></h2>
-      <p class="lead rv">A rain-aware gradient-boosting forecast, tuned on weeks 9 to 12 and tested once on the untouched weeks 13 to 16. Error (WAPE) fell from 37.2% for the seasonal benchmark to 25.6%.</p>
+      <p class="lead rv">A rain-aware gradient-boosting forecast, trained on the 12 history weeks and tested once on the untouched weeks 13 to 16. Error (WAPE) fell from 37.2% for the seasonal benchmark to 25.6%.</p>
       <div class="fc">
         <div class="card rv">
           <div class="k">Forecast error (WAPE, lower is better)</div>
@@ -898,7 +898,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
     <div class="wrap">
       <div class="eyebrow rv">05 · Should we pay partners more?</div>
       <h2 class="rv">Standing bonuses <em>don't pay. Surge bonuses can.</em></h2>
-      <p class="lead rv">Standing (guaranteed-hour) bonuses win back the most jobs, but each extra job costs ₹43–55. They only pay on rain and festival days, below about ₹25 per partner-hour: a surge tool, not a program.</p>
+      <p class="lead rv">Standing (guaranteed-hour) bonuses win back the most jobs, but each extra job costs ₹43–55. On rain and festival days a bonus breaks even at about ₹25 per partner-hour (₹16 on a normal day), so they belong there: a surge tool, not a program.</p>
       <div class="ladder rv">
         <div class="axis"><span></span><div><span>₹0</span><span>₹30</span><span>₹60 per extra job</span></div><span></span></div>
         <div class="rung"><span>Profit repositioning<small>−13% lost jobs</small></span><div class="tr"><i class="zero" style="--w:12px;--a:0%"></i></div><b style="color:var(--green)">≈ ₹0</b></div>
