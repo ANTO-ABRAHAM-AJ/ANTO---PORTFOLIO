@@ -1350,7 +1350,7 @@ html.calm .nocalm{display:none}
 .mc-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:26px 0 16px}
 .mc-steps button{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(8,12,26,.5);color:var(--muted);font:inherit;font-size:14px;cursor:pointer;transition:.2s}
 .mc-steps button i{width:8px;height:8px;border-radius:50%;background:rgba(140,160,220,.35);transition:.3s}
-.mc-steps button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+.mc-steps button[aria-pressed=true]{color:var(--ink);border-color:var(--gold)}
 .mc-steps button.done i{background:var(--gold);box-shadow:0 0 10px var(--gold)}
 .mc-score{margin-left:auto;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--gold)}
 .mc-stage{position:relative;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,rgba(20,30,66,.78),rgba(8,12,26,.72));padding:30px;min-height:320px;overflow:hidden}
@@ -1788,7 +1788,7 @@ body:not(.ready) #rStart *,body:not(.ready) #rStart *::before,body:not(.ready) #
       <div class="eyebrow rv">You make the call</div>
       <h2 class="rv">Three real decisions. <em>What would you do?</em></h2>
       <p class="lead rv">Each one is a moment from my projects. Pick your call, then see what I decided, and why.</p>
-      <div class="mc-steps rv" role="group" aria-label="Decisions"><button type="button" data-s="0" aria-selected="true"><i></i>EFPIP</button><button type="button" data-s="1" aria-selected="false"><i></i>ORGEE</button><button type="button" data-s="2" aria-selected="false"><i></i>PULSE</button><span class="mc-score" id="mcScore" aria-live="polite">0 of 3 answered</span></div>
+      <div class="mc-steps rv" role="group" aria-label="Decisions"><button type="button" data-s="0" aria-pressed="true"><i></i>EFPIP</button><button type="button" data-s="1" aria-pressed="false"><i></i>ORGEE</button><button type="button" data-s="2" aria-pressed="false"><i></i>PULSE</button><span class="mc-score" id="mcScore" aria-live="polite">0 of 3 answered</span></div>
       <div class="mc-stage rv" id="mcStage"></div>
     </div>
   </section><!--/x10cmp-->
@@ -2986,7 +2986,7 @@ ORDER BY area_type, rank_in_type;`},
   let softBusy=0, softIdleDrawn=false;
   if(softGL){ const b=()=>{ softBusy=performance.now()+1500; }; addEventListener('scroll',b,{passive:true}); addEventListener('pointermove',b,{passive:true}); addEventListener('pointerdown',b,{passive:true}); addEventListener('resize',b); addEventListener('keydown',b); }
   function frame(now){
-    if(softGL){ const busy=!document.body.classList.contains('ready')?-1:(intro<1||now<softBusy||now-roleT<4200||now-shockT<2400||Math.abs(stageFromScroll()-cur)>.003)?1:0;
+    if(softGL){ const busy=!document.body.classList.contains('ready')?-1:(intro<1||now<softBusy||now-roleT<4200||now-shockT<2400||Math.abs(stageFromScroll()-cur)>.003||window.__gNeed)?1:0;
       if(busy<0||(busy===0&&softIdleDrawn)){ requestAnimationFrame(frame); return; } softIdleDrawn=busy===0; } /* x16 soft idle */
     if(document.documentElement.classList.contains('calm')){ if(!reduce) requestAnimationFrame(frame); return; }
     const t=(now-tStart)/1000;
@@ -3025,10 +3025,16 @@ ORDER BY area_type, rank_in_type;`},
     const sr_=stageEl.getBoundingClientRect(); const mw=Math.max(0,Math.min(1,1-Math.abs((sr_.top+sr_.height/2)-innerHeight/2)/(innerHeight*.55)));
     meetW+=(mw-meetW)*.08; const mE=ease(meetW);
     const big=cur<.5, hx=wide?(big?2.5:2.35):0, hy=wide?0:(innerWidth<600?1.55:1.2), hs=wide?(cur>1.5&&cur<3.5?.8:(cur<.6?1.02:.95)):(innerWidth<600?.62:.8);
+    /* x63: in the hero, keep the globe clear of the text column (gap 32px), shrinking only if it must */
+    let hx2=hx, hs2=hs;
+    if(wide&&cur<.6&&window.__gcR){ const ppu=(innerHeight/2)/(Math.tan(25*Math.PI/180)*7.2), RF=2.65, W=innerWidth, L=window.__gcR+32;
+      let r=RF*hs*ppu, cx=W/2+hx*ppu;
+      if(cx-r<L){ const r0=r, rFit=(W-24-L)/2; r=Math.min(r0,Math.max(rFit,.75*r0)); cx=L+r; hs2=r/(RF*ppu); hx2=(cx-W/2)/ppu; } }
+    window.__gNeed=Math.abs(group.position.x-hx2*(1-mE))>.01||Math.abs(group.scale.x-(hs2*(1-mE)))>.006;
     const my_=wide?.1:.35, ms_=wide?1.05:.62;
-    group.position.x += ((hx*(1-mE))-group.position.x)*.08;
+    group.position.x += ((hx2*(1-mE))-group.position.x)*.08;
     group.position.y += ((hy*(1-mE)+my_*mE)-group.position.y)*.08;
-    const scT=hs*(1-mE)+ms_*mE; group.scale.setScalar(sc+(scT-sc)*.08);
+    const scT=hs2*(1-mE)+ms_*mE; group.scale.setScalar(sc+(scT-sc)*.08);
     sv+=((scrollY-lastY)-sv)*.12; lastY=scrollY; group.scale.y*=1+Math.min(.35,Math.abs(sv)*.006);
     const flatten=cur<=3?Math.max(0,Math.min(1,cur-2)):Math.max(0,Math.min(1,4-cur));
     rotY += reduce?0:(.0016*(1-flatten*.9));
@@ -3601,7 +3607,7 @@ fetch('https://api.github.com/repos/ANTO-ABRAHAM-AJ/ANTO---PORTFOLIO/commits?per
   const tabs=[...document.querySelectorAll('#call .mc-steps button')], sc=document.getElementById('mcScore');
   const ans=[null,null,null]; let cur=0;
   function score(){ const n=ans.filter(v=>v!=null).length, m=ans.filter((v,i)=>v===D[i].a).length; sc.textContent=n<3?`${n} of 3 answered`:`You matched my call on ${m} of 3`; }
-  function show(i){ cur=i; tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.setAttribute('aria-pressed',j===i);});
+  function show(i){ cur=i; tabs.forEach((t,j)=>t.setAttribute('aria-pressed',j===i));
     const d=D[i], a=ans[i];
     st.innerHTML=`<div class="mc-card"><div><div class="mc-k">${d.k} · decision ${i+1} of 3</div><div class="mc-q">${d.q}</div><p class="mc-ctx">${d.ctx}</p><div class="mc-facts">${d.facts.map(f=>`<span>${f}</span>`).join('')}</div><div class="mc-opts">${d.opts.map((o,j)=>`<button type="button" data-o="${j}" ${a!=null?'disabled':''} class="${a!=null&&j===d.a?'anto':''} ${a!=null&&j===a&&j!==d.a?'pick':''}">${o}</button>`).join('')}</div></div><div class="mc-rev">${a==null?`<div class="mc-wait"><b>?</b>Make your call to see what I decided.</div>`:rev(i)}</div></div>`;
     st.querySelectorAll('.mc-opts button').forEach(b=>b.addEventListener('click',()=>{ ans[i]=+b.dataset.o; tabs[i].classList.add('done'); score(); show(i); }));
@@ -3609,7 +3615,7 @@ fetch('https://api.github.com/repos/ANTO-ABRAHAM-AJ/ANTO---PORTFOLIO/commits?per
   }
   function rev(i){ const d=D[i], ok=ans[i]===d.a, last=ans.every(v=>v!=null);
     return `<div class="mc-out"><div class="mc-verdict ${ok?'ok':'no'}">${ok?'✓ Same call as mine':'✗ I chose differently'}</div><div class="mc-call">I chose: ${d.call}</div><div class="mc-num">${d.num}</div><div class="mc-numl">${d.numl}</div><p class="mc-why">${d.why}</p><div class="mc-next"><button type="button" data-next>${last?'See your score →':'Next decision →'}</button><a href="${d.href}">${d.lnk}</a></div></div>`; }
-  function end(){ const m=ans.filter((v,i)=>v===D[i].a).length; tabs.forEach(t=>t.setAttribute('aria-selected','false'));
+  function end(){ const m=ans.filter((v,i)=>v===D[i].a).length; tabs.forEach(t=>t.setAttribute('aria-pressed','false'));
     st.innerHTML=`<div class="mc-end"><b>${m} of 3</b><p>${m===3?'You think like I do: check before you trust, and let the evidence decide.':m===2?'Close. The one we differ on is a good interview question. Ask me about it.':'We see these differently, and that\u2019s a great conversation to have. Each case shows how I got there.'}</p><button type="button" id="mcAgain">Try again</button></div>`;
     document.getElementById('mcAgain').addEventListener('click',()=>{ ans.fill(null); tabs.forEach(t=>t.classList.remove('done')); score(); show(0); }); }
   tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
@@ -3632,5 +3638,8 @@ fetch('https://api.github.com/repos/ANTO-ABRAHAM-AJ/ANTO---PORTFOLIO/commits?per
   upd(); setInterval(upd,60000);
 })();
 </script>
+<script id="x63gc">(function(){function m(){var r=0;document.querySelectorAll('.hero h1 .ln>span,#rIntro,#rStart .shG,.hero .actions,.hero .roles').forEach(function(e){var b=e.getBoundingClientRect();if(b.width)r=Math.max(r,b.right)});
+ var t=document.getElementById('rIntro');if(t&&t.firstChild){var g=document.createRange();g.selectNodeContents(t);var R=0;[].forEach.call(g.getClientRects(),function(x){R=Math.max(R,x.right)});var b=t.getBoundingClientRect();if(R&&R<b.right){r=0;document.querySelectorAll('.hero h1 .ln>span,#rStart .shG,.hero .actions,.hero .roles').forEach(function(e){var q=e.getBoundingClientRect();if(q.width)r=Math.max(r,q.right)});r=Math.max(r,R)}}
+ window.__gcR=r}addEventListener('resize',m);addEventListener('load',function(){m();setTimeout(m,1200);setTimeout(m,3000)});document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.roles'))setTimeout(m,400)});m();})();</script>
 </body>
 </html>
