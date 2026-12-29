@@ -748,7 +748,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
     <div class="wrap">
       <div class="eyebrow rv">02 · What kind of shortage?</div>
       <h2 class="rv">It's mainly a positioning problem, <em>not a capacity problem.</em></h2>
-      <p class="lead rv">I built a Marketplace Pressure Index and classified every lost job by the lever that would fix it. That changes which fix is worth paying for. 72% is where spare partners existed somewhere in the city, not how many jobs moving can win back: each move costs money and time, so the profit policy makes only the 86 moves a day that pay for themselves (−13%), a service-first policy makes 178 (−24%), and even a perfect forecast reaches only −13.35%.</p>
+      <p class="lead rv">I built a Marketplace Pressure Index and classified every lost job by the lever that would fix it. That changes which fix is worth paying for. 72% is where spare partners existed somewhere in the city, not how many jobs moving can win back: each move costs money and time, so the profit policy makes only the 86 moves a day that pay for themselves (−13%), a service-first policy makes 178 (−24%), and even with a perfect forecast the profit-first policy reaches only −13.35%.</p>
       <div class="rv">
         <div class="stack">
           <div style="--w:72.3%;background:linear-gradient(90deg,#B08F3C,var(--gold));color:var(--night)">72.3%</div>
@@ -830,7 +830,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
     <div class="wrap">
       <div class="eyebrow rv">03 · Seeing it coming</div>
       <h2 class="rv">A week ahead, <em>31% lower error.</em></h2>
-      <p class="lead rv">A rain-aware gradient-boosting forecast, trained on the 12 history weeks and tested once on the untouched weeks 13 to 16. Error (WAPE) fell from 37.2% for the seasonal benchmark to 25.6%.</p>
+      <p class="lead rv">A rain-aware gradient-boosting forecast, trained on the 12 history weeks and tested once on the untouched weeks 13 to 16. Error (WAPE) fell from 37.2% for the seasonal benchmark to 25.6% with the day's rain known; without it, a calendar-only version still cuts error by 26%, and that version drives the warnings.</p>
       <div class="fc">
         <div class="card rv">
           <div class="k">Forecast error (WAPE, lower is better)</div>
@@ -1027,7 +1027,7 @@ html.calm .x24i *,html.calm .socials a::after{animation:none!important}
   const others=[...Array(24).keys()].filter(i=>!OFF.includes(i));
   const STATES={
     am:{off:40,clock:'09:00',pOff:'47%',lost:'low',short:[],msg:'<b>Morning commute.</b> Partners pile into the office zones, following the rides that brought people to work.'},
-    pm:{off:3,clock:'19:00',pOff:'3%',lost:'100',short:OFF,msg:'<b>Evening.</b> Office workers want rides home, but supply has drifted to residential zones. Only 3% of partners are nearby, while over half of partner time sits idle elsewhere.'},
+    pm:{off:3,clock:'19:00',pOff:'3%',lost:'100',short:OFF,msg:'<b>Evening.</b> Office workers want rides home, but supply has drifted to residential zones. Only 3% of partners are nearby, while 44% of partner time sits idle elsewhere.'},
     opt:{off:14,clock:'19:00',pOff:'↑ rising',lost:'87',short:[],eased:OFF,msg:'<b>With OR-Tools.</b> Idle partners are moved toward the office zones before the evening peak. Lost jobs fall by 13%, with no measurable change in contribution.'},
   };
   function place(key){
