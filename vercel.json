@@ -27,12 +27,12 @@
   "redirects": [
     {
       "source": "/linkedin",
-      "destination": "https://www.linkedin.com/in/anto-abraham-197a80434/",
+      "destination": "https://www.linkedin.com/in/anto-abraham-aj/",
       "permanent": false
     },
     {
       "source": "/in",
-      "destination": "https://www.linkedin.com/in/anto-abraham-197a80434/",
+      "destination": "https://www.linkedin.com/in/anto-abraham-aj/",
       "permanent": false
     },
     {
